@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WSUS is not dead yet, but Windows Server 2028 will not let you build a new one. Here is what that means for you | MaheshKumarSE</title>
+<meta name="description" content="Microsoft has confirmed that Windows Server 2028 removes the WSUS server role. WSUS keeps working and stays supported on Windows Server 2025 and earlier, but the clock on your patching design has started. What changed, what did not, who should worry, and what I would do about it now.">
+<meta name="author" content="Mahesh">
+<link rel="canonical" href="https://maheshkumarse.com/2026/11/29/wsus-removed-windows-server-2028/">
+<meta property="og:site_name" content="MaheshKumarSE">
+<meta property="og:title" content="WSUS is not dead yet, but Windows Server 2028 will not let you build a new one. Here is what that means for you">
+<meta property="og:description" content="Microsoft has confirmed that Windows Server 2028 removes the WSUS server role. WSUS keeps working and stays supported on Windows Server 2025 and earlier, but the clock on your patching design has started. What changed, what did not, who should worry, and what I would do about it now.">
+<meta property="og:url" content="https://maheshkumarse.com/2026/11/29/wsus-removed-windows-server-2028/">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="MaheshKumarSE" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-11-29"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "WSUS is not dead yet, but Windows Server 2028 will not let you build a new one. Here is what that means for you", "description": "Microsoft has confirmed that Windows Server 2028 removes the WSUS server role. WSUS keeps working and stays supported on Windows Server 2025 and earlier, but the clock on your patching design has started. What changed, what did not, who should worry, and what I would do about it now.", "datePublished": "2026-11-29", "author": {"@type": "Person", "name": "Mahesh", "url": "https://maheshkumarse.com/about/"}, "publisher": {"@type": "Person", "name": "Mahesh"}, "mainEntityOfPage": "https://maheshkumarse.com/2026/11/29/wsus-removed-windows-server-2028/", "keywords": "Windows 11, Intune, ConfigMgr, Vulnerability Management"}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="site-head">
+<a class="brand" href="/">MaheshKumar<span>SE</span></a>
+<nav class="nav" aria-label="Main"><a href="/">Home</a><a href="/topics/">Topics</a><a href="/about/">About</a></nav>
+</header>
+<div class="layout"><main><article>
+<header class="post-head"><div class="meta"><span class="kind kind-whatsnew">What&#x27;s new</span><time datetime="2026-11-29">29 November 2026</time><a class="tag" href="/topics/windows-11/">Windows 11</a><a class="tag" href="/topics/intune/">Intune</a><a class="tag" href="/topics/configmgr/">ConfigMgr</a><a class="tag" href="/topics/vulnerability-management/">Vulnerability Management</a></div><h1>WSUS is not dead yet, but Windows Server 2028 will not let you build a new one. Here is what that means for you</h1><p class="dek">Microsoft has confirmed that Windows Server 2028 removes the WSUS server role. WSUS keeps working and stays supported on Windows Server 2025 and earlier, but the clock on your patching design has started. What changed, what did not, who should worry, and what I would do about it now.</p>
+<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-11-29">29 November 2026</time><span>5 min read</span></div>
+</header>
+<div class="prose"><p>The headlines this weekend say Microsoft is discontinuing WSUS. That is not quite what happened, and the difference matters if you still run it.</p>
+<p>What Microsoft has actually done is update its list of features removed from Windows Server. Under <strong>Windows Server 2028 (Preview)</strong>, the entry now reads that "Windows Server 2028 removes the WSUS server role." WSUS has been on borrowed time since it was deprecated in September 2024, but this is the first time Microsoft has put a version number against its removal.</p>
+<p>So WSUS is not switched off. You just will not be able to build a new WSUS server on the next version of Windows Server.</p>
+<h2>What Microsoft said, exactly</h2>
+<p>The wording on the Microsoft Learn page is worth reading in full, because it answers most of the questions people are asking.</p>
+<blockquote>
+<p>Windows Server 2028 removes the WSUS server role. This change applies only to Windows Server 2028 and doesn't change WSUS availability or support in earlier Windows Server releases. WSUS remains available and supported in earlier Windows Server releases, including Windows Server 2025, for the duration of each release's support lifecycle. You can continue to use WSUS on those releases to manage updates for supported Windows client and Windows Server releases, which includes updates to Windows Server 2028.</p>
+</blockquote>
+<p>In plain terms, that means four things.</p>
+<ul>
+<li><strong>Your existing WSUS servers keep working.</strong> Nothing changes for them today.</li>
+<li><strong>Support follows the host operating system.</strong> A WSUS server on Windows Server 2025 is supported for as long as Windows Server 2025 is.</li>
+<li><strong>WSUS on 2025 can still patch 2028.</strong> If you deploy Windows Server 2028 when it ships, an existing WSUS server can still deliver its updates.</li>
+<li><strong>There is no new end date for WSUS itself.</strong> Microsoft has not announced one.</li>
+</ul>
+<h2>How we got here</h2>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>What happened</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2005</td>
+<td>WSUS ships, building on the older Software Update Services</td>
+</tr>
+<tr>
+<td>September 2024</td>
+<td>Microsoft deprecates WSUS. No new features, but it keeps working and keeps receiving updates. Microsoft recommends moving to cloud tools</td>
+</tr>
+<tr>
+<td>April 2025</td>
+<td>Microsoft postpones the planned end of driver synchronisation in WSUS</td>
+</tr>
+<tr>
+<td>November 2026</td>
+<td>Windows Server 2028 is shown at Ignite, and the removed features list confirms the WSUS role is gone from it</td>
+</tr>
+</tbody>
+</table>
+<p>When Microsoft deprecated it in 2024, the recommended direction was Windows Autopatch and Intune for clients, and Azure Update Manager for servers. That has not changed.</p>
+<h2>Who should actually worry</h2>
+<ul>
+<li><strong>Estates where clients still point at WSUS.</strong> If your Windows 11 devices still get updates from WSUS through Group Policy, this is your nudge to finish the move to Intune update rings or Windows Autopatch. If old WSUS GPOs keep fighting your Intune rings during that move, I wrote up <a href="/2026/11/09/intune-ignore-windows-update-group-policies/">how to make Windows ignore them</a>.</li>
+<li><strong>Configuration Manager shops.</strong> The software update point in ConfigMgr sits on top of the WSUS role. Microsoft said in 2024 that ConfigMgr was not affected by the deprecation, and that is still true on today's server versions. What Microsoft has not said yet is how ConfigMgr software updates will work if the site system runs on Windows Server 2028. Until it does, keep your software update points on Windows Server 2025 or earlier, and do not plan an in place upgrade of a software update point to 2028.</li>
+<li><strong>Disconnected and air gapped networks.</strong> This is the group with no clear answer yet. Microsoft's entry says it "recognizes the need to manage updates in disconnected and highly controlled environments" and will share more as the work progresses. It points organisations that want to see previews of disconnected server patching to the Windows Server TAP team. If this is you, keep an offline WSUS on Windows Server 2025 for now and get on that conversation early.</li>
+<li><strong>Server patching.</strong> For on premises and other cloud servers, Microsoft's direction is Azure Update Manager, usually through Azure Arc. If WSUS is still the only thing patching your servers, start testing that path before your WSUS hosts approach the end of their own support.</li>
+</ul>
+<h2>What I would do now</h2>
+<ul>
+<li><strong>Find out who still uses WSUS.</strong> On a sample of devices, check whether Group Policy still points them at a WSUS server.</li>
+</ul>
+<pre><code class="language-powershell">Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate' -ErrorAction SilentlyContinue |
+    Select-Object WUServer, WUStatusServer
+Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' -ErrorAction SilentlyContinue |
+    Select-Object UseWUServer
+</code></pre>
+<p>A value of <code>1</code> for <code>UseWUServer</code> with a server address means the device takes updates from WSUS. Run the same check as an Intune Remediations detection script if you want the answer across the fleet.</p>
+<ul>
+<li><strong>Write down every WSUS server and its host OS.</strong> Their support dates are now the real deadline for your patching design.</li>
+<li><strong>Do not build new WSUS servers on anything you plan to upgrade to 2028.</strong> If you need a new one before you migrate, build it on Windows Server 2025.</li>
+<li><strong>Move clients first.</strong> Client devices are the easiest win. Intune update rings, feature update policies and Autopatch cover almost everything WSUS did for Windows 11.</li>
+<li><strong>Pilot Azure Update Manager for a small set of servers.</strong> Learn how assessment, maintenance windows and reporting work before you have to rely on it.</li>
+<li><strong>Watch for the disconnected update story.</strong> It will decide what air gapped networks do next, and it is the piece Microsoft still has to deliver.</li>
+</ul>
+<h2>The other removals in Windows Server 2028</h2>
+<p>WSUS is not the only thing going. The same list also removes the WINS server role, DirectAccess, PPTP and L2TP remote access, SMBv1, VBScript, the WMIC command line tool, legacy BIOS support, MultiPoint Services, Shielded VMs, the AT service and <code>at.exe</code>, and the .NET Framework 3.5 optional component. If you have old scripts that still call WMIC or VBScript, now is a good time to find them.</p>
+<p>One caution. Windows Server 2028 is still in preview, and Microsoft notes that preview plans can change before release. I would still plan as if the WSUS removal is final, because everything since 2024 has pointed the same way.</p>
+<div class="refs">
+<p><strong>References</strong></p>
+<ol>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server">Microsoft Learn on features removed or no longer developed in Windows Server</a></li>
+<li><a href="https://techcommunity.microsoft.com/blog/windows-itpro-blog/windows-server-update-services-wsus-deprecation/4250436">Microsoft Windows IT Pro Blog on the WSUS deprecation</a></li>
+<li><a href="https://techcommunity.microsoft.com/blog/windows-itpro-blog/continuing-wsus-support-for-driver-synchronization/4401042">Microsoft Windows IT Pro Blog on continuing WSUS support for driver synchronisation</a></li>
+</ol>
+</div></div>
+<nav class="post-nav" aria-label="More posts"><a href="/2026/11/29/intune-app-inventory-uninstall-command-install-location/"><span>Older</span>Still remoting in to hunt for uninstall strings? Intune now hands them to you</a></nav>
+<section class="comments" aria-label="Comments">
+<h2>Comments</h2>
+<p class="comments-note">Questions, corrections or your own experience with this? Sign in with GitHub to comment.</p>
+<script src="https://giscus.app/client.js"
+        data-repo="maheshkumarse16/blog"
+        data-repo-id="R_kgDOVQLa_A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOVQLa_M4DJdAM"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async></script>
+</section>
+</article></main><aside><section><h2>About</h2><p>I'm Mahesh, a Senior End User Computing Architect with a long career in enterprise IT. I write here every day about what is new, what is broken and how to fix it across the Microsoft endpoint stack. <a href="/about/">More about me</a></p></section>
+<section><h2>Topics</h2><ul class="tags"><li><a href="/topics/intune/">Intune</a></li><li><a href="/topics/configmgr/">ConfigMgr</a></li><li><a href="/topics/windows-11/">Windows 11</a></li><li><a href="/topics/macos/">macOS</a></li><li><a href="/topics/ios/">iOS</a></li><li><a href="/topics/android/">Android</a></li><li><a href="/topics/cloud-pc/">Cloud PC</a></li><li><a href="/topics/avd/">AVD</a></li><li><a href="/topics/defender/">Defender</a></li><li><a href="/topics/purview/">Purview</a></li><li><a href="/topics/vulnerability-management/">Vulnerability Management</a></li><li><a href="/topics/entra-id/">Entra ID</a></li><li><a href="/topics/microsoft-365/">Microsoft 365</a></li><li><a href="/topics/copilot/">Copilot</a></li></ul></section>
+<section><h2>Recent posts</h2><ul class="recent"><li><a href="/2026/11/29/wsus-removed-windows-server-2028/"><time datetime="2026-11-29">29 November 2026</time>WSUS is not dead yet, but Windows Server 2028 will not let you build a new one. Here is what that means for you</a></li><li><a href="/2026/11/29/intune-app-inventory-uninstall-command-install-location/"><time datetime="2026-11-29">29 November 2026</time>Still remoting in to hunt for uninstall strings? Intune now hands them to you</a></li><li><a href="/2026/11/13/microsoft-365-global-outage-exchange-teams-copilot/"><time datetime="2026-11-13">13 November 2026</time>Microsoft 365 global outage: Exchange Online, Teams, SharePoint and Copilot (MO1550821), now restored for most users</a></li><li><a href="/2026/11/12/microsoft-copilot-requirements-endpoint-checklist/"><time datetime="2026-11-12">12 November 2026</time>Microsoft Copilot requirements explained: an endpoint and network checklist before you assign licences</a></li><li><a href="/2026/11/09/windows-11-26h2-known-issues-resolved-time-to-pilot/"><time datetime="2026-11-09">9 November 2026</time>Windows 11 26H2: all but one known issue is now resolved. Is it time to start your pilot?</a></li><li><a href="/2026/11/09/november-2026-patch-tuesday-what-to-expect/"><time datetime="2026-11-09">9 November 2026</time>November 2026 Patch Tuesday is tomorrow: what to expect and what to check first</a></li></ul></section></aside></div>
+<footer class="site-foot">
+<span>Copyright 2026 MaheshKumarSE. Views here are my own.</span>
+<span><a href="/feed.xml">RSS</a> &nbsp; <a href="/privacy/">Privacy</a></span>
+</footer>
+</div>
+</body>
+</html>
