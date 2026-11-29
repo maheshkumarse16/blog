@@ -123,7 +123,5 @@ For me the biggest win is not any single app. It is being able to export every i
 **References**
 
 1. [Microsoft Learn on App inventory for Windows devices in Intune](https://learn.microsoft.com/en-us/intune/app-management/deployment/enhanced-app-inventory)
-2. [Anoop C Nair on the Properties catalog application inventory support](https://www.anoopcnair.com/microsoft-intune-enhances-properties-catalog-wi/)
-3. [MDM Tech Space on enhanced app inventory in Intune](https://joymalya.com/intune-enhanced-app-inventory/)
 
 </div>
