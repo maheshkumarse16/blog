@@ -68,7 +68,7 @@
 </tr>
 </tbody>
 </table>
-<p>Microsoft's KB page for the hotpatch also lists a separate known issue. Office apps and other apps that load the 32 bit Windows Installer DLL can crash or fail to install, with errors similar to <code>0xC0000099</code>. Microsoft gives a registry workaround for that one, which I cover in the troubleshooting section, because it is worth checking if your spooler errors look similar.</p>
+<p>Microsoft's KB page for the hotpatch also lists a separate known issue. Office apps and other apps that load the 32 bit Windows Installer DLL can crash or fail to install, with errors similar to <code>0xC0000099</code>. Microsoft gives a registry workaround for that one, setting <code>HotPatchTableSize</code> to a larger value. You will see it suggested for the printing problem too. <strong>It did not fix the Print Spooler failure for me</strong>, and it has not been a reliable fix for many of the other problems people blame on this hotpatch either. Do not lose a day on it. Removing the hotpatch is what actually brought printing back.</p>
 <h2>Get my scripts</h2>
 <p>I have published the scripts I use for this on GitHub, free to use.</p>
 <ul>
@@ -179,7 +179,12 @@ Get-WindowsPackage -Online |
 <tr>
 <td>Office or other apps crash with <code>0xC0000099</code> after the hotpatch</td>
 <td>The separate msi.dll known issue on the same hotpatch</td>
-<td>Microsoft's workaround is to back up the registry, set <code>HotPatchTableSize</code> to 2000 under <code>HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management</code>, and restart</td>
+<td>Microsoft's workaround is to back up the registry, set <code>HotPatchTableSize</code> to 2000 under <code>HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management</code>, and restart. It is aimed at the msi.dll crash only, and in my experience it did not fix the spooler or many other hotpatch issues. If it does not help, remove the hotpatch</td>
+</tr>
+<tr>
+<td>Someone already set <code>HotPatchTableSize</code> and printing still fails</td>
+<td>The registry change does not fix the spooler failure</td>
+<td>Leave the value as it is or remove it, and remove the hotpatch with the scripts above</td>
 </tr>
 <tr>
 <td>The hotpatch returns on the next cycle</td>

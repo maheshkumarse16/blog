@@ -24,7 +24,7 @@ Here is the part that matters. **I have seen exactly the same failure on devices
 | Fix | Not available at the time of writing |
 | What worked | Removing the hotpatch package and restarting |
 
-Microsoft's KB page for the hotpatch also lists a separate known issue. Office apps and other apps that load the 32 bit Windows Installer DLL can crash or fail to install, with errors similar to `0xC0000099`. Microsoft gives a registry workaround for that one, which I cover in the troubleshooting section, because it is worth checking if your spooler errors look similar.
+Microsoft's KB page for the hotpatch also lists a separate known issue. Office apps and other apps that load the 32 bit Windows Installer DLL can crash or fail to install, with errors similar to `0xC0000099`. Microsoft gives a registry workaround for that one, setting `HotPatchTableSize` to a larger value. You will see it suggested for the printing problem too. **It did not fix the Print Spooler failure for me**, and it has not been a reliable fix for many of the other problems people blame on this hotpatch either. Do not lose a day on it. Removing the hotpatch is what actually brought printing back.
 
 ## Get my scripts
 
@@ -119,7 +119,8 @@ The scripts only remove one package, so there is little to undo. If you need to 
 | Remediation reports more than one matching package | An unexpected package name matched | Read the listed package names and remove the right one by hand |
 | Detection says a restart is pending and skips the device | A restart from another update is already queued | Restart the device, then let the remediation run again |
 | Spooler still fails after the hotpatch is gone | A different cause, often a print driver or a third party print agent | Check the System event log and test with only Microsoft Print to PDF installed |
-| Office or other apps crash with `0xC0000099` after the hotpatch | The separate msi.dll known issue on the same hotpatch | Microsoft's workaround is to back up the registry, set `HotPatchTableSize` to 2000 under `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management`, and restart |
+| Office or other apps crash with `0xC0000099` after the hotpatch | The separate msi.dll known issue on the same hotpatch | Microsoft's workaround is to back up the registry, set `HotPatchTableSize` to 2000 under `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management`, and restart. It is aimed at the msi.dll crash only, and in my experience it did not fix the spooler or many other hotpatch issues. If it does not help, remove the hotpatch |
+| Someone already set `HotPatchTableSize` and printing still fails | The registry change does not fix the spooler failure | Leave the value as it is or remove it, and remove the hotpatch with the scripts above |
 | The hotpatch returns on the next cycle | Hotpatch is still allowed for that group | Check the quality update policies again, including any default policy |
 
 Microsoft has confirmed the Forcepoint case, but in my experience the condition is wider than that. If your spooler is dying on hotpatch devices, do not wait for Forcepoint to show up in the investigation. Check for the hotpatch, remove it on a pilot group, and see if printing comes back.
