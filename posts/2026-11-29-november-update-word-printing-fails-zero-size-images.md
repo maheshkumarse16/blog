@@ -83,14 +83,12 @@ Delete the image, or give it a real size, then print again.
 
 ## A different printing problem: the November hotpatch
 
-Do not confuse this issue with a separate set of reports about the November **hotpatch**, KB5132043. Admins on hotpatch devices have reported every printer, including Microsoft Print to PDF, showing **Not connected**, with the Print Spooler service stopping after a restart. That is a completely different symptom. At the time of writing, Microsoft has not listed it as a known issue on the hotpatch release notes.
-
-If you see that pattern on hotpatch devices, check whether the **Print Spooler** service is running, look in the System event log for Service Control Manager errors about it, and test whether replacing the hotpatch with the standard cumulative update, KB5132061, on a single device clears it.
+Do not confuse this issue with a separate set of reports about the November **hotpatch**, KB5132043. Admins on hotpatch devices have reported every printer, including Microsoft Print to PDF, showing **Not connected**, with the Print Spooler service stopping after a restart. That is a completely different symptom. Microsoft has since confirmed it for devices running Forcepoint DLP, under WI1562175, and I have seen it on devices without Forcepoint too. I wrote up [how to confirm it and remove the hotpatch with Intune](/2026/11/29/hotpatch-kb5132043-print-spooler-fails-without-forcepoint/), including free detection and remediation scripts.
 
 ## What to tell your service desk
 
 * If one document will not print but others do, check for the invisible image before reinstalling drivers or removing printers.
-* If every printer on a hotpatch device shows Not connected, that is the spooler issue, not this one, so escalate it.
+* If every printer on a hotpatch device shows Not connected, that is the hotpatch spooler issue, not this one.
 * Nobody should uninstall the November update as a fix.
 
 <div class="refs" markdown="1">

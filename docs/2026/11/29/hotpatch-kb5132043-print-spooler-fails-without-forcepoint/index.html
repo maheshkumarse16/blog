@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Print Spooler dead after the November hotpatch, and you do not even run Forcepoint? Remove KB5132043 with Intune | MaheshKumarSE</title>
+<meta name="description" content="Microsoft has confirmed that the November 2026 Windows 11 hotpatch, KB5132043, stops the Print Spooler on devices running Forcepoint DLP. I have seen the same failure on devices with no Forcepoint software at all, and removing the hotpatch fixed it every time. How to confirm it, and free Intune detection and remediation scripts to remove the hotpatch safely.">
+<meta name="author" content="Mahesh">
+<link rel="canonical" href="https://maheshkumarse.com/2026/11/29/hotpatch-kb5132043-print-spooler-fails-without-forcepoint/">
+<meta property="og:site_name" content="MaheshKumarSE">
+<meta property="og:title" content="Print Spooler dead after the November hotpatch, and you do not even run Forcepoint? Remove KB5132043 with Intune">
+<meta property="og:description" content="Microsoft has confirmed that the November 2026 Windows 11 hotpatch, KB5132043, stops the Print Spooler on devices running Forcepoint DLP. I have seen the same failure on devices with no Forcepoint software at all, and removing the hotpatch fixed it every time. How to confirm it, and free Intune detection and remediation scripts to remove the hotpatch safely.">
+<meta property="og:url" content="https://maheshkumarse.com/2026/11/29/hotpatch-kb5132043-print-spooler-fails-without-forcepoint/">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="MaheshKumarSE" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-11-29"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Print Spooler dead after the November hotpatch, and you do not even run Forcepoint? Remove KB5132043 with Intune", "description": "Microsoft has confirmed that the November 2026 Windows 11 hotpatch, KB5132043, stops the Print Spooler on devices running Forcepoint DLP. I have seen the same failure on devices with no Forcepoint software at all, and removing the hotpatch fixed it every time. How to confirm it, and free Intune detection and remediation scripts to remove the hotpatch safely.", "datePublished": "2026-11-29", "author": {"@type": "Person", "name": "Mahesh", "url": "https://maheshkumarse.com/about/"}, "publisher": {"@type": "Person", "name": "Mahesh"}, "mainEntityOfPage": "https://maheshkumarse.com/2026/11/29/hotpatch-kb5132043-print-spooler-fails-without-forcepoint/", "keywords": "Windows 11, Intune, Vulnerability Management"}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="site-head">
+<a class="brand" href="/">MaheshKumar<span>SE</span></a>
+<nav class="nav" aria-label="Main"><a href="/">Home</a><a href="/topics/">Topics</a><a href="/about/">About</a></nav>
+</header>
+<div class="layout"><main><article>
+<header class="post-head"><div class="meta"><span class="kind kind-workaround">Workaround</span><time datetime="2026-11-29">29 November 2026</time><a class="tag" href="/topics/windows-11/">Windows 11</a><a class="tag" href="/topics/intune/">Intune</a><a class="tag" href="/topics/vulnerability-management/">Vulnerability Management</a></div><h1>Print Spooler dead after the November hotpatch, and you do not even run Forcepoint? Remove KB5132043 with Intune</h1><p class="dek">Microsoft has confirmed that the November 2026 Windows 11 hotpatch, KB5132043, stops the Print Spooler on devices running Forcepoint DLP. I have seen the same failure on devices with no Forcepoint software at all, and removing the hotpatch fixed it every time. How to confirm it, and free Intune detection and remediation scripts to remove the hotpatch safely.</p>
+<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-11-29">29 November 2026</time><span>7 min read</span></div>
+</header>
+<div class="prose"><p>If you use hotpatch on Windows 11, the November hotpatch may have already cost your service desk a day. Users cannot print. The Print option is greyed out, every printer shows <strong>Not connected</strong>, even Microsoft Print to PDF, and the <strong>Print Spooler</strong> service is stopped. Start it, and it falls over again.</p>
+<p>Microsoft has confirmed this one, but with a condition. Its service alert <strong>WI1562175</strong> says that devices running the <strong>Forcepoint DLP Endpoint Agent</strong> might experience printing issues after the November hotpatch, <strong>KB5132043</strong>, because "the Print Spooler service fails to start". Affected users "might find that the print option is greyed out or encounter errors when selecting a printer."</p>
+<p>Here is the part that matters. <strong>I have seen exactly the same failure on devices that have no Forcepoint software installed.</strong> Same hotpatch, same dead spooler, same greyed out Print button. So if you have ruled this out because you do not run Forcepoint, rule it back in. And on every one of those devices, <strong>removing the hotpatch brought the spooler back.</strong></p>
+<h2>What we know so far</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Update</td>
+<td>KB5132043, the November 2026 hotpatch, released 10 November</td>
+</tr>
+<tr>
+<td>Builds</td>
+<td>26100.9911 (24H2), 26200.9911 (25H2) and 26300.9911 (26H2)</td>
+</tr>
+<tr>
+<td>Confirmed by Microsoft</td>
+<td>Print Spooler fails to start on devices with Forcepoint DLP Endpoint Agent, tracked as WI1562175</td>
+</tr>
+<tr>
+<td>Also seen</td>
+<td>The same failure on devices without Forcepoint</td>
+</tr>
+<tr>
+<td>Fix</td>
+<td>Not available at the time of writing</td>
+</tr>
+<tr>
+<td>What worked</td>
+<td>Removing the hotpatch package and restarting</td>
+</tr>
+</tbody>
+</table>
+<p>Microsoft's KB page for the hotpatch also lists a separate known issue. Office apps and other apps that load the 32 bit Windows Installer DLL can crash or fail to install, with errors similar to <code>0xC0000099</code>. Microsoft gives a registry workaround for that one, which I cover in the troubleshooting section, because it is worth checking if your spooler errors look similar.</p>
+<h2>Get my scripts</h2>
+<p>I have published the scripts I use for this on GitHub, free to use.</p>
+<ul>
+<li><a href="https://github.com/maheshkumarse16/blog/blob/main/scripts/intune-hotpatch-kb5132043/detect.ps1">Intune Remediations detection script</a></li>
+<li><a href="https://github.com/maheshkumarse16/blog/blob/main/scripts/intune-hotpatch-kb5132043/remediate.ps1">Intune Remediations remediation script</a></li>
+<li><a href="https://github.com/maheshkumarse16/blog/blob/main/scripts/intune-hotpatch-kb5132043/Uninstall-Hotpatch-KB5132043.ps1">Single file version for a platform script or a manual run</a></li>
+</ul>
+<p>They are built to be careful rather than clever.</p>
+<ul>
+<li>They look for the hotpatch package by name, <code>Package_for_HotpatchFix_9911</code>, or by KB number, and remove it with DISM through PowerShell.</li>
+<li>They only remove it when <strong>exactly one</strong> matching package is found. If they find none or several, they list what they found and change nothing.</li>
+<li>They skip any device that already has a restart pending, so you do not stack changes on top of each other.</li>
+<li>They <strong>never force a restart</strong> and they do not trigger an update scan. You stay in control of when users restart.</li>
+<li>The detection output includes the build and the Print Spooler status, so the Intune report tells you which devices were actually broken.</li>
+</ul>
+<p>Read them before you run them, and pilot them first, like any script from the internet.</p>
+<h2>The steps, in order</h2>
+<ol>
+<li><strong>Confirm the symptom.</strong> On an affected device, check that the spooler is stopped and see what the System event log says about it.</li>
+</ol>
+<pre><code class="language-powershell">Get-Service Spooler | Select-Object Status, StartType
+Get-WinEvent -FilterHashtable @{ LogName = 'System'; ProviderName = 'Service Control Manager'; StartTime = (Get-Date).AddDays(-2) } |
+    Where-Object Message -match 'Print Spooler' |
+    Select-Object TimeCreated, Id, Message -First 10
+</code></pre>
+<ol start="2">
+<li><strong>Confirm the hotpatch is the common factor.</strong> Check the build revision and whether the hotpatch package is installed. A UBR of <code>9911</code> means the device is on the November hotpatch.</li>
+</ol>
+<pre><code class="language-powershell">(Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion').UBR
+Get-WindowsPackage -Online |
+    Where-Object { $_.PackageState -eq 'Installed' -and $_.PackageName -match 'HotpatchFix_9911|KB5132043' } |
+    Select-Object PackageName, PackageState
+</code></pre>
+<ol start="3">
+<li><strong>Check for Forcepoint, so you know which case you are in.</strong> This reads the installed programs list, which is much faster than querying installed products through WMI.</li>
+</ol>
+<pre><code class="language-powershell">Get-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*',
+                 'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue |
+    Where-Object DisplayName -like '*Forcepoint*' |
+    Select-Object DisplayName, DisplayVersion
+</code></pre>
+<p>If Forcepoint is installed, you match Microsoft's confirmed case, and Forcepoint has published its own temporary workaround in its support portal. If it is not, you are in the same position I was, and the steps below still apply.</p>
+<ol start="4">
+<li><strong>Give the user a short term fix.</strong> Starting the service can get one urgent print job out. Expect it to stop again.</li>
+</ol>
+<pre><code class="language-powershell">Start-Service Spooler
+</code></pre>
+<ol start="5">
+<li><strong>Stop the hotpatch coming back to more devices.</strong> Before you remove anything, make sure hotpatch is not being offered to devices that do not have it yet. In Intune, check the Windows quality update policies, including any default hotpatch policy you did not create yourself, and stop hotpatch for the affected groups until Microsoft confirms a fix.</li>
+</ol>
+<p><span class="path">Devices &gt; Windows updates &gt; Quality updates</span></p>
+<ol start="6">
+<li><strong>Create the remediation in Intune.</strong> Upload the detection and remediation scripts as a new remediation.</li>
+</ol>
+<p><span class="path">Devices &gt; Scripts and remediations &gt; Remediations &gt; Create</span></p>
+<p>Set <strong>Run this script using the logged on credentials</strong> to <strong>No</strong>, so it runs as SYSTEM. Set <strong>Run script in 64 bit PowerShell</strong> to <strong>Yes</strong>. Leave <strong>Enforce script signature check</strong> set to <strong>No</strong> unless you sign the scripts yourself.</p>
+<ol start="7">
+<li>
+<p><strong>Assign it to a pilot group first.</strong> Pick a handful of affected devices and a schedule such as hourly for the pilot. Use the single file script as a one off platform script instead if you prefer, with the same settings.</p>
+</li>
+<li>
+<p><strong>Restart the pilot devices.</strong> The scripts do not force a restart, and the package is not fully removed until the device restarts. Tell users first, or use your normal restart process.</p>
+</li>
+<li>
+<p><strong>Check the pilot.</strong> After the restart, the detection script should report the hotpatch as not present, with the spooler running. Print a test page to a real printer and to Microsoft Print to PDF.</p>
+</li>
+<li>
+<p><strong>Widen the assignment.</strong> Once the pilot is clean, assign the remediation to every device that reports the hotpatch, and keep an eye on the detection output in the Remediations report.</p>
+</li>
+<li>
+<p><strong>Get the security fixes back.</strong> Removing the hotpatch also removes that month's security fixes. Plan how those devices get them, either through the standard November cumulative update, KB5132061, or through the December security update on 8 December, once you have tested it on a device that had this problem.</p>
+</li>
+</ol>
+<h2>Verify it worked</h2>
+<ul>
+<li><strong>Package gone.</strong> The detection script reports that the hotpatch package is not present.</li>
+<li><strong>Spooler running.</strong> The Print Spooler shows <strong>Running</strong> after a restart, and it stays running after a second restart.</li>
+<li><strong>Printing works.</strong> The Print option is available in apps, printers show as ready, and both a physical printer and Microsoft Print to PDF print a test page.</li>
+<li><strong>Patching plan in place.</strong> Each remediated device has a route to the November or December security fixes.</li>
+</ul>
+<h2>Roll back</h2>
+<p>The scripts only remove one package, so there is little to undo. If you need to stop the remediation, unassign it in Intune. Devices that have already been fixed stay fixed. Once Microsoft confirms a fix for the spooler failure, test it on a pilot group and allow hotpatch again for those devices before you widen it.</p>
+<h2>Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Remediation reports more than one matching package</td>
+<td>An unexpected package name matched</td>
+<td>Read the listed package names and remove the right one by hand</td>
+</tr>
+<tr>
+<td>Detection says a restart is pending and skips the device</td>
+<td>A restart from another update is already queued</td>
+<td>Restart the device, then let the remediation run again</td>
+</tr>
+<tr>
+<td>Spooler still fails after the hotpatch is gone</td>
+<td>A different cause, often a print driver or a third party print agent</td>
+<td>Check the System event log and test with only Microsoft Print to PDF installed</td>
+</tr>
+<tr>
+<td>Office or other apps crash with <code>0xC0000099</code> after the hotpatch</td>
+<td>The separate msi.dll known issue on the same hotpatch</td>
+<td>Microsoft's workaround is to back up the registry, set <code>HotPatchTableSize</code> to 2000 under <code>HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management</code>, and restart</td>
+</tr>
+<tr>
+<td>The hotpatch returns on the next cycle</td>
+<td>Hotpatch is still allowed for that group</td>
+<td>Check the quality update policies again, including any default policy</td>
+</tr>
+</tbody>
+</table>
+<p>Microsoft has confirmed the Forcepoint case, but in my experience the condition is wider than that. If your spooler is dying on hotpatch devices, do not wait for Forcepoint to show up in the investigation. Check for the hotpatch, remove it on a pilot group, and see if printing comes back.</p>
+<div class="refs">
+<p><strong>References</strong></p>
+<ol>
+<li><a href="https://support.microsoft.com/help/5132043">Microsoft support article for hotpatch KB5132043, November 2026</a></li>
+<li><a href="https://support.microsoft.com/en-us/servicing/os/windows-11/2026/11/kb5132061-windows-11-24h2-25h2-26h2-security-update">Microsoft support article for KB5132061, the November 2026 security update</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/release-health/">Microsoft Windows release health</a></li>
+</ol>
+</div></div>
+<nav class="post-nav" aria-label="More posts"><a href="/2026/11/13/microsoft-365-global-outage-exchange-teams-copilot/"><span>Older</span>Microsoft 365 global outage: Exchange Online, Teams, SharePoint and Copilot (MO1550821), now restored for most users</a><a href="/2026/11/29/intune-app-inventory-uninstall-command-install-location/" style="text-align:right"><span>Newer</span>Still remoting in to hunt for uninstall strings? Intune now hands them to you</a></nav>
+<section class="comments" aria-label="Comments">
+<h2>Comments</h2>
+<p class="comments-note">Questions, corrections or your own experience with this? Sign in with GitHub to comment.</p>
+<script src="https://giscus.app/client.js"
+        data-repo="maheshkumarse16/blog"
+        data-repo-id="R_kgDOVQLa_A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOVQLa_M4DJdAM"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async></script>
+</section>
+</article></main><aside><section><h2>About</h2><p>I'm Mahesh, a Senior End User Computing Architect with a long career in enterprise IT. I write here every day about what is new, what is broken and how to fix it across the Microsoft endpoint stack. <a href="/about/">More about me</a></p></section>
+<section><h2>Topics</h2><ul class="tags"><li><a href="/topics/intune/">Intune</a></li><li><a href="/topics/configmgr/">ConfigMgr</a></li><li><a href="/topics/windows-11/">Windows 11</a></li><li><a href="/topics/macos/">macOS</a></li><li><a href="/topics/ios/">iOS</a></li><li><a href="/topics/android/">Android</a></li><li><a href="/topics/cloud-pc/">Cloud PC</a></li><li><a href="/topics/avd/">AVD</a></li><li><a href="/topics/defender/">Defender</a></li><li><a href="/topics/purview/">Purview</a></li><li><a href="/topics/vulnerability-management/">Vulnerability Management</a></li><li><a href="/topics/entra-id/">Entra ID</a></li><li><a href="/topics/microsoft-365/">Microsoft 365</a></li><li><a href="/topics/copilot/">Copilot</a></li></ul></section>
+<section><h2>Recent posts</h2><ul class="recent"><li><a href="/2026/11/29/wsus-removed-windows-server-2028/"><time datetime="2026-11-29">29 November 2026</time>WSUS is not dead yet, but Windows Server 2028 will not let you build a new one. Here is what that means for you</a></li><li><a href="/2026/11/29/november-update-word-printing-fails-zero-size-images/"><time datetime="2026-11-29">29 November 2026</time>Word documents suddenly will not print after the November update? Blame an image you cannot even see</a></li><li><a href="/2026/11/29/intune-ignite-2026-announcements/"><time datetime="2026-11-29">29 November 2026</time>Intune at Ignite 2026: block unapproved AI agents, manage Windows Server and audit against CIS. What actually matters</a></li><li><a href="/2026/11/29/intune-app-inventory-uninstall-command-install-location/"><time datetime="2026-11-29">29 November 2026</time>Still remoting in to hunt for uninstall strings? Intune now hands them to you</a></li><li><a href="/2026/11/29/hotpatch-kb5132043-print-spooler-fails-without-forcepoint/"><time datetime="2026-11-29">29 November 2026</time>Print Spooler dead after the November hotpatch, and you do not even run Forcepoint? Remove KB5132043 with Intune</a></li><li><a href="/2026/11/13/microsoft-365-global-outage-exchange-teams-copilot/"><time datetime="2026-11-13">13 November 2026</time>Microsoft 365 global outage: Exchange Online, Teams, SharePoint and Copilot (MO1550821), now restored for most users</a></li></ul></section></aside></div>
+<footer class="site-foot">
+<span>Copyright 2026 MaheshKumarSE. Views here are my own.</span>
+<span><a href="/feed.xml">RSS</a> &nbsp; <a href="/privacy/">Privacy</a></span>
+</footer>
+</div>
+</body>
+</html>
