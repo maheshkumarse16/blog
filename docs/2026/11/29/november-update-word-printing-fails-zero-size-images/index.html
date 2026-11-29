@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Word documents suddenly will not print after the November update? Blame an image you cannot even see | MaheshKumarSE</title>
+<meta name="description" content="Since the November 2026 security update, some documents fail to print because they contain an image with zero height or width, usually a hidden logo or watermark in a Word template. Microsoft has confirmed it under WI1549472. How to recognise it, find the culprit image, work around it without removing the update, and tell it apart from the hotpatch printer reports.">
+<meta name="author" content="Mahesh">
+<link rel="canonical" href="https://maheshkumarse.com/2026/11/29/november-update-word-printing-fails-zero-size-images/">
+<meta property="og:site_name" content="MaheshKumarSE">
+<meta property="og:title" content="Word documents suddenly will not print after the November update? Blame an image you cannot even see">
+<meta property="og:description" content="Since the November 2026 security update, some documents fail to print because they contain an image with zero height or width, usually a hidden logo or watermark in a Word template. Microsoft has confirmed it under WI1549472. How to recognise it, find the culprit image, work around it without removing the update, and tell it apart from the hotpatch printer reports.">
+<meta property="og:url" content="https://maheshkumarse.com/2026/11/29/november-update-word-printing-fails-zero-size-images/">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="MaheshKumarSE" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-11-29"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Word documents suddenly will not print after the November update? Blame an image you cannot even see", "description": "Since the November 2026 security update, some documents fail to print because they contain an image with zero height or width, usually a hidden logo or watermark in a Word template. Microsoft has confirmed it under WI1549472. How to recognise it, find the culprit image, work around it without removing the update, and tell it apart from the hotpatch printer reports.", "datePublished": "2026-11-29", "author": {"@type": "Person", "name": "Mahesh", "url": "https://maheshkumarse.com/about/"}, "publisher": {"@type": "Person", "name": "Mahesh"}, "mainEntityOfPage": "https://maheshkumarse.com/2026/11/29/november-update-word-printing-fails-zero-size-images/", "keywords": "Windows 11, Microsoft 365, Vulnerability Management"}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="site-head">
+<a class="brand" href="/">MaheshKumar<span>SE</span></a>
+<nav class="nav" aria-label="Main"><a href="/">Home</a><a href="/topics/">Topics</a><a href="/about/">About</a></nav>
+</header>
+<div class="layout"><main><article>
+<header class="post-head"><div class="meta"><span class="kind kind-knownissue">Known issue</span><time datetime="2026-11-29">29 November 2026</time><a class="tag" href="/topics/windows-11/">Windows 11</a><a class="tag" href="/topics/microsoft-365/">Microsoft 365</a><a class="tag" href="/topics/vulnerability-management/">Vulnerability Management</a></div><h1>Word documents suddenly will not print after the November update? Blame an image you cannot even see</h1><p class="dek">Since the November 2026 security update, some documents fail to print because they contain an image with zero height or width, usually a hidden logo or watermark in a Word template. Microsoft has confirmed it under WI1549472. How to recognise it, find the culprit image, work around it without removing the update, and tell it apart from the hotpatch printer reports.</p>
+<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-11-29">29 November 2026</time><span>5 min read</span></div>
+</header>
+<div class="prose"><p>This one looks like a printer problem, a driver problem and a Word problem all at once, and it is none of those. Users click Print, nothing comes out, and the same printer prints everything else fine. Other documents from the same user work. Only certain documents fail, usually the ones built from company templates.</p>
+<p>The cause is the <strong>November 2026 security update</strong>. Microsoft has confirmed that printing can fail for documents containing an image that is rendered with <strong>zero height or width</strong>. Microsoft tracks it as <strong>WI1549472</strong> in the Microsoft 365 admin center under Windows release health.</p>
+<h2>What Microsoft says</h2>
+<p>In Microsoft's words, printing "might fail for documents containing images rendered with a height or width value of zero at the selected printing resolution." The issue mainly shows up in <strong>Microsoft Word</strong> documents printed through the classic Windows graphics path (GDI), but Microsoft says other applications may be affected too.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Started with</td>
+<td>The November 2026 security updates, released 10 November</td>
+</tr>
+<tr>
+<td>Client</td>
+<td>Windows 10 and later, including Windows 11 24H2, 25H2 and 26H2</td>
+</tr>
+<tr>
+<td>Server</td>
+<td>Windows Server 2016 and later</td>
+</tr>
+<tr>
+<td>Tracked as</td>
+<td>WI1549472</td>
+</tr>
+<tr>
+<td>Fix</td>
+<td>Not available at the time of writing. The November preview update, KB5132057, does not list it as fixed</td>
+</tr>
+</tbody>
+</table>
+<p>The phrase "at the selected printing resolution" is the important part. The image does not have to be exactly zero in size. A tiny image, such as a spacer a fraction of a point high, can round down to zero pixels when the printer driver renders it. That is why one document can print on one printer and fail on another with a different resolution setting.</p>
+<h2>Why it hits company templates</h2>
+<p>Invisible images are more common than you would think. Document templates often carry them for watermarks, for anchoring layout, as spacers in headers and footers, or as leftovers from document generation systems. Nobody sees them, so nobody removes them. After the November update, those are exactly the documents that stop printing.</p>
+<h2>How to recognise it</h2>
+<ul>
+<li>Only some documents fail, and the same printer prints other documents normally.</li>
+<li>The failing documents share a template, a header or a footer.</li>
+<li>The problem started after the November update was installed on the machine that prints, which for shared print servers means the server too.</li>
+<li>Printing the same document from a device that does not have the November update works.</li>
+</ul>
+<h2>Find the invisible image</h2>
+<ol>
+<li>Open the failing document in Word.</li>
+<li>Go to <strong>Home &gt; Select &gt; Selection Pane</strong>. It lists every object in the document body, including hidden ones.</li>
+<li>Open the header and footer by double clicking at the top of the page, then open the Selection Pane again. Templates often hide the culprit there.</li>
+<li>Select each object and check its size under <strong>Picture Format &gt; Size</strong>. Look for anything at or near zero height or width.</li>
+</ol>
+<p>If the document is long or has many sections, this short Word macro lists every picture and shape smaller than one point in either direction, including those in headers and footers. Press Alt and F11 in Word, insert a module, paste it in and run it.</p>
+<pre><code class="language-vb">Sub FindTinyImages()
+    Dim sec As Section, hf As HeaderFooter, shp As Shape, ish As InlineShape
+    Dim report As String
+    For Each shp In ActiveDocument.Shapes
+        If shp.Width &lt; 1 Or shp.Height &lt; 1 Then report = report &amp; &quot;Body shape: &quot; &amp; shp.Name &amp; vbCrLf
+    Next shp
+    For Each ish In ActiveDocument.InlineShapes
+        If ish.Width &lt; 1 Or ish.Height &lt; 1 Then report = report &amp; &quot;Body inline picture&quot; &amp; vbCrLf
+    Next ish
+    For Each sec In ActiveDocument.Sections
+        For Each hf In sec.Headers
+            For Each shp In hf.Shapes
+                If shp.Width &lt; 1 Or shp.Height &lt; 1 Then report = report &amp; &quot;Header/footer shape: &quot; &amp; shp.Name &amp; vbCrLf
+            Next shp
+        Next hf
+        For Each hf In sec.Footers
+            For Each ish In hf.Range.InlineShapes
+                If ish.Width &lt; 1 Or ish.Height &lt; 1 Then report = report &amp; &quot;Footer inline picture&quot; &amp; vbCrLf
+            Next ish
+        Next hf
+    Next sec
+    If report = &quot;&quot; Then report = &quot;No images under one point found.&quot;
+    MsgBox report
+End Sub
+</code></pre>
+<p>Delete the image, or give it a real size, then print again.</p>
+<h2>Work around it without removing the update</h2>
+<ul>
+<li><strong>Fix the template, not every document.</strong> If the culprit lives in a company template, correct it once in the template and republish it. New documents will print, and you can fix existing ones as users report them.</li>
+<li><strong>Save as PDF from Word and print the PDF.</strong> Use <strong>File &gt; Save As</strong> and choose PDF, rather than printing to a PDF printer. Word's own PDF export does not go through the print path, so this is worth testing as a quick fix for a user who needs a printout now.</li>
+<li><strong>Do not uninstall the November update.</strong> It carries security fixes. Removing it from client devices or print servers to fix one class of documents trades a nuisance for real exposure.</li>
+<li><strong>Watch the release notes.</strong> Microsoft has not offered a Known Issue Rollback for this one. Check WI1549472 in the admin center and the December security update notes on 8 December.</li>
+</ul>
+<h2>A different printing problem: the November hotpatch</h2>
+<p>Do not confuse this issue with a separate set of reports about the November <strong>hotpatch</strong>, KB5132043. Admins on hotpatch devices have reported every printer, including Microsoft Print to PDF, showing <strong>Not connected</strong>, with the Print Spooler service stopping after a restart. That is a completely different symptom. At the time of writing, Microsoft has not listed it as a known issue on the hotpatch release notes.</p>
+<p>If you see that pattern on hotpatch devices, check whether the <strong>Print Spooler</strong> service is running, look in the System event log for Service Control Manager errors about it, and test whether replacing the hotpatch with the standard cumulative update, KB5132061, on a single device clears it.</p>
+<h2>What to tell your service desk</h2>
+<ul>
+<li>If one document will not print but others do, check for the invisible image before reinstalling drivers or removing printers.</li>
+<li>If every printer on a hotpatch device shows Not connected, that is the spooler issue, not this one, so escalate it.</li>
+<li>Nobody should uninstall the November update as a fix.</li>
+</ul>
+<div class="refs">
+<p><strong>References</strong></p>
+<ol>
+<li><a href="https://support.microsoft.com/en-us/servicing/os/windows-11/2026/11/kb5132061-windows-11-24h2-25h2-26h2-security-update">Microsoft support article for KB5132061, the November 2026 security update</a></li>
+<li><a href="https://support.microsoft.com/en-us/servicing/os/windows-11/2026/11/kb5132057-windows-11-25h2-26h2-update">Microsoft support article for KB5132057, the November 2026 preview update</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/release-health/">Microsoft Windows release health</a></li>
+</ol>
+</div></div>
+<nav class="post-nav" aria-label="More posts"><a href="/2026/11/29/intune-ignite-2026-announcements/"><span>Older</span>Intune at Ignite 2026: block unapproved AI agents, manage Windows Server and audit against CIS. What actually matters</a><a href="/2026/11/29/wsus-removed-windows-server-2028/" style="text-align:right"><span>Newer</span>WSUS is not dead yet, but Windows Server 2028 will not let you build a new one. Here is what that means for you</a></nav>
+<section class="comments" aria-label="Comments">
+<h2>Comments</h2>
+<p class="comments-note">Questions, corrections or your own experience with this? Sign in with GitHub to comment.</p>
+<script src="https://giscus.app/client.js"
+        data-repo="maheshkumarse16/blog"
+        data-repo-id="R_kgDOVQLa_A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOVQLa_M4DJdAM"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async></script>
+</section>
+</article></main><aside><section><h2>About</h2><p>I'm Mahesh, a Senior End User Computing Architect with a long career in enterprise IT. I write here every day about what is new, what is broken and how to fix it across the Microsoft endpoint stack. <a href="/about/">More about me</a></p></section>
+<section><h2>Topics</h2><ul class="tags"><li><a href="/topics/intune/">Intune</a></li><li><a href="/topics/configmgr/">ConfigMgr</a></li><li><a href="/topics/windows-11/">Windows 11</a></li><li><a href="/topics/macos/">macOS</a></li><li><a href="/topics/ios/">iOS</a></li><li><a href="/topics/android/">Android</a></li><li><a href="/topics/cloud-pc/">Cloud PC</a></li><li><a href="/topics/avd/">AVD</a></li><li><a href="/topics/defender/">Defender</a></li><li><a href="/topics/purview/">Purview</a></li><li><a href="/topics/vulnerability-management/">Vulnerability Management</a></li><li><a href="/topics/entra-id/">Entra ID</a></li><li><a href="/topics/microsoft-365/">Microsoft 365</a></li><li><a href="/topics/copilot/">Copilot</a></li></ul></section>
+<section><h2>Recent posts</h2><ul class="recent"><li><a href="/2026/11/29/wsus-removed-windows-server-2028/"><time datetime="2026-11-29">29 November 2026</time>WSUS is not dead yet, but Windows Server 2028 will not let you build a new one. Here is what that means for you</a></li><li><a href="/2026/11/29/november-update-word-printing-fails-zero-size-images/"><time datetime="2026-11-29">29 November 2026</time>Word documents suddenly will not print after the November update? Blame an image you cannot even see</a></li><li><a href="/2026/11/29/intune-ignite-2026-announcements/"><time datetime="2026-11-29">29 November 2026</time>Intune at Ignite 2026: block unapproved AI agents, manage Windows Server and audit against CIS. What actually matters</a></li><li><a href="/2026/11/29/intune-app-inventory-uninstall-command-install-location/"><time datetime="2026-11-29">29 November 2026</time>Still remoting in to hunt for uninstall strings? Intune now hands them to you</a></li><li><a href="/2026/11/13/microsoft-365-global-outage-exchange-teams-copilot/"><time datetime="2026-11-13">13 November 2026</time>Microsoft 365 global outage: Exchange Online, Teams, SharePoint and Copilot (MO1550821), now restored for most users</a></li><li><a href="/2026/11/12/microsoft-copilot-requirements-endpoint-checklist/"><time datetime="2026-11-12">12 November 2026</time>Microsoft Copilot requirements explained: an endpoint and network checklist before you assign licences</a></li></ul></section></aside></div>
+<footer class="site-foot">
+<span>Copyright 2026 MaheshKumarSE. Views here are my own.</span>
+<span><a href="/feed.xml">RSS</a> &nbsp; <a href="/privacy/">Privacy</a></span>
+</footer>
+</div>
+</body>
+</html>
