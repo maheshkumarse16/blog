@@ -64,6 +64,17 @@ Win32 apps are read from the registry Uninstall keys, both machine wide and per 
 
 9. **Add the columns.** Use **Columns** to show **Install location**, **Uninstall command** and **Installed for**. Use **Export** if you want the whole list in a spreadsheet, which is the quickest way to work through a large clean up.
 
+<figure>
+<a href="/images/2026/11/intune-app-inventory-illustration.png"><img src="/images/2026/11/intune-app-inventory-illustration.png" alt="Illustration of the Intune App inventory tab for a Windows device, listing apps with publisher, version, installed for, install date, architecture, install location and uninstall command columns" width="2400" height="1350"></a>
+<figcaption>Illustration of the App inventory tab, recreated with example data. The device, apps and users are made up, and your columns may be in a different order. Select the image to open it full size.</figcaption>
+</figure>
+
+<figure>
+<img src="/images/2026/11/intune-app-inventory-closeup.png" alt="Close up of the App inventory columns Name, Installed for, Install location and Uninstall command, with the MsiExec /I switch on the Adobe Acrobat Reader row and the User scope on the Zoom Workplace row highlighted" width="1480" height="594">
+<figcaption>A closer look at the columns that matter for packaging. The highlighted <code>/I</code> and the per user install are the two traps covered in steps 10 and 12.</figcaption>
+</figure>
+
+
 10. **Turn the uninstall string into a silent command.** This is where experience matters, because the value is copied straight from the registry and it is not always ready to deploy. Many MSI apps record their uninstall string as `MsiExec.exe /I{GUID}`. The `/I` switch opens the installer in maintenance mode. It does not remove the app. For a silent removal, swap it for `/X` and add quiet switches.
 
 ```powershell

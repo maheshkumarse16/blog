@@ -28,7 +28,7 @@
 </header>
 <div class="layout"><main><article>
 <header class="post-head"><div class="meta"><span class="kind kind-howto">How to</span><time datetime="2026-11-29">29 November 2026</time><a class="tag" href="/topics/intune/">Intune</a><a class="tag" href="/topics/windows-11/">Windows 11</a></div><h1>Still remoting in to hunt for uninstall strings? Intune now hands them to you</h1><p class="dek">Intune App inventory shows every app on a Windows device, including the install location and the uninstall command, without remoting in or digging through the registry. Here is how to switch it on with a Properties catalog policy, the two properties people forget to tick, and how to turn an uninstall string into something you can actually deploy.</p>
-<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-11-29">29 November 2026</time><span>7 min read</span></div>
+<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-11-29">29 November 2026</time><span>8 min read</span></div>
 </header>
 <div class="prose"><p>Every packager knows the routine. A ticket says an old app needs to go. You remote onto a machine, open the registry, scroll through the Uninstall keys, find a GUID that looks right, guess the install folder for the detection rule, and hope <code>MsiExec /X</code> works first time. Multiply that by every app in a legacy clean up and it eats a week.</p>
 <p>You do not need to do that anymore. <strong>Intune App inventory</strong> lists every app on a Windows device, whether Intune installed it or not, and it can show the <strong>install location</strong> and the <strong>uninstall command</strong> for each one. It refreshes several times a day and it is on one screen in the admin center.</p>
@@ -116,12 +116,20 @@
 </ol>
 <p><span class="path">Devices &gt; All devices &gt; (device) &gt; All apps &gt; App inventory</span></p>
 <ol start="9">
-<li>
-<p><strong>Add the columns.</strong> Use <strong>Columns</strong> to show <strong>Install location</strong>, <strong>Uninstall command</strong> and <strong>Installed for</strong>. Use <strong>Export</strong> if you want the whole list in a spreadsheet, which is the quickest way to work through a large clean up.</p>
-</li>
-<li>
-<p><strong>Turn the uninstall string into a silent command.</strong> This is where experience matters, because the value is copied straight from the registry and it is not always ready to deploy. Many MSI apps record their uninstall string as <code>MsiExec.exe /I{GUID}</code>. The <code>/I</code> switch opens the installer in maintenance mode. It does not remove the app. For a silent removal, swap it for <code>/X</code> and add quiet switches.</p>
-</li>
+<li><strong>Add the columns.</strong> Use <strong>Columns</strong> to show <strong>Install location</strong>, <strong>Uninstall command</strong> and <strong>Installed for</strong>. Use <strong>Export</strong> if you want the whole list in a spreadsheet, which is the quickest way to work through a large clean up.</li>
+</ol>
+<figure>
+<a href="/images/2026/11/intune-app-inventory-illustration.png"><img src="/images/2026/11/intune-app-inventory-illustration.png" alt="Illustration of the Intune App inventory tab for a Windows device, listing apps with publisher, version, installed for, install date, architecture, install location and uninstall command columns" width="2400" height="1350"></a>
+<figcaption>Illustration of the App inventory tab, recreated with example data. The device, apps and users are made up, and your columns may be in a different order. Select the image to open it full size.</figcaption>
+</figure>
+
+<figure>
+<img src="/images/2026/11/intune-app-inventory-closeup.png" alt="Close up of the App inventory columns Name, Installed for, Install location and Uninstall command, with the MsiExec /I switch on the Adobe Acrobat Reader row and the User scope on the Zoom Workplace row highlighted" width="1480" height="594">
+<figcaption>A closer look at the columns that matter for packaging. The highlighted <code>/I</code> and the per user install are the two traps covered in steps 10 and 12.</figcaption>
+</figure>
+
+<ol start="10">
+<li><strong>Turn the uninstall string into a silent command.</strong> This is where experience matters, because the value is copied straight from the registry and it is not always ready to deploy. Many MSI apps record their uninstall string as <code>MsiExec.exe /I{GUID}</code>. The <code>/I</code> switch opens the installer in maintenance mode. It does not remove the app. For a silent removal, swap it for <code>/X</code> and add quiet switches.</li>
 </ol>
 <pre><code class="language-powershell"># Value shown in App inventory
 # MsiExec.exe /I{3C7A8F12-4B6D-4E2A-9F1C-8D5E2A7B6C40}
