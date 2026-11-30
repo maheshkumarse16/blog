@@ -1,10 +1,10 @@
 ---
-title: "Hurry up, free Microsoft certification vouchers are available for Certification Week"
+title: "Free Microsoft certification exam vouchers for Certification Week"
 date: 2026-10-26
 author: Mahesh
 type: What's new
 description: "Microsoft Certification Week is giving away 100% exam vouchers through LevelUp to people at Microsoft partner organisations. Complete a prep course, score 80% or more on one practice test, and the voucher is yours. Stock is limited, so do not leave it."
-tags: [Intune, ConfigMgr, Windows 11, macOS, iOS, Android, Cloud PC, AVD, Defender, Purview, Vulnerability Management, Entra ID, Microsoft 365, Copilot]
+tags: [Intune, Defender, Purview, Microsoft 365]
 ---
 
 <figure>

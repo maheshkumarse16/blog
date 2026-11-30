@@ -21,7 +21,11 @@ SITE = {
     "name": "MaheshKumarSE",
     "url": "https://maheshkumarse.com",
     "author": "Mahesh",
-        "description": "Practical notes on Intune, ConfigMgr, Windows 11, Cloud PC, AVD, Defender, Purview and Microsoft 365. What is new, what is broken, how to fix it and how to roll it out.",
+    "email": "contact@maheshkumarse.com",
+    # Google AdSense publisher ID, for example "ca-pub-1234567890123456".
+    # When set, the AdSense script and verification tag go on every page and ads.txt is written.
+    "adsense_client": "",
+    "description": "Practical notes on Intune, ConfigMgr, Windows 11, Cloud PC, AVD, Defender, Purview and Microsoft 365. What is new, what is broken, how to fix it and how to roll it out.",
 }
 TOPICS = [
     ("Intune", "intune", "Microsoft Intune policies, apps, enrolment and reporting."),
@@ -122,15 +126,21 @@ def load_posts():
     return posts
 
 
-def page(title, body, *, path, description, current="", head_extra="", sidebar=""):
+def page(title, body, *, path, description, current="", head_extra="", sidebar="", noindex=False):
     full_title = SITE["name"] if title == SITE["name"] else f"{title} | {SITE['name']}"
     url = SITE["url"] + path
     nav = "".join(
         f'<a href="{href}"{" aria-current=\"page\"" if key == current else ""}>{label}</a>'
-        for key, href, label in [("home", "/", "Home"), ("topics", "/topics/", "Topics"), ("about", "/about/", "About")]
+        for key, href, label in [("home", "/", "Home"), ("topics", "/topics/", "Topics"), ("about", "/about/", "About"), ("contact", "/contact/", "Contact")]
     )
     layout = f'<div class="layout"><main>{body}</main><aside>{sidebar}</aside></div>' if sidebar else f'<div class="layout" style="grid-template-columns:minmax(0,1fr)"><main>{body}</main></div>'
     year = dt.date.today().year
+    robots = '<meta name="robots" content="noindex">\n' if noindex else ""
+    ads = ""
+    if SITE["adsense_client"]:
+        c = esc(SITE["adsense_client"])
+        ads = (f'<meta name="google-adsense-account" content="{c}">\n'
+               f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={c}" crossorigin="anonymous"></script>\n')
     return f"""<!doctype html>
 <html lang="en-GB">
 <head>
@@ -139,7 +149,7 @@ def page(title, body, *, path, description, current="", head_extra="", sidebar="
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(description)}">
 <meta name="author" content="{esc(SITE['author'])}">
-<link rel="canonical" href="{esc(url)}">
+{robots}<link rel="canonical" href="{esc(url)}">
 <meta property="og:site_name" content="{esc(SITE['name'])}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
@@ -151,7 +161,7 @@ def page(title, body, *, path, description, current="", head_extra="", sidebar="
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="/style.css">
-{head_extra}
+{ads}{head_extra}
 </head>
 <body>
 <div class="wrap">
@@ -162,7 +172,7 @@ def page(title, body, *, path, description, current="", head_extra="", sidebar="
 {layout}
 <footer class="site-foot">
 <span>Copyright {year} {esc(SITE['name'])}. Views here are my own.</span>
-<span><a href="/feed.xml">RSS</a> &nbsp; <a href="/privacy/">Privacy</a></span>
+<span class="foot-links"><a href="/about/">About</a> &nbsp; <a href="/contact/">Contact</a> &nbsp; <a href="/privacy/">Privacy Policy</a> &nbsp; <a href="/disclaimer/">Disclaimer</a> &nbsp; <a href="/feed.xml">RSS</a></span>
 </footer>
 </div>
 </body>
@@ -170,13 +180,19 @@ def page(title, body, *, path, description, current="", head_extra="", sidebar="
 """
 
 
+def live_topics(posts):
+    """Topics that have at least one post. Empty topics get no page and no links."""
+    used = {t for p in posts for t in p["tags"]}
+    return [t for t in TOPICS if t[0] in used]
+
+
 def sidebar(posts):
-    tags = "".join(f'<li><a href="{topic_url(t)}">{esc(t)}</a></li>' for t in TOPIC_NAMES)
+    tags = "".join(f'<li><a href="{topic_url(t[0])}">{esc(t[0])}</a></li>' for t in live_topics(posts))
     recent = "".join(
         f'<li><a href="{p["path"]}"><time datetime="{p["date"]}">{nice_date(p["date"])}</time>{esc(p["title"])}</a></li>'
         for p in posts[:6]
     )
-    return f"""<section><h2>About</h2><p>I'm Mahesh, a Senior End User Computing Architect with a long career in enterprise IT. I write here every day about what is new, what is broken and how to fix it across the Microsoft endpoint stack. <a href="/about/">More about me</a></p></section>
+    return f"""<section><h2>About</h2><p>I'm Mahesh, a Senior End User Computing Architect with a long career in enterprise IT. I write here regularly about what is new, what is broken and how to fix it across the Microsoft endpoint stack. <a href="/about/">More about me</a></p></section>
 <section><h2>Topics</h2><ul class="tags">{tags}</ul></section>
 <section><h2>Recent posts</h2><ul class="recent">{recent}</ul></section>"""
 
@@ -242,16 +258,15 @@ def build():
 
     # Topics index and one page per topic
     rows = ""
-    for name, slug, blurb in TOPICS:
+    for name, slug, blurb in live_topics(posts):
         tp = [p for p in posts if name in p["tags"]]
         lis = "".join(f'<li><time datetime="{p["date"]}">{p["date"]:%d %b %Y}</time><a href="{p["path"]}">{esc(p["title"])}</a></li>' for p in tp[:5])
         more = f'<p class="more"><a href="/topics/{slug}/">All {len(tp)} posts on {esc(name)}</a></p>' if len(tp) > 5 else ""
-        empty = "" if tp else '<p class="soon">Posts coming soon.</p>'
-        rows += f'<section class="topic"><h2><a href="/topics/{slug}/">{esc(name)}</a></h2><p class="blurb">{esc(blurb)}</p><ul>{lis}</ul>{more}{empty}</section>'
+        rows += f'<section class="topic"><h2><a href="/topics/{slug}/">{esc(name)}</a></h2><p class="blurb">{esc(blurb)}</p><ul>{lis}</ul>{more}</section>'
         items = "".join(
             f'<li>{meta_line(p)}<h2><a href="{p["path"]}">{esc(p["title"])}</a></h2><p>{esc(p["description"])}</p></li>'
             for p in tp
-        ) or '<li><p>Posts on this topic are coming soon.</p></li>'
+        )
         tbody = f'<header class="page-head"><h1>{esc(name)}</h1><p class="dek">{esc(blurb)}</p></header><ul class="post-list">{items}</ul>'
         write(f"/topics/{slug}/", page(name, tbody, path=f"/topics/{slug}/", description=blurb, current="topics", sidebar=side))
     topics_body = f'<header class="page-head"><h1>Topics</h1></header>{rows}'
@@ -266,7 +281,7 @@ def build():
 
     # 404
     nf = '<header class="page-head"><h1>Page not found</h1></header><div class="prose"><p>That page doesn\'t exist. Try the <a href="/">latest posts</a> or browse by <a href="/topics/">topic</a>.</p></div>'
-    (OUT / "404.html").write_text(page("Page not found", nf, path="/404.html", description=SITE["description"]), encoding="utf-8")
+    (OUT / "404.html").write_text(page("Page not found", nf, path="/404.html", description=SITE["description"], noindex=True), encoding="utf-8")
 
     # RSS
     def rfc(d):
@@ -284,12 +299,21 @@ def build():
     )
 
     # Sitemap and robots
-    urls = ["/", "/topics/"] + [f"/topics/{t[1]}/" for t in TOPICS] + [f"/{pg.stem}/" for pg in sorted((ROOT / "pages").glob("*.md"))] + [p["path"] for p in posts]
+    latest = posts[0]["date"].isoformat() if posts else dt.date.today().isoformat()
+    urls = [("/", latest), ("/topics/", latest)]
+    for name, slug, _ in live_topics(posts):
+        urls.append((f"/topics/{slug}/", next(p["date"].isoformat() for p in posts if name in p["tags"])))
+    urls += [(f"/{pg.stem}/", None) for pg in sorted((ROOT / "pages").glob("*.md"))]
+    urls += [(p["path"], p["date"].isoformat()) for p in posts]
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-        + "".join(f"<url><loc>{SITE['url']}{u}</loc></url>" for u in urls) + "</urlset>",
+        + "".join(f"<url><loc>{SITE['url']}{u}</loc>" + (f"<lastmod>{m}</lastmod>" if m else "") + "</url>" for u, m in urls)
+        + "</urlset>",
         encoding="utf-8",
     )
+    if SITE["adsense_client"]:
+        pub = SITE["adsense_client"].removeprefix("ca-")
+        (OUT / "ads.txt").write_text(f"google.com, {pub}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE['url']}/sitemap.xml\n", encoding="utf-8")
 
     # Static assets
