@@ -3,7 +3,7 @@ title: "Intune at Ignite 2026: block unapproved AI agents, manage Windows Server
 date: 2026-11-29
 author: Mahesh
 type: What's new
-description: "Microsoft announced a long list of Intune features at Ignite 2026. Compliance rules for unsanctioned AI agents, app protection for ChatGPT and Claude, Windows Server management with Autopatch, CIS benchmark auditing and more. What each one does, where it stands, and which ones I would pilot first."
+description: "Microsoft announced a long list of Intune features at Ignite 2026. Compliance rules for unsanctioned AI agents, app protection for AI apps such as ChatGPT, Windows Server management with Autopatch, CIS benchmark auditing and more. What each one does, where it stands, and which ones I would pilot first."
 tags: [Intune, Windows 11, Copilot, Defender, Vulnerability Management]
 ---
 
@@ -15,7 +15,7 @@ The theme is obvious. Intune is being positioned as the control plane for AI on 
 
 **Software compliance policy (public preview).** This is the one I expect most organisations to switch on early. You define which agents are not sanctioned, and Windows devices that run them become **noncompliant**. Conditional Access then blocks those devices from corporate resources, and users are guided to remove the agent. If you have been worried about people quietly installing AI agents with access to their files and mail, this is the first native control for it.
 
-**App protection policies for AI apps.** App protection policies, the same data controls you use for Outlook and Teams on mobile, now apply to AI apps. Microsoft Copilot, GitHub Copilot, Anthropic Claude and OpenAI ChatGPT have integrated the Intune SDK. In practice that means you can stop copy and paste of corporate data into those apps, or allow it only from managed apps, the same way you do for any other managed app. Microsoft's post does not give a status for this one, so check the app and platform you care about before you plan around it.
+**App protection policies for AI apps.** App protection policies, the same data controls you use for Outlook and Teams on mobile, now apply to AI apps. Microsoft Copilot, GitHub Copilot, OpenAI ChatGPT and other popular AI apps have integrated the Intune SDK. In practice that means you can stop copy and paste of corporate data into those apps, or allow it only from managed apps, the same way you do for any other managed app. Microsoft's post does not give a status for this one, so check the app and platform you care about before you plan around it.
 
 **MXC container policies (rolling out).** Approved agents can run inside Microsoft Execution Containers, and Intune can set guardrails on what those containers reach on the file system and the network.
 

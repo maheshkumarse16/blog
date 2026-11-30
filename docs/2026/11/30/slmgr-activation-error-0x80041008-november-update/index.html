@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>slmgr failing with 0x80041008 after the November update? Your KMS scripts are not broken. Here is the out of band fix | MaheshKumarSE</title>
+<meta name="description" content="After the November 2026 security update, slmgr commands that install a product key or set the KMS domain started failing with 0x80041008 Invalid parameter on several Windows and Windows Server versions. Microsoft released out of band updates on 13 November to fix it. Which versions are affected, which KB fixes each one, and how to get it onto devices and servers.">
+<meta name="author" content="Mahesh">
+<link rel="canonical" href="https://maheshkumarse.com/2026/11/30/slmgr-activation-error-0x80041008-november-update/">
+<meta property="og:site_name" content="MaheshKumarSE">
+<meta property="og:title" content="slmgr failing with 0x80041008 after the November update? Your KMS scripts are not broken. Here is the out of band fix">
+<meta property="og:description" content="After the November 2026 security update, slmgr commands that install a product key or set the KMS domain started failing with 0x80041008 Invalid parameter on several Windows and Windows Server versions. Microsoft released out of band updates on 13 November to fix it. Which versions are affected, which KB fixes each one, and how to get it onto devices and servers.">
+<meta property="og:url" content="https://maheshkumarse.com/2026/11/30/slmgr-activation-error-0x80041008-november-update/">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="MaheshKumarSE" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-11-30"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "slmgr failing with 0x80041008 after the November update? Your KMS scripts are not broken. Here is the out of band fix", "description": "After the November 2026 security update, slmgr commands that install a product key or set the KMS domain started failing with 0x80041008 Invalid parameter on several Windows and Windows Server versions. Microsoft released out of band updates on 13 November to fix it. Which versions are affected, which KB fixes each one, and how to get it onto devices and servers.", "datePublished": "2026-11-30", "author": {"@type": "Person", "name": "Mahesh", "url": "https://maheshkumarse.com/about/"}, "publisher": {"@type": "Person", "name": "Mahesh"}, "mainEntityOfPage": "https://maheshkumarse.com/2026/11/30/slmgr-activation-error-0x80041008-november-update/", "keywords": "Windows 11, Vulnerability Management, ConfigMgr"}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="site-head">
+<a class="brand" href="/">MaheshKumar<span>SE</span></a>
+<nav class="nav" aria-label="Main"><a href="/">Home</a><a href="/topics/">Topics</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+</header>
+<div class="layout"><main><article>
+<header class="post-head"><div class="meta"><span class="kind kind-fix">Fix</span><time datetime="2026-11-30">30 November 2026</time><a class="tag" href="/topics/windows-11/">Windows 11</a><a class="tag" href="/topics/vulnerability-management/">Vulnerability Management</a><a class="tag" href="/topics/configmgr/">ConfigMgr</a></div><h1>slmgr failing with 0x80041008 after the November update? Your KMS scripts are not broken. Here is the out of band fix</h1><p class="dek">After the November 2026 security update, slmgr commands that install a product key or set the KMS domain started failing with 0x80041008 Invalid parameter on several Windows and Windows Server versions. Microsoft released out of band updates on 13 November to fix it. Which versions are affected, which KB fixes each one, and how to get it onto devices and servers.</p>
+<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-11-30">30 November 2026</time><span>6 min read</span></div>
+</header>
+<div class="prose"><p>This is the kind of problem that wastes an afternoon because everyone looks in the wrong place. An imaging task sequence, a KMS setup script or a server build suddenly fails at the activation step. The command has not changed in years. Run it by hand and you get this.</p>
+<p><code>Error: 0x80041008 Invalid parameter (SWbemObjectEx)</code></p>
+<p>Your script is fine. The <strong>November 2026 security update</strong> broke some <code>slmgr.vbs</code> operations. Microsoft confirmed it and, on <strong>13 November</strong>, released out of band updates to fix it.</p>
+<h2>What broke</h2>
+<p>According to Microsoft, after the November security updates, "certain Windows licensing and activation operations" using SLMGR could fail with 0x80041008. The two commands people hit most are these.</p>
+<ul>
+<li><code>slmgr.vbs /ipk</code>, to install a product key.</li>
+<li><code>slmgr.vbs /skms-domain</code>, to set the KMS search domain.</li>
+</ul>
+<p>Microsoft is clear about what this does <strong>not</strong> affect. Devices that were already activated stayed activated, and devices that did not need extra slmgr commands were not affected. Microsoft described the impact as a limited number of enterprise devices. In practice that means imaging, server builds, KMS configuration and any automation that sets keys or KMS settings after deployment.</p>
+<p>Windows 11 24H2, 25H2 and 26H2 are not on the list of systems that needed the out of band fix.</p>
+<h2>Where this bites in practice</h2>
+<ul>
+<li><strong>Windows 10 Extended Security Updates.</strong> If you are paying for ESU on Windows 10 22H2, the ESU key is installed with <code>slmgr /ipk</code> and activated with <code>slmgr /ato</code>. A device that has not had its ESU key installed yet cannot take it while this bug is present, and that can quietly leave it outside ESU coverage. Check these first.</li>
+<li><strong>Configuration Manager and MDT task sequences.</strong> Any step that installs a MAK or KMS client key, or points the device at a KMS host, fails here. The build often carries on and leaves an unactivated machine at the end.</li>
+<li><strong>Server builds.</strong> Templates and scripts that set the edition key or the KMS search domain during deployment fail at that step.</li>
+<li><strong>Edition changes.</strong> Moving a device between editions with a new key uses the same command and fails the same way.</li>
+</ul>
+<p>If none of these apply to you, and your devices activate automatically, you may never have seen this error at all.</p>
+<h2>The fix for each version</h2>
+<p>All of these were released on 13 November 2026. They are cumulative, so they include the November security update as well.</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Out of band update</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows 11 23H2</td>
+<td><a href="https://support.microsoft.com/help/5136483">KB5136483</a></td>
+</tr>
+<tr>
+<td>Windows Server 2025</td>
+<td><a href="https://support.microsoft.com/help/5136489">KB5136489</a></td>
+</tr>
+<tr>
+<td>Windows Server 2022</td>
+<td><a href="https://support.microsoft.com/help/5136487">KB5136487</a></td>
+</tr>
+<tr>
+<td>Windows Server 2019 and Windows 10 Enterprise LTSC 2019</td>
+<td><a href="https://support.microsoft.com/help/5136490">KB5136490</a></td>
+</tr>
+<tr>
+<td>Windows 10 22H2 with ESU, and Windows 10 Enterprise LTSC 2021</td>
+<td><a href="https://support.microsoft.com/help/5136493">KB5136493</a></td>
+</tr>
+</tbody>
+</table>
+<h2>The steps, in order</h2>
+<ol>
+<li><strong>Confirm the error.</strong> Run the command that fails and check the output. You are looking for 0x80041008 with Invalid parameter.</li>
+</ol>
+<pre><code class="language-powershell">cscript //nologo C:\Windows\System32\slmgr.vbs /skms-domain contoso.com
+</code></pre>
+<ol start="2">
+<li><strong>Confirm the November update is installed.</strong> On Windows 11 23H2, the November security update is KB5131087. On other versions, check Update history for the November 2026 security update.</li>
+</ol>
+<pre><code class="language-powershell">Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 5
+</code></pre>
+<ol start="3">
+<li><strong>Find the version and build.</strong> Use this to pick the right fix from the table above.</li>
+</ol>
+<pre><code class="language-powershell">Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' |
+    Select-Object ProductName, DisplayVersion, CurrentBuild, UBR
+</code></pre>
+<ol start="4">
+<li><strong>Check whether the device is affected at all.</strong> If the device is already activated and your process does not run slmgr after deployment, you do not need the fix. Check the activation state first.</li>
+</ol>
+<pre><code class="language-powershell">cscript //nologo C:\Windows\System32\slmgr.vbs /dlv
+</code></pre>
+<ol start="5">
+<li>
+<p><strong>Get the fix on Windows 11 23H2.</strong> KB5136483 is offered as an optional update. On a device, go to <strong>Settings &gt; Windows Update &gt; Advanced options &gt; Optional updates</strong> and install it.</p>
+</li>
+<li>
+<p><strong>Get the fix for everything else from the Microsoft Update Catalog.</strong> Download the package for each server and Windows 10 version you run. Microsoft also lists WSUS as a channel for these updates.</p>
+</li>
+<li>
+<p><strong>Check the prerequisites.</strong> For Windows 11 23H2, Microsoft says an update released on or after 8 July 2025 must already be installed, along with the latest servicing stack update. Devices that are current on monthly updates will already meet this.</p>
+</li>
+<li>
+<p><strong>Update your reference images and build processes first.</strong> The places this breaks are task sequences, server templates and golden images. Patch those so new builds stop failing, then deal with existing devices.</p>
+</li>
+<li>
+<p><strong>Include boot.stl when servicing images.</strong> Microsoft warns that if you add the update to installation media without the boot.stl file, devices may fail to start from that media with error 0xc0430001.</p>
+</li>
+<li>
+<p><strong>Rerun the slmgr command.</strong> After installing the fix and restarting, run the command that failed in step 1 again. It should complete normally.</p>
+</li>
+<li>
+<p><strong>Activate and confirm.</strong> Run <code>slmgr /ato</code> if your process needs it, then check the state again with <code>slmgr /dlv</code>.</p>
+</li>
+<li>
+<p><strong>Plan for December.</strong> The December security update on 8 December is cumulative. If you do not want to deploy an out of band update, check the December release notes to confirm the fix is included and patch then. Until then, any build process that calls slmgr will keep failing on unfixed machines.</p>
+</li>
+</ol>
+<h2>Find the machines that slipped through</h2>
+<p>Builds that failed at the activation step often finished anyway, so some machines may now be sitting unactivated. This short script reports the Windows licence status, and it works well as the detection script in an Intune Remediation, so you can see the answer across the fleet without touching each device.</p>
+<pre><code class="language-powershell">$win = Get-CimInstance SoftwareLicensingProduct -Filter &quot;PartialProductKey IS NOT NULL&quot; |
+    Where-Object Name -like 'Windows*' | Select-Object -First 1
+if ($win.LicenseStatus -eq 1) {
+    Write-Output &quot;Licensed: $($win.Name)&quot;
+    exit 0
+}
+Write-Output &quot;Not licensed (status $($win.LicenseStatus)): $($win.Name)&quot;
+exit 1
+</code></pre>
+<p>A licence status of <code>1</code> means licensed. Anything else is worth a look, and the device name in the Remediations report tells you where to start. Run it as SYSTEM in 64 bit PowerShell, and leave the remediation script empty until you know what you are dealing with.</p>
+<h2>Verify it worked</h2>
+<ul>
+<li><strong>The command works.</strong> <code>slmgr.vbs /ipk</code> and <code>slmgr.vbs /skms-domain</code> complete without 0x80041008.</li>
+<li><strong>Activation is correct.</strong> <code>slmgr /dlv</code> shows the expected licence status and KMS settings.</li>
+<li><strong>Builds complete.</strong> Task sequences and server builds that failed at the activation step now finish.</li>
+<li><strong>Reporting agrees.</strong> Your update reporting shows the out of band update, or a later cumulative update, on affected machines.</li>
+</ul>
+<h2>Roll back</h2>
+<p>The out of band updates are cumulative and only add fixes on top of November, so there is normally no reason to roll back. If one causes a separate problem, uninstalling it takes the machine back to the November security update, which brings the slmgr failure back. In that case, the better path is to wait for the December security update and test it.</p>
+<h2>Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Still 0x80041008 after the fix</td>
+<td>The device has not restarted, or the wrong package was installed</td>
+<td>Check the build against the table and restart</td>
+</tr>
+<tr>
+<td>Windows 11 24H2 or later shows the error</td>
+<td>Not covered by this issue</td>
+<td>Treat it as a separate problem and check the exact command and parameters</td>
+</tr>
+<tr>
+<td>Optional update not offered on 23H2</td>
+<td>Updates managed by policy or WSUS</td>
+<td>Download KB5136483 from the Catalog or approve it in WSUS</td>
+</tr>
+<tr>
+<td>Server boots fail from new install media</td>
+<td>boot.stl missing when the update was added to the image</td>
+<td>Rebuild the media with boot.stl included</td>
+</tr>
+<tr>
+<td>Device shows as not activated</td>
+<td>The key or KMS setting was never applied while the bug was active</td>
+<td>Rerun the slmgr commands, then <code>slmgr /ato</code></td>
+</tr>
+</tbody>
+</table>
+<p>If you also see a known issue about SQL Server linked server connections staying open on your servers, that is a separate issue in the same updates. Microsoft says a mitigation is available through Microsoft Support for business.</p>
+<div class="refs">
+<p><strong>References</strong></p>
+<ol>
+<li><a href="https://support.microsoft.com/help/5136483">Microsoft support article for KB5136483, Windows 11 23H2 out of band update</a></li>
+<li><a href="https://support.microsoft.com/help/5136489">Microsoft support article for KB5136489, Windows Server 2025 out of band update</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/release-health/">Microsoft Windows release health</a></li>
+</ol>
+</div></div>
+<nav class="post-nav" aria-label="More posts"><a href="/2026/11/30/kb5132061-install-fails-0x80070306-0x800f0989-0x800f0993/"><span>Older</span>November update still failing with 0x80070306 or 0x800f0993? Microsoft fixed most devices by itself. Here is what to do with the ones it missed</a><a href="/2026/11/30/web-sign-in-hybrid-joined-devices/" style="text-align:right"><span>Newer</span>Passwordless sign in at the Windows lock screen now works on hybrid joined devices. How to turn on web sign in with Intune</a></nav>
+<section class="comments" aria-label="Comments">
+<h2>Comments</h2>
+<p class="comments-note">Questions, corrections or your own experience with this? Sign in with GitHub to comment.</p>
+<script src="https://giscus.app/client.js"
+        data-repo="maheshkumarse16/blog"
+        data-repo-id="R_kgDOVQLa_A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOVQLa_M4DJdAM"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async></script>
+</section>
+</article></main><aside><section><h2>About</h2><p>I'm Mahesh, a Senior End User Computing Architect with a long career in enterprise IT. I write here regularly about what is new, what is broken and how to fix it across the Microsoft endpoint stack. <a href="/about/">More about me</a></p></section>
+<section><h2>Topics</h2><ul class="tags"><li><a href="/topics/intune/">Intune</a></li><li><a href="/topics/configmgr/">ConfigMgr</a></li><li><a href="/topics/windows-11/">Windows 11</a></li><li><a href="/topics/android/">Android</a></li><li><a href="/topics/cloud-pc/">Cloud PC</a></li><li><a href="/topics/defender/">Defender</a></li><li><a href="/topics/purview/">Purview</a></li><li><a href="/topics/vulnerability-management/">Vulnerability Management</a></li><li><a href="/topics/entra-id/">Entra ID</a></li><li><a href="/topics/microsoft-365/">Microsoft 365</a></li><li><a href="/topics/copilot/">Copilot</a></li></ul></section>
+<section><h2>Recent posts</h2><ul class="recent"><li><a href="/2026/11/30/web-sign-in-hybrid-joined-devices/"><time datetime="2026-11-30">30 November 2026</time>Passwordless sign in at the Windows lock screen now works on hybrid joined devices. How to turn on web sign in with Intune</a></li><li><a href="/2026/11/30/slmgr-activation-error-0x80041008-november-update/"><time datetime="2026-11-30">30 November 2026</time>slmgr failing with 0x80041008 after the November update? Your KMS scripts are not broken. Here is the out of band fix</a></li><li><a href="/2026/11/30/kb5132061-install-fails-0x80070306-0x800f0989-0x800f0993/"><time datetime="2026-11-30">30 November 2026</time>November update still failing with 0x80070306 or 0x800f0993? Microsoft fixed most devices by itself. Here is what to do with the ones it missed</a></li><li><a href="/2026/11/30/entra-ignite-2026-announcements/"><time datetime="2026-11-30">30 November 2026</time>Entra at Ignite 2026: passkeys are now the default, and your AI agents are getting identities of their own</a></li><li><a href="/2026/11/29/wsus-removed-windows-server-2028/"><time datetime="2026-11-29">29 November 2026</time>WSUS is not dead yet, but Windows Server 2028 will not let you build a new one. Here is what that means for you</a></li><li><a href="/2026/11/29/november-update-word-printing-fails-zero-size-images/"><time datetime="2026-11-29">29 November 2026</time>Word documents suddenly will not print after the November update? Blame an image you cannot even see</a></li></ul></section></aside></div>
+<footer class="site-foot">
+<span>Copyright 2026 MaheshKumarSE. Views here are my own.</span>
+<span class="foot-links"><a href="/about/">About</a> &nbsp; <a href="/contact/">Contact</a> &nbsp; <a href="/privacy/">Privacy Policy</a> &nbsp; <a href="/disclaimer/">Disclaimer</a> &nbsp; <a href="/feed.xml">RSS</a></span>
+</footer>
+</div>
+</body>
+</html>

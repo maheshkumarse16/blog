@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entra at Ignite 2026: passkeys are now the default, and your AI agents are getting identities of their own | MaheshKumarSE</title>
+<meta name="description" content="Microsoft announced more than thirty Microsoft Entra features at Ignite 2026. Passkeys by default for new accounts, Conditional Access policy plans, identity backup and recovery, guest lifecycle policies, and a long list of controls for AI agents. What each one does, where it stands, and what I would look at first.">
+<meta name="author" content="Mahesh">
+<link rel="canonical" href="https://maheshkumarse.com/2026/11/30/entra-ignite-2026-announcements/">
+<meta property="og:site_name" content="MaheshKumarSE">
+<meta property="og:title" content="Entra at Ignite 2026: passkeys are now the default, and your AI agents are getting identities of their own">
+<meta property="og:description" content="Microsoft announced more than thirty Microsoft Entra features at Ignite 2026. Passkeys by default for new accounts, Conditional Access policy plans, identity backup and recovery, guest lifecycle policies, and a long list of controls for AI agents. What each one does, where it stands, and what I would look at first.">
+<meta property="og:url" content="https://maheshkumarse.com/2026/11/30/entra-ignite-2026-announcements/">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="MaheshKumarSE" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-11-30"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Entra at Ignite 2026: passkeys are now the default, and your AI agents are getting identities of their own", "description": "Microsoft announced more than thirty Microsoft Entra features at Ignite 2026. Passkeys by default for new accounts, Conditional Access policy plans, identity backup and recovery, guest lifecycle policies, and a long list of controls for AI agents. What each one does, where it stands, and what I would look at first.", "datePublished": "2026-11-30", "author": {"@type": "Person", "name": "Mahesh", "url": "https://maheshkumarse.com/about/"}, "publisher": {"@type": "Person", "name": "Mahesh"}, "mainEntityOfPage": "https://maheshkumarse.com/2026/11/30/entra-ignite-2026-announcements/", "keywords": "Entra ID, Copilot, Microsoft 365"}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="site-head">
+<a class="brand" href="/">MaheshKumar<span>SE</span></a>
+<nav class="nav" aria-label="Main"><a href="/">Home</a><a href="/topics/">Topics</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+</header>
+<div class="layout"><main><article>
+<header class="post-head"><div class="meta"><span class="kind kind-whatsnew">What&#x27;s new</span><time datetime="2026-11-30">30 November 2026</time><a class="tag" href="/topics/entra-id/">Entra ID</a><a class="tag" href="/topics/copilot/">Copilot</a><a class="tag" href="/topics/microsoft-365/">Microsoft 365</a></div><h1>Entra at Ignite 2026: passkeys are now the default, and your AI agents are getting identities of their own</h1><p class="dek">Microsoft announced more than thirty Microsoft Entra features at Ignite 2026. Passkeys by default for new accounts, Conditional Access policy plans, identity backup and recovery, guest lifecycle policies, and a long list of controls for AI agents. What each one does, where it stands, and what I would look at first.</p>
+<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-11-30">30 November 2026</time><span>5 min read</span></div>
+</header>
+<div class="prose"><p>Yesterday I went through what Intune announced at Ignite. Entra's list is even longer, more than thirty items in Microsoft's post, and it follows the same theme. AI agents are being treated as a new kind of identity that needs its own sign in rules, its own permissions and its own lifecycle, just like people.</p>
+<p>As with the Intune post, I have sorted it into groups, with the real status of each item, and finished with what I would look at first. Most of it is preview, so plan pilots, not rollouts.</p>
+<h2>Sign in and passkeys</h2>
+<ul>
+<li><strong>Passkeys are now the default for new accounts.</strong> Microsoft says passkeys are "now the default" sign in credential for new Entra accounts. That is a big symbolic shift away from passwords.</li>
+<li><strong>High assurance credentials (preview).</strong> Passkeys paired with identity verification from partners, for onboarding, sensitive access and account recovery. This is aimed at the hardest moment in any passwordless rollout, which is proving who someone is when they have lost everything.</li>
+<li><strong>Secure enterprise browser for personal devices (preview).</strong> Users on personal devices reach private apps through an Edge for Business work profile, with web and AI traffic protection, instead of needing a managed device or a VPN.</li>
+</ul>
+<p>On the device side, this pairs nicely with web sign in now working on hybrid joined devices, which I covered in <a href="/2026/11/30/web-sign-in-hybrid-joined-devices/">the web sign in post</a>.</p>
+<h2>Access control</h2>
+<ul>
+<li><strong>Conditional Access policy plans (preview).</strong> Define the intent of a policy once and apply it across identities, with templates, including some for AI agents. Anyone who has inherited a few hundred overlapping Conditional Access policies will see the appeal.</li>
+<li><strong>Expanded Privileged Identity Management (preview).</strong> Just in time access for more users, resources and AI agents, plus session recording, AI role recommendations, a PIM only mode and bulk management.</li>
+<li><strong>Advanced dynamic membership groups (preview).</strong> New rules that follow group memberships and reporting lines, so groups stay accurate as people move around.</li>
+</ul>
+<h2>Protecting the directory itself</h2>
+<ul>
+<li><strong>Backup and Recovery.</strong> Entra automatically backs up critical identity data, including Conditional Access policies and agent identities, so you can restore them. Microsoft's post does not give a status for the base feature.</li>
+<li><strong>Backup and Recovery Premium (preview).</strong> Longer retention, up to 30 days, and integration with Microsoft 365 Backup.</li>
+<li><strong>Hard deletion protection (preview).</strong> Stops important objects, such as agent identities, from being permanently deleted.</li>
+<li><strong>Tenant Governance (preview).</strong> Deploys and monitors configuration across multiple Entra directories and detects drift, which matters for anyone running more than one.</li>
+</ul>
+<p>The backup feature is the one I would read about first. Until now, a badly edited Conditional Access policy has been something you fix from memory or from your own exported copy.</p>
+<h2>Guests</h2>
+<ul>
+<li><strong>Guest lifecycle policies (generally available).</strong> Automatic reviews of guest accounts based on sponsorship, inactivity and invitation status, with reporting on the impact. Old guest accounts are one of the most common findings in any identity review, so this is a practical win.</li>
+</ul>
+<h2>AI agents as identities</h2>
+<p>This is the largest group, and it is all about treating agents like accounts that need managing.</p>
+<ul>
+<li><strong>Agent ID for local agents (preview).</strong> Defender and Global Secure Access discover around 60 types of AI agent running on devices, including coding assistants such as GitHub Copilot CLI and OpenAI Codex, and give each one an agent identity.</li>
+<li><strong>Agent identities for digital teammates (preview).</strong> Agents that act like members of staff get their own agent account, with Conditional Access, ID Protection and governance applied separately from the person they work for.</li>
+<li><strong>Automated lifecycle management for agent identities (generally available).</strong> Checks sponsorship, need and recent activity, then notifies, disables or deletes agents according to policy. A built in policy disables agents that have been inactive for 60 days.</li>
+<li><strong>Dynamic permissions remediation (preview).</strong> Finds agent identities with more permissions than they need and recommends fixes.</li>
+<li><strong>Access packages for digital teammates (preview).</strong> Approval and time limits for agent access, the same way you handle people.</li>
+<li><strong>Dynamic Agent Risk (preview).</strong> A continuous risk score for each agent, built from identity, data, endpoint, cloud, network and runtime signals.</li>
+<li><strong>Conditional Access for assistive agents (preview).</strong> Tells the difference between a person and a local agent acting for them, and can restrict sensitive actions and destinations for the agent.</li>
+<li><strong>Conditional Access for Windows 365 for Agents (generally available).</strong> Conditional Access for Cloud PCs used by agents.</li>
+</ul>
+<h2>Network controls for agents</h2>
+<ul>
+<li><strong>Agent traffic controls in Global Secure Access (preview).</strong> Visibility and control over network traffic from agents, including policies that target specific local agents.</li>
+<li><strong>MCP firewall (preview).</strong> Policies on how agents talk to MCP servers, down to the tool, method and protocol version.</li>
+<li><strong>Data security for human and agent traffic (generally available).</strong> Purview data loss prevention policies applied at the network layer, including traffic to AI apps you have not approved.</li>
+</ul>
+<h2>For admins</h2>
+<ul>
+<li><strong>Microsoft MCP Server for IT admins (generally available).</strong> Connects AI tools to Entra, Purview and Intune data for queries and admin tasks.</li>
+</ul>
+<h2>What I would look at first</h2>
+<ol>
+<li><strong>Guest lifecycle policies.</strong> Generally available, low risk and an easy clean up win.</li>
+<li><strong>Backup and Recovery.</strong> Understand what is covered before you need it.</li>
+<li><strong>Automated lifecycle management for agent identities.</strong> Also generally available. Check what the built in 60 day policy would disable before it surprises anyone.</li>
+<li><strong>Conditional Access policy plans</strong>, in a test environment, if your Conditional Access estate has grown untidy.</li>
+</ol>
+<p>Microsoft's post does not state licensing for these features. Check that before you promise anything to the business.</p>
+<div class="refs">
+<p><strong>References</strong></p>
+<ol>
+<li><a href="https://techcommunity.microsoft.com/blog/microsoft-entra-blog/ai-is-changing-access-see-how-microsoft-entra-helps-you-stay-ahead-/4556456">Microsoft Entra blog on Microsoft Entra news announcements from Microsoft Ignite November 2026</a></li>
+<li><a href="https://news.microsoft.com/events/ignite/2026/book-of-news/">Microsoft Ignite 2026 Book of News</a></li>
+</ol>
+</div></div>
+<nav class="post-nav" aria-label="More posts"><a href="/2026/11/29/wsus-removed-windows-server-2028/"><span>Older</span>WSUS is not dead yet, but Windows Server 2028 will not let you build a new one. Here is what that means for you</a><a href="/2026/11/30/kb5132061-install-fails-0x80070306-0x800f0989-0x800f0993/" style="text-align:right"><span>Newer</span>November update still failing with 0x80070306 or 0x800f0993? Microsoft fixed most devices by itself. Here is what to do with the ones it missed</a></nav>
+<section class="comments" aria-label="Comments">
+<h2>Comments</h2>
+<p class="comments-note">Questions, corrections or your own experience with this? Sign in with GitHub to comment.</p>
+<script src="https://giscus.app/client.js"
+        data-repo="maheshkumarse16/blog"
+        data-repo-id="R_kgDOVQLa_A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOVQLa_M4DJdAM"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async></script>
+</section>
+</article></main><aside><section><h2>About</h2><p>I'm Mahesh, a Senior End User Computing Architect with a long career in enterprise IT. I write here regularly about what is new, what is broken and how to fix it across the Microsoft endpoint stack. <a href="/about/">More about me</a></p></section>
+<section><h2>Topics</h2><ul class="tags"><li><a href="/topics/intune/">Intune</a></li><li><a href="/topics/configmgr/">ConfigMgr</a></li><li><a href="/topics/windows-11/">Windows 11</a></li><li><a href="/topics/android/">Android</a></li><li><a href="/topics/cloud-pc/">Cloud PC</a></li><li><a href="/topics/defender/">Defender</a></li><li><a href="/topics/purview/">Purview</a></li><li><a href="/topics/vulnerability-management/">Vulnerability Management</a></li><li><a href="/topics/entra-id/">Entra ID</a></li><li><a href="/topics/microsoft-365/">Microsoft 365</a></li><li><a href="/topics/copilot/">Copilot</a></li></ul></section>
+<section><h2>Recent posts</h2><ul class="recent"><li><a href="/2026/11/30/web-sign-in-hybrid-joined-devices/"><time datetime="2026-11-30">30 November 2026</time>Passwordless sign in at the Windows lock screen now works on hybrid joined devices. How to turn on web sign in with Intune</a></li><li><a href="/2026/11/30/slmgr-activation-error-0x80041008-november-update/"><time datetime="2026-11-30">30 November 2026</time>slmgr failing with 0x80041008 after the November update? Your KMS scripts are not broken. Here is the out of band fix</a></li><li><a href="/2026/11/30/kb5132061-install-fails-0x80070306-0x800f0989-0x800f0993/"><time datetime="2026-11-30">30 November 2026</time>November update still failing with 0x80070306 or 0x800f0993? Microsoft fixed most devices by itself. Here is what to do with the ones it missed</a></li><li><a href="/2026/11/30/entra-ignite-2026-announcements/"><time datetime="2026-11-30">30 November 2026</time>Entra at Ignite 2026: passkeys are now the default, and your AI agents are getting identities of their own</a></li><li><a href="/2026/11/29/wsus-removed-windows-server-2028/"><time datetime="2026-11-29">29 November 2026</time>WSUS is not dead yet, but Windows Server 2028 will not let you build a new one. Here is what that means for you</a></li><li><a href="/2026/11/29/november-update-word-printing-fails-zero-size-images/"><time datetime="2026-11-29">29 November 2026</time>Word documents suddenly will not print after the November update? Blame an image you cannot even see</a></li></ul></section></aside></div>
+<footer class="site-foot">
+<span>Copyright 2026 MaheshKumarSE. Views here are my own.</span>
+<span class="foot-links"><a href="/about/">About</a> &nbsp; <a href="/contact/">Contact</a> &nbsp; <a href="/privacy/">Privacy Policy</a> &nbsp; <a href="/disclaimer/">Disclaimer</a> &nbsp; <a href="/feed.xml">RSS</a></span>
+</footer>
+</div>
+</body>
+</html>

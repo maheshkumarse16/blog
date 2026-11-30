@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Passwordless sign in at the Windows lock screen now works on hybrid joined devices. How to turn on web sign in with Intune | MaheshKumarSE</title>
+<meta name="description" content="Web sign in used to be for Microsoft Entra joined devices only. Microsoft has now extended it to Microsoft Entra hybrid joined devices, so users can sign in at the lock screen with a passkey, a security key or a Temporary Access Pass and still reach on premises file shares. What it is, what you need and how to switch it on with the Settings catalog.">
+<meta name="author" content="Mahesh">
+<link rel="canonical" href="https://maheshkumarse.com/2026/11/30/web-sign-in-hybrid-joined-devices/">
+<meta property="og:site_name" content="MaheshKumarSE">
+<meta property="og:title" content="Passwordless sign in at the Windows lock screen now works on hybrid joined devices. How to turn on web sign in with Intune">
+<meta property="og:description" content="Web sign in used to be for Microsoft Entra joined devices only. Microsoft has now extended it to Microsoft Entra hybrid joined devices, so users can sign in at the lock screen with a passkey, a security key or a Temporary Access Pass and still reach on premises file shares. What it is, what you need and how to switch it on with the Settings catalog.">
+<meta property="og:url" content="https://maheshkumarse.com/2026/11/30/web-sign-in-hybrid-joined-devices/">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="MaheshKumarSE" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-11-30"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Passwordless sign in at the Windows lock screen now works on hybrid joined devices. How to turn on web sign in with Intune", "description": "Web sign in used to be for Microsoft Entra joined devices only. Microsoft has now extended it to Microsoft Entra hybrid joined devices, so users can sign in at the lock screen with a passkey, a security key or a Temporary Access Pass and still reach on premises file shares. What it is, what you need and how to switch it on with the Settings catalog.", "datePublished": "2026-11-30", "author": {"@type": "Person", "name": "Mahesh", "url": "https://maheshkumarse.com/about/"}, "publisher": {"@type": "Person", "name": "Mahesh"}, "mainEntityOfPage": "https://maheshkumarse.com/2026/11/30/web-sign-in-hybrid-joined-devices/", "keywords": "Entra ID, Intune, Windows 11"}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="site-head">
+<a class="brand" href="/">MaheshKumar<span>SE</span></a>
+<nav class="nav" aria-label="Main"><a href="/">Home</a><a href="/topics/">Topics</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+</header>
+<div class="layout"><main><article>
+<header class="post-head"><div class="meta"><span class="kind kind-howto">How to</span><time datetime="2026-11-30">30 November 2026</time><a class="tag" href="/topics/entra-id/">Entra ID</a><a class="tag" href="/topics/intune/">Intune</a><a class="tag" href="/topics/windows-11/">Windows 11</a></div><h1>Passwordless sign in at the Windows lock screen now works on hybrid joined devices. How to turn on web sign in with Intune</h1><p class="dek">Web sign in used to be for Microsoft Entra joined devices only. Microsoft has now extended it to Microsoft Entra hybrid joined devices, so users can sign in at the lock screen with a passkey, a security key or a Temporary Access Pass and still reach on premises file shares. What it is, what you need and how to switch it on with the Settings catalog.</p>
+<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-11-30">30 November 2026</time><span>6 min read</span></div>
+</header>
+<div class="prose"><p>For years, hybrid joined devices have been the awkward middle child of passwordless. Entra joined devices got the new sign in options first, and hybrid estates, which are still most enterprise estates, were told to wait. Web sign in was one of those features.</p>
+<p>That has now changed. The November 2026 preview update, <strong>KB5132057</strong>, says "Web sign in is now supported on Microsoft Entra hybrid joined devices, in addition to Microsoft Entra joined devices." At the lock screen, users can sign in without a password using a FIDO2 security key, a passkey on their phone or a <strong>Temporary Access Pass</strong>. After they sign in, Windows gets a Kerberos ticket, so on premises file shares and internal sites keep working.</p>
+<p>If you run a hybrid estate, this is the feature that makes a few long standing headaches much easier, especially new starters and lost credentials.</p>
+<h2>What web sign in is</h2>
+<p>Web sign in is a credential provider on the Windows lock screen. Instead of typing a password, the user selects <strong>Web sign in</strong> and signs in through a web based flow against Microsoft Entra ID. Microsoft lists these main uses.</p>
+<ul>
+<li><strong>Passwordless sign in</strong> before Windows Hello for Business is set up, for example with Microsoft Authenticator.</li>
+<li><strong>Temporary Access Pass</strong>, to set up Windows Hello for Business or a security key on a new device, or to recover when a key is lost and the user does not know a password.</li>
+<li><strong>Windows Hello for Business PIN reset</strong> with a more reliable flow.</li>
+<li><strong>Federated sign in</strong> for organisations federated with a SAML identity provider that is not Microsoft.</li>
+</ul>
+<p>The new starter case is the one I like most. Give a new user a Temporary Access Pass, and they can sign in to a hybrid joined laptop on day one, set up Windows Hello for Business and never be given a password at all.</p>
+<h2>What you need</h2>
+<ul>
+<li><strong>Windows 11 with the right update.</strong> Microsoft Learn lists hybrid joined support from Windows 11 24H2 with the November preview update. KB5132057 itself is for 25H2 and 26H2. If you only deploy security updates, the change reaches you through the December security update.</li>
+<li><strong>Microsoft Entra hybrid joined or Entra joined devices.</strong> Devices joined only to on premises Active Directory are not supported.</li>
+<li><strong>An internet connection at sign in.</strong> Web sign in does not use cached credentials, so it cannot work offline.</li>
+<li><strong>Supported editions.</strong> Pro, Enterprise, Education and Pro Education.</li>
+<li><strong>The credential you want to use</strong> enabled in Entra ID authentication methods, such as Temporary Access Pass or passkeys.</li>
+</ul>
+<h2>The steps, in order</h2>
+<ol>
+<li><strong>Turn on the authentication methods first.</strong> In the Microsoft Entra admin center, check that the methods you plan to use, such as Temporary Access Pass and passkeys (FIDO2), are enabled for your pilot users.</li>
+</ol>
+<p><span class="path">Entra ID &gt; Authentication methods &gt; Policies</span></p>
+<ol start="2">
+<li><strong>Check the pilot devices are on a supported build.</strong> On each device, confirm the version and that the November preview, or a later update, is installed. A device without it will not show web sign in on a hybrid join.</li>
+</ol>
+<pre><code class="language-powershell">(Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion').DisplayVersion
+Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 3
+</code></pre>
+<ol start="3">
+<li>
+<p><strong>Confirm the join type.</strong> Run <code>dsregcmd /status</code> and check that <strong>DomainJoined</strong> and <strong>AzureAdJoined</strong> are both <strong>YES</strong>, which is what a hybrid joined device looks like.</p>
+</li>
+<li>
+<p><strong>Create a Settings catalog policy.</strong> In the Intune admin center, create a new Windows configuration policy using the Settings catalog.</p>
+</li>
+</ol>
+<p><span class="path">Devices &gt; Windows &gt; Configuration &gt; Create &gt; New policy &gt; Settings catalog</span></p>
+<ol start="5">
+<li>
+<p><strong>Add Enable Web Sign In.</strong> Search the <strong>Authentication</strong> category, add <strong>Enable Web Sign In</strong> and set it to <strong>Enabled</strong>.</p>
+</li>
+<li>
+<p><strong>Add the allowed URLs if you federate.</strong> If users sign in through a non Microsoft identity provider, add <strong>Configure Web Sign In Allowed Urls</strong> with the domains the sign in flow needs. If you only use Entra ID, you can leave this out.</p>
+</li>
+<li>
+<p><strong>Add webcam access only if you need it.</strong> If your sign in flow uses the camera, add <strong>Configure Webcam Access Domain Names</strong>. Most organisations will not need this.</p>
+</li>
+<li>
+<p><strong>Consider the preferred domain name.</strong> The <strong>PreferredAadTenantDomainName</strong> setting lets users type just their user name, without the domain, which makes the lock screen flow faster. It is optional.</p>
+</li>
+<li>
+<p><strong>Decide which credential provider shows first.</strong> Once web sign in is enabled, Microsoft says it becomes the <strong>default credential provider for new users</strong>. If you would rather users see the PIN or password tile first, set the <strong>DefaultCredentialProvider</strong> policy as well.</p>
+</li>
+<li>
+<p><strong>Assign the policy to a pilot group.</strong> Start with a small group of devices or users, including the help desk team, because they will be the first to support it.</p>
+</li>
+<li>
+<p><strong>Test the new starter flow.</strong> Create a Temporary Access Pass for a test user, sign in on a pilot device with <strong>Web sign in</strong>, set up Windows Hello for Business and sign out. Then sign back in with the new PIN.</p>
+</li>
+<li>
+<p><strong>Test on premises access.</strong> While signed in through web sign in, open an on premises file share and an internal website. These should work without any extra prompt, because Windows gets a Kerberos ticket after sign in. Run <code>klist</code> to see the tickets.</p>
+</li>
+<li>
+<p><strong>Widen the assignment.</strong> Once the pilot is clean, extend the policy, and update your new starter and lost credential processes to use it.</p>
+</li>
+</ol>
+<h2>Verify it worked</h2>
+<ul>
+<li><strong>The tile appears.</strong> The lock screen on a pilot device shows the <strong>Web sign in</strong> option.</li>
+<li><strong>Sign in works.</strong> A test user can sign in with a Temporary Access Pass or a passkey, with no password.</li>
+<li><strong>On premises access works.</strong> The user can open on premises shares and sites, and <code>klist</code> shows Kerberos tickets.</li>
+<li><strong>Help desk is ready.</strong> The service desk knows how to issue a Temporary Access Pass and how to guide a user through the web sign in screen.</li>
+</ul>
+<h2>Roll back</h2>
+<p>Set <strong>Enable Web Sign In</strong> to disabled, or remove the policy assignment, and the web sign in option disappears from the lock screen after the next sync. Users go back to their usual sign in options. Windows manages a hidden local account named <strong>WsiAccount</strong> for web sign in, and Microsoft says it is enabled only during web sign in and disabled afterwards, so there is nothing to clean up by hand.</p>
+<h2>Where it helps most</h2>
+<ul>
+<li><strong>New starters.</strong> Ship a hybrid joined laptop, send a Temporary Access Pass on the first morning, and the user sets up Windows Hello for Business without ever knowing a password.</li>
+<li><strong>Lost security keys.</strong> A user who has lost their key and never used a password can get back in with a Temporary Access Pass from the service desk.</li>
+<li><strong>Shared support devices.</strong> Service desk staff can sign in to a device with their own passwordless credential rather than a shared account.</li>
+</ul>
+<h2>Things to know before users find them</h2>
+<ul>
+<li><strong>No offline sign in.</strong> If the device has no internet, web sign in shows a message saying it does not look like the device is connected. Microsoft's known issue is that <strong>Back to sign in</strong> does not return to the lock screen. Press <strong>Ctrl+Alt+Delete</strong> instead.</li>
+<li><strong>Users disappear from the user list.</strong> After a user signs out, they are not shown in the user selection list, which can confuse people who are used to clicking their own name.</li>
+<li><strong>To leave the flow</strong>, users press <strong>Ctrl+Alt+Delete</strong> to get back to the lock screen.</li>
+</ul>
+<p>For hybrid estates, this closes one of the last gaps between hybrid and Entra joined devices at the lock screen. The new starter flow with a Temporary Access Pass alone is worth the pilot.</p>
+<div class="refs">
+<p><strong>References</strong></p>
+<ol>
+<li><a href="https://support.microsoft.com/en-us/help/5132057">Microsoft support article for KB5132057, the November 2026 preview update</a></li>
+<li><a href="https://learn.microsoft.com/windows/security/identity-protection/web-sign-in">Microsoft Learn on web sign in for Windows</a></li>
+<li><a href="https://learn.microsoft.com/windows/client-management/mdm/policy-csp-authentication">Microsoft Learn Authentication Policy CSP</a></li>
+</ol>
+</div></div>
+<nav class="post-nav" aria-label="More posts"><a href="/2026/11/30/slmgr-activation-error-0x80041008-november-update/"><span>Older</span>slmgr failing with 0x80041008 after the November update? Your KMS scripts are not broken. Here is the out of band fix</a></nav>
+<section class="comments" aria-label="Comments">
+<h2>Comments</h2>
+<p class="comments-note">Questions, corrections or your own experience with this? Sign in with GitHub to comment.</p>
+<script src="https://giscus.app/client.js"
+        data-repo="maheshkumarse16/blog"
+        data-repo-id="R_kgDOVQLa_A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOVQLa_M4DJdAM"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async></script>
+</section>
+</article></main><aside><section><h2>About</h2><p>I'm Mahesh, a Senior End User Computing Architect with a long career in enterprise IT. I write here regularly about what is new, what is broken and how to fix it across the Microsoft endpoint stack. <a href="/about/">More about me</a></p></section>
+<section><h2>Topics</h2><ul class="tags"><li><a href="/topics/intune/">Intune</a></li><li><a href="/topics/configmgr/">ConfigMgr</a></li><li><a href="/topics/windows-11/">Windows 11</a></li><li><a href="/topics/android/">Android</a></li><li><a href="/topics/cloud-pc/">Cloud PC</a></li><li><a href="/topics/defender/">Defender</a></li><li><a href="/topics/purview/">Purview</a></li><li><a href="/topics/vulnerability-management/">Vulnerability Management</a></li><li><a href="/topics/entra-id/">Entra ID</a></li><li><a href="/topics/microsoft-365/">Microsoft 365</a></li><li><a href="/topics/copilot/">Copilot</a></li></ul></section>
+<section><h2>Recent posts</h2><ul class="recent"><li><a href="/2026/11/30/web-sign-in-hybrid-joined-devices/"><time datetime="2026-11-30">30 November 2026</time>Passwordless sign in at the Windows lock screen now works on hybrid joined devices. How to turn on web sign in with Intune</a></li><li><a href="/2026/11/30/slmgr-activation-error-0x80041008-november-update/"><time datetime="2026-11-30">30 November 2026</time>slmgr failing with 0x80041008 after the November update? Your KMS scripts are not broken. Here is the out of band fix</a></li><li><a href="/2026/11/30/kb5132061-install-fails-0x80070306-0x800f0989-0x800f0993/"><time datetime="2026-11-30">30 November 2026</time>November update still failing with 0x80070306 or 0x800f0993? Microsoft fixed most devices by itself. Here is what to do with the ones it missed</a></li><li><a href="/2026/11/30/entra-ignite-2026-announcements/"><time datetime="2026-11-30">30 November 2026</time>Entra at Ignite 2026: passkeys are now the default, and your AI agents are getting identities of their own</a></li><li><a href="/2026/11/29/wsus-removed-windows-server-2028/"><time datetime="2026-11-29">29 November 2026</time>WSUS is not dead yet, but Windows Server 2028 will not let you build a new one. Here is what that means for you</a></li><li><a href="/2026/11/29/november-update-word-printing-fails-zero-size-images/"><time datetime="2026-11-29">29 November 2026</time>Word documents suddenly will not print after the November update? Blame an image you cannot even see</a></li></ul></section></aside></div>
+<footer class="site-foot">
+<span>Copyright 2026 MaheshKumarSE. Views here are my own.</span>
+<span class="foot-links"><a href="/about/">About</a> &nbsp; <a href="/contact/">Contact</a> &nbsp; <a href="/privacy/">Privacy Policy</a> &nbsp; <a href="/disclaimer/">Disclaimer</a> &nbsp; <a href="/feed.xml">RSS</a></span>
+</footer>
+</div>
+</body>
+</html>

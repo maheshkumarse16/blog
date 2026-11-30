@@ -1,11 +1,20 @@
 ---
-title: "November 2026 Patch Tuesday is tomorrow: what to expect and what to check first"
+title: "November 2026 Patch Tuesday: what it brought, what went wrong and what to check"
 date: 2026-11-09
 author: Mahesh
 type: What's new
 description: "The November 2026 security update lands on 10 November. It is the last one for Windows 11 23H2 Enterprise and Education, and it brings the October preview fixes, including the Always On VPN fix, to every device. A short note on what to expect and what to check before and after it lands."
 tags: [Windows 11, Vulnerability Management, Intune]
 ---
+
+> **Update, 30 November 2026.** This post was written on 9 November, the day before the release, so "tomorrow" below means 10 November. November turned out to be a rough month. These are the problems that followed, each with its own write up.
+>
+> * [Word documents fail to print because of zero size images](/2026/11/29/november-update-word-printing-fails-zero-size-images/)
+> * [Print Spooler fails after the November hotpatch, KB5132043](/2026/11/29/hotpatch-kb5132043-print-spooler-fails-without-forcepoint/)
+> * [KB5132061 fails to install with 0x80070306, 0x800f0989 or 0x800f0993](/2026/11/30/kb5132061-install-fails-0x80070306-0x800f0989-0x800f0993/)
+> * [slmgr fails with 0x80041008, fixed by out of band updates](/2026/11/30/slmgr-activation-error-0x80041008-november-update/)
+>
+> The December security update is due on 8 December 2026, and there is no December preview update this year.
 
 A quick heads up before tomorrow. The November 2026 Patch Tuesday is on **10 November**, and this one matters more than most for three reasons. It is the last security update for Windows 11 23H2 Enterprise and Education, it carries the fixes from the October preview update to everyone, and it closes a run of known issues that many of us have been living with since September.
 
@@ -51,7 +60,7 @@ The one issue still listed as open for 26H2 at the time of writing is the **USB 
 * Make sure update ring deadlines and restart settings are set the way you expect, so users get a predictable restart rather than a surprise one.
 * Keep an eye on helpdesk tickets for the first two days. New issues tend to show up there before they appear on the release health dashboard.
 
-I will post the full breakdown once the release is out.
+The update at the top of this post links to everything that went wrong after the release.
 
 <div class="refs" markdown="1">
 
