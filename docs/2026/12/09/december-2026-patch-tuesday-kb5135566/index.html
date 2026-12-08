@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>December 2026 Patch Tuesday is out. KB5135566 fixes the boot failures and the Word printing bug, so what is left to check? | MaheshKumarSE</title>
+<meta name="description" content="The last security update of 2026 is KB5135566 for Windows 11 24H2, 25H2 and 26H2, with KB5135564 for 26H1. It fixes the PxHlpa64.sys startup failures and the Word zero size image printing bug, changes the Copilot key and brings five digit build numbers. What is in it, what is still open and what to check before you push it.">
+<meta name="author" content="Mahesh">
+<link rel="canonical" href="https://maheshkumarse.com/2026/12/09/december-2026-patch-tuesday-kb5135566/">
+<meta property="og:site_name" content="MaheshKumarSE">
+<meta property="og:title" content="December 2026 Patch Tuesday is out. KB5135566 fixes the boot failures and the Word printing bug, so what is left to check?">
+<meta property="og:description" content="The last security update of 2026 is KB5135566 for Windows 11 24H2, 25H2 and 26H2, with KB5135564 for 26H1. It fixes the PxHlpa64.sys startup failures and the Word zero size image printing bug, changes the Copilot key and brings five digit build numbers. What is in it, what is still open and what to check before you push it.">
+<meta property="og:url" content="https://maheshkumarse.com/2026/12/09/december-2026-patch-tuesday-kb5135566/">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="MaheshKumarSE" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="/style.css">
+<meta name="google-adsense-account" content="ca-pub-5892900203401930">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5892900203401930" crossorigin="anonymous"></script>
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-09"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "December 2026 Patch Tuesday is out. KB5135566 fixes the boot failures and the Word printing bug, so what is left to check?", "description": "The last security update of 2026 is KB5135566 for Windows 11 24H2, 25H2 and 26H2, with KB5135564 for 26H1. It fixes the PxHlpa64.sys startup failures and the Word zero size image printing bug, changes the Copilot key and brings five digit build numbers. What is in it, what is still open and what to check before you push it.", "datePublished": "2026-12-09", "author": {"@type": "Person", "name": "Mahesh", "url": "https://maheshkumarse.com/about/"}, "publisher": {"@type": "Person", "name": "Mahesh"}, "mainEntityOfPage": "https://maheshkumarse.com/2026/12/09/december-2026-patch-tuesday-kb5135566/", "keywords": "Windows 11, Vulnerability Management, Intune, Microsoft 365, Copilot"}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="site-head">
+<a class="brand" href="/">MaheshKumar<span>SE</span></a>
+<nav class="nav" aria-label="Main"><a href="/">Home</a><a href="/topics/">Topics</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+</header>
+<div class="layout"><main><article>
+<header class="post-head"><div class="meta"><span class="kind kind-whatsnew">What&#x27;s new</span><time datetime="2026-12-09">9 December 2026</time><a class="tag" href="/topics/windows-11/">Windows 11</a><a class="tag" href="/topics/vulnerability-management/">Vulnerability Management</a><a class="tag" href="/topics/intune/">Intune</a><a class="tag" href="/topics/microsoft-365/">Microsoft 365</a><a class="tag" href="/topics/copilot/">Copilot</a></div><h1>December 2026 Patch Tuesday is out. KB5135566 fixes the boot failures and the Word printing bug, so what is left to check?</h1><p class="dek">The last security update of 2026 is KB5135566 for Windows 11 24H2, 25H2 and 26H2, with KB5135564 for 26H1. It fixes the PxHlpa64.sys startup failures and the Word zero size image printing bug, changes the Copilot key and brings five digit build numbers. What is in it, what is still open and what to check before you push it.</p>
+<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-12-09">9 December 2026</time><span>5 min read</span></div>
+</header>
+<div class="prose"><p>The last Patch Tuesday of the year landed on 8 December, and for once the headline is that a lot of November's mess gets fixed. Two of the problems people kept asking me about, devices that would not start and Word documents that would not print, are both in the release notes this time.</p>
+<p>It is not a free pass though. There is one new thing that can break compliance reports, one change to PowerShell remoting and one known issue for anyone running Autodesk. Here is the short version of what you need to know before you approve it.</p>
+<h2>What was released</h2>
+<ul>
+<li><strong>KB5135566</strong> is the cumulative security update for Windows 11 versions 24H2, 25H2 and 26H2. The builds are 26100.10248, 26200.10248 and 26300.10248.</li>
+<li><strong>KB5135564</strong> is the update for Windows 11 version 26H1, build 28000.3779.</li>
+<li>It also carries the non security changes from the November preview update, <strong>KB5132057</strong>.</li>
+<li>Microsoft says there will be <strong>no non security preview update in the second half of December</strong>, so this is the last one until January.</li>
+</ul>
+<p>If you were waiting for a clean month to move a pilot ring forward, this is a reasonable candidate. Still, read the next sections first.</p>
+<h2>What it fixes</h2>
+<p><strong>Startup failures with PxHlpa64.sys.</strong> Some devices failed to start when virtualization based security was on and the PxHlpa64.sys driver was version 3.1.16 or older. Microsoft lists this as fixed. If you had devices stuck at startup after an earlier update, this is the update to test them against.</p>
+<p><strong>Word documents that fail to print.</strong> Printing failed for Word documents that contain images with a zero height or zero width. That is fixed in this release. I wrote about the problem and the workaround when it first appeared, and you can remove the workaround once this update is on your devices. See <a href="/2026/11/29/november-update-word-printing-fails-zero-size-images/">Word documents fail to print because of zero size images</a>.</p>
+<p><strong>SQL Server linked servers.</strong> Linked server connections no longer stay open after queries finish, which was quietly eating connections on busy servers.</p>
+<p><strong>Secure Boot.</strong> Microsoft improved the device targeting data used to deliver the newer Secure Boot certificates automatically, and fixed a case where devices with incomplete manufacturer information were skipped. Devices without the newer certificates can still start and still get updates, so this is not an emergency, but keep an eye on it during the transition.</p>
+<h2>What changes</h2>
+<p><strong>The Copilot key now opens Microsoft 365 Copilot</strong> for new users, instead of opening Settings. If you have keyboards with the key in your estate, expect a few questions. It is worth reading my post on <a href="/2026/11/12/microsoft-copilot-requirements-endpoint-checklist/">what Copilot needs on an endpoint</a> so the answer to "why does it ask me to sign in" is ready.</p>
+<p><strong>PowerShell is stricter on constrained remoting endpoints.</strong> Microsoft tightened security for endpoints that use Just Enough Administration and application control. Some commands that reuse a session may now fail with a nested pipeline error. The workaround from the release notes is to collect the output of the first command before running the next, or to use a separate session. If you have admin scripts or support tools that run through JEA endpoints, test them before the broad ring gets the update.</p>
+<p><strong>Build numbers now have five digits.</strong> This is the one most likely to catch you out, so I gave it its own post. Compliance policies that cap the OS version at a four digit revision can mark devices as noncompliant. See <a href="/2026/12/09/intune-noncompliant-five-digit-build-revisions-maximum-os-version/">Intune devices suddenly noncompliant after December's update</a>.</p>
+<h2>The one known issue</h2>
+<p><strong>Autodesk Desktop Connector.</strong> When a cloud file is replaced by a larger version, the synced copy can end up partly unreadable, and apps such as Revit show corruption errors. Microsoft is still investigating. Enterprise devices can ask Microsoft Support for business for a mitigation. If you have design teams on Autodesk, hold them back from the first ring and raise the request before you roll out.</p>
+<h2>Prerequisites that trip people up</h2>
+<ul>
+<li><strong>Servicing stack.</strong> All versions need servicing stack 26100.9971 or later. The update includes KB5135565, but check the device has the base level first with <code>DISM /Online /Get-Packages</code>.</li>
+<li><strong>26H2</strong> needs an update released on or after 22 September 2026 installed first.</li>
+<li><strong>24H2 and 25H2</strong> need an update released on or after 10 June 2025 installed first.</li>
+<li><strong>Deployment media.</strong> If you build installation media, include boot.stl from the Windows\Boot\EFI folder. Without it, devices can fail to boot from the media with error 0xc0430001.</li>
+</ul>
+<h2>Other things landing this month</h2>
+<ul>
+<li>The Exchange Server team released December updates and, separately, an emergency mitigation for an actively exploited Outlook on the web flaw. If you run Exchange on premises, read <a href="/2026/12/09/exchange-se-owa-zero-day-cve-2026-145693-no-patch-yet-mitigation/">Exchange SE zero day, no patch yet</a> today.</li>
+<li>Microsoft's NTLM signing change moves toward its second phase in May 2027. The audit work is worth starting now, and I have written it up in <a href="/2026/12/09/ntlm-signing-by-default-audit-unsigned-connections-kb5135557/">NTLM signing by default</a>.</li>
+</ul>
+<h2>What I would do this week</h2>
+<ul>
+<li>Put the update in your pilot ring today and watch the first two days of tickets.</li>
+<li>Check compliance policies for any maximum OS version with a revision of 9999.</li>
+<li>Hold back Autodesk users until you have the mitigation.</li>
+<li>Test admin scripts that run through constrained PowerShell endpoints.</li>
+<li>Remove any printing workaround for Word after the update is confirmed on the affected devices.</li>
+</ul>
+<div class="refs">
+<p><strong>References</strong></p>
+<ol>
+<li><a href="https://support.microsoft.com/en-us/servicing/os/windows-11/2026/12/kb5135566-windows-11-24h2-25h2-26h2-security-update">Microsoft support article for KB5135566, 8 December 2026</a></li>
+<li><a href="https://support.microsoft.com/en-us/servicing/os/windows-11/2026/12/kb5135564-windows-11-26h1-security-update">Microsoft support article for KB5135564, 8 December 2026</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/release-health/windows-message-center">Windows message center on Microsoft Learn</a></li>
+</ol>
+</div></div>
+<nav class="post-nav" aria-label="More posts"><a href="/2026/11/30/web-sign-in-hybrid-joined-devices/"><span>Older</span>Passwordless sign in at the Windows lock screen now works on hybrid joined devices. How to turn on web sign in with Intune</a><a href="/2026/12/09/exchange-se-owa-zero-day-cve-2026-145693-no-patch-yet-mitigation/" style="text-align:right"><span>Newer</span>Exchange SE zero day exploited with a single email, and there is no patch yet. Check your mitigation today</a></nav>
+<section class="comments" aria-label="Comments">
+<h2>Comments</h2>
+<p class="comments-note">Questions, corrections or your own experience with this? Sign in with GitHub to comment.</p>
+<script src="https://giscus.app/client.js"
+        data-repo="maheshkumarse16/blog"
+        data-repo-id="R_kgDOVQLa_A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOVQLa_M4DJdAM"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async></script>
+</section>
+</article></main><aside><section><h2>About</h2><p>I'm Mahesh, a Senior End User Computing Architect with a long career in enterprise IT. I write here regularly about what is new, what is broken and how to fix it across the Microsoft endpoint stack. <a href="/about/">More about me</a></p></section>
+<section><h2>Topics</h2><ul class="tags"><li><a href="/topics/intune/">Intune</a></li><li><a href="/topics/configmgr/">ConfigMgr</a></li><li><a href="/topics/windows-11/">Windows 11</a></li><li><a href="/topics/android/">Android</a></li><li><a href="/topics/cloud-pc/">Cloud PC</a></li><li><a href="/topics/defender/">Defender</a></li><li><a href="/topics/purview/">Purview</a></li><li><a href="/topics/vulnerability-management/">Vulnerability Management</a></li><li><a href="/topics/entra-id/">Entra ID</a></li><li><a href="/topics/microsoft-365/">Microsoft 365</a></li><li><a href="/topics/copilot/">Copilot</a></li></ul></section>
+<section><h2>Recent posts</h2><ul class="recent"><li><a href="/2026/12/09/ntlm-signing-by-default-audit-unsigned-connections-kb5135557/"><time datetime="2026-12-09">9 December 2026</time>NTLM signing is now on by default. Find the apps that will break in May 2027 before your servers start rejecting them</a></li><li><a href="/2026/12/09/intune-noncompliant-five-digit-build-revisions-maximum-os-version/"><time datetime="2026-12-09">9 December 2026</time>Intune devices suddenly noncompliant after December&#x27;s update? Your maximum OS version policy is probably the cause</a></li><li><a href="/2026/12/09/intune-maintenance-windows-autopatch-client-broker-retirement/"><time datetime="2026-12-09">9 December 2026</time>Maintenance windows finally come to Intune, and Microsoft is retiring the Autopatch Client Broker. What to do about each</a></li><li><a href="/2026/12/09/exchange-se-owa-zero-day-cve-2026-145693-no-patch-yet-mitigation/"><time datetime="2026-12-09">9 December 2026</time>Exchange SE zero day exploited with a single email, and there is no patch yet. Check your mitigation today</a></li><li><a href="/2026/12/09/december-2026-patch-tuesday-kb5135566/"><time datetime="2026-12-09">9 December 2026</time>December 2026 Patch Tuesday is out. KB5135566 fixes the boot failures and the Word printing bug, so what is left to check?</a></li><li><a href="/2026/11/30/web-sign-in-hybrid-joined-devices/"><time datetime="2026-11-30">30 November 2026</time>Passwordless sign in at the Windows lock screen now works on hybrid joined devices. How to turn on web sign in with Intune</a></li></ul></section></aside></div>
+<footer class="site-foot">
+<span>Copyright 2026 MaheshKumarSE. Views here are my own.</span>
+<span class="foot-links"><a href="/about/">About</a> &nbsp; <a href="/contact/">Contact</a> &nbsp; <a href="/privacy/">Privacy Policy</a> &nbsp; <a href="/disclaimer/">Disclaimer</a> &nbsp; <a href="/feed.xml">RSS</a></span>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NTLM signing is now on by default. Find the apps that will break in May 2027 before your servers start rejecting them | MaheshKumarSE</title>
+<meta name="description" content="Windows updates from 10 November 2026 make clients offer NTLM message signing by default, and in May 2027 Windows servers will start requiring it. Some third party authentication proxies and single sign on products get NTLM wrong and will fail. How to audit your estate, find the unsigned connections, use the temporary workaround and test the requirement on a pilot server.">
+<meta name="author" content="Mahesh">
+<link rel="canonical" href="https://maheshkumarse.com/2026/12/09/ntlm-signing-by-default-audit-unsigned-connections-kb5135557/">
+<meta property="og:site_name" content="MaheshKumarSE">
+<meta property="og:title" content="NTLM signing is now on by default. Find the apps that will break in May 2027 before your servers start rejecting them">
+<meta property="og:description" content="Windows updates from 10 November 2026 make clients offer NTLM message signing by default, and in May 2027 Windows servers will start requiring it. Some third party authentication proxies and single sign on products get NTLM wrong and will fail. How to audit your estate, find the unsigned connections, use the temporary workaround and test the requirement on a pilot server.">
+<meta property="og:url" content="https://maheshkumarse.com/2026/12/09/ntlm-signing-by-default-audit-unsigned-connections-kb5135557/">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="MaheshKumarSE" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="/style.css">
+<meta name="google-adsense-account" content="ca-pub-5892900203401930">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5892900203401930" crossorigin="anonymous"></script>
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-09"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "NTLM signing is now on by default. Find the apps that will break in May 2027 before your servers start rejecting them", "description": "Windows updates from 10 November 2026 make clients offer NTLM message signing by default, and in May 2027 Windows servers will start requiring it. Some third party authentication proxies and single sign on products get NTLM wrong and will fail. How to audit your estate, find the unsigned connections, use the temporary workaround and test the requirement on a pilot server.", "datePublished": "2026-12-09", "author": {"@type": "Person", "name": "Mahesh", "url": "https://maheshkumarse.com/about/"}, "publisher": {"@type": "Person", "name": "Mahesh"}, "mainEntityOfPage": "https://maheshkumarse.com/2026/12/09/ntlm-signing-by-default-audit-unsigned-connections-kb5135557/", "keywords": "Windows 11, Entra ID, Vulnerability Management"}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="site-head">
+<a class="brand" href="/">MaheshKumar<span>SE</span></a>
+<nav class="nav" aria-label="Main"><a href="/">Home</a><a href="/topics/">Topics</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+</header>
+<div class="layout"><main><article>
+<header class="post-head"><div class="meta"><span class="kind kind-howto">How to</span><time datetime="2026-12-09">9 December 2026</time><a class="tag" href="/topics/windows-11/">Windows 11</a><a class="tag" href="/topics/entra-id/">Entra ID</a><a class="tag" href="/topics/vulnerability-management/">Vulnerability Management</a></div><h1>NTLM signing is now on by default. Find the apps that will break in May 2027 before your servers start rejecting them</h1><p class="dek">Windows updates from 10 November 2026 make clients offer NTLM message signing by default, and in May 2027 Windows servers will start requiring it. Some third party authentication proxies and single sign on products get NTLM wrong and will fail. How to audit your estate, find the unsigned connections, use the temporary workaround and test the requirement on a pilot server.</p>
+<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-12-09">9 December 2026</time><span>6 min read</span></div>
+</header>
+<div class="prose"><p>NTLM never quite goes away, does it? Every estate has a printer, a proxy, an old line of business app or an appliance that still falls back to it. Microsoft is now tightening how NTLM is used, and the second phase in May 2027 is the one that can stop things working.</p>
+<p>The good news is that Microsoft has given us time and a way to audit. This post is the plan I would follow, based on the support article for <strong>KB5135557</strong>, so that May is a non event.</p>
+<h2>What changed</h2>
+<p>Windows updates released on or after <strong>10 November 2026</strong> address <strong>CVE-2026-118737</strong>. NTLM sessions that are authenticated now always set up a session key and negotiate real message signing. That makes NTLM relay attacks harder. Microsoft describes two phases.</p>
+<ul>
+<li><strong>Phase 1, 10 November 2026.</strong> Windows clients offer signing on all connections by default. Servers accept both signed and unsigned clients. Auditing events show you the clients that are not signing.</li>
+<li><strong>Phase 2, May 2027.</strong> Windows servers require signing by default. Unsigned clients are rejected.</li>
+</ul>
+<p>Microsoft says all supported Windows Server versions can already sign, so the change mainly makes sure signing is actually negotiated. Kerberos is not affected. Anonymous and guest connections stay exempt.</p>
+<h2>The known issue to watch for</h2>
+<p>On 24 November Microsoft added a known issue to the article. Some third party authentication proxies, single sign on products and packaging tools implement NTLM incorrectly. A common case is a challenge message that says it has target information but sends an empty or incomplete field. When signing is on, Windows needs two pieces of information in that field, the computer name and the domain name. If either is missing, authentication fails with a logon failure.</p>
+<p>That is the failure you are hunting for. If an app or appliance cannot authenticate after the update, this is the first thing to suspect.</p>
+<h2>What you need</h2>
+<ul>
+<li>Windows clients and servers updated with the 10 November 2026 security update or later.</li>
+<li>Servers on Windows Server 2019 or later where you want to collect audit events, because Microsoft says the enhanced NTLM auditing needs that level.</li>
+<li>Permission to read event logs on the servers and to deploy a registry value if you need the workaround.</li>
+<li>A list of the apps, proxies and appliances in your estate that you know use NTLM, so you can compare it with what the audit finds.</li>
+</ul>
+<h2>The steps, in order</h2>
+<ol>
+<li>
+<p><strong>Read the Microsoft article once, start to finish.</strong> The support article for KB5135557 has the audit script, the registry settings and the known issue. Everything below follows it, and it is the source to trust if anything changes.</p>
+</li>
+<li>
+<p><strong>Confirm the update is installed.</strong> Check that clients and servers have a security update from 10 November 2026 or later. Devices without it do not offer signing, so they will not show up as clients in the audit the way you want.</p>
+</li>
+<li>
+<p><strong>Turn on NTLM enhanced auditing on the servers you want to watch.</strong> Follow the instructions in the article. The events are written to the log <strong>NTLM Operational</strong> under Microsoft, Windows. Start with the servers that matter most, such as file servers, application servers and domain controllers.</p>
+</li>
+<li>
+<p><strong>Learn the three events.</strong> Microsoft names them.
+   * <strong>4023</strong> is logged on the server and shows the flags that were negotiated.
+   * <strong>4022</strong> is logged on the client and shows the flags that were negotiated.
+   * <strong>4021</strong> is a client side warning that includes the target information, which is useful for finding the affected device.</p>
+</li>
+<li>
+<p><strong>Do not filter on the event level.</strong> Microsoft is clear that signed and unsigned connections are both logged at the Warning level. The thing to check is the negotiated flags, specifically whether the signing bit is set.</p>
+</li>
+<li>
+<p><strong>Know what good and bad look like.</strong> A connection that is ready has the signing bit <strong>0x10</strong> and the key exchange bit <strong>0x40000000</strong> both set, and shows the session key as present. Microsoft's example of a good value is 0xE0888215. A value like 0xA0888205, with no signing bit and the session key missing, needs attention.</p>
+</li>
+<li>
+<p><strong>Run Microsoft's audit script.</strong> The support article includes a PowerShell script that reads events 4022 and 4023 and returns the connections where the signing bit is not set. Run it on each server you are auditing, and keep the output. Run it again after a week, and again after month end, so that things that only run occasionally show up.</p>
+</li>
+<li>
+<p><strong>Identify the device or app behind each result.</strong> For each unsigned connection, find the client and the service it is calling. If you see event 4021 with target information shown as <strong>Not Found</strong>, that points at the broken challenge problem. A network trace of the authentication, looking at an empty target information list in the challenge message, confirms it.</p>
+</li>
+<li>
+<p><strong>Fix it properly where you can.</strong> Check whether the app or device can use Kerberos instead. Check whether the vendor has an update that follows the NTLM specification, which Microsoft references as section 3.1.5.1.2 of the NTLM protocol document. Raise a ticket with the vendor and keep the reference.</p>
+</li>
+<li>
+<p><strong>Use the temporary workaround only where you must.</strong> On a client that cannot sign yet, Microsoft's documented workaround is to set <strong>ClientAllowUnsignedNtlm</strong> to 1 so the client stops offering signing. The page calls this temporary, and it says the keys might be removed in a future release. Set it with a script or a policy, and keep a record of every device that has it.</p>
+</li>
+</ol>
+<pre><code class="language-powershell">New-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0' -Name 'ClientAllowUnsignedNtlm' -Value 1 -PropertyType DWord -Force
+</code></pre>
+<ol start="11">
+<li><strong>Test the requirement on a pilot server.</strong> When the audit shows no unsigned connections for a server, Microsoft says you can enable <strong>ServerRequireNtlmSign</strong> by setting it to 1. No restart is needed. Do this on one server first, in a quiet period, and watch for rejected clients. In phase 2, rejected clients see the error 0x80090302 and the server logs a warning event 4023 with that status.</li>
+</ol>
+<pre><code class="language-powershell">New-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0' -Name 'ServerRequireNtlmSign' -Value 1 -PropertyType DWord -Force
+</code></pre>
+<ol start="12">
+<li><strong>Keep a register until May.</strong> List every exception, the owner, the vendor ticket and the date it must be fixed by. Review it monthly.</li>
+</ol>
+<h2>Verify it worked</h2>
+<ul>
+<li><strong>The audit script is clean.</strong> After a full business cycle, it returns no unsigned connections for the servers you checked.</li>
+<li><strong>Your known NTLM apps still work.</strong> Test each one on a client with the update, with and without the workaround.</li>
+<li><strong>The pilot server is stable.</strong> With ServerRequireNtlmSign set to 1, normal users and services still connect, and there are no new 0x80090302 rejections in the log.</li>
+<li><strong>The register is short.</strong> The exceptions left are the ones with a vendor date.</li>
+</ul>
+<h2>Roll back</h2>
+<p>If setting the requirement on a server causes problems, put the value back to 0 and the server accepts signed and unsigned clients again, with no restart. Microsoft says 0 is the default.</p>
+<pre><code class="language-powershell">Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\MSV1_0' -Name 'ServerRequireNtlmSign' -Value 0
+</code></pre>
+<p>To undo the client workaround, set ClientAllowUnsignedNtlm back to 0, which is the default and means the client offers signing. Do this only after the app or device is fixed, otherwise it will fail again in phase 2.</p>
+<h2>Why start now</h2>
+<p>May 2027 sounds far away, and it is, but the whole point of the audit is that it needs time. Quarterly jobs, year end processes and rarely used appliances only appear in the logs when they run. Starting in December gives you several months of data and a long vendor conversation window.</p>
+<div class="refs">
+<p><strong>References</strong></p>
+<ol>
+<li><a href="https://support.microsoft.com/en-us/servicing/os/windows/docs/2026/11/kb5135557-ntlm-signing-security-improvements">NTLM signing security improvements in Windows, KB5135557</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/release-health/windows-message-center">Windows message center on Microsoft Learn</a></li>
+<li><a href="https://techcommunity.microsoft.com/blog/windows-itpro-blog/retiring-ntlm-frequently-asked-questions/4550522">Retiring NTLM, frequently asked questions on the Windows IT Pro Blog</a></li>
+</ol>
+</div></div>
+<nav class="post-nav" aria-label="More posts"><a href="/2026/12/09/intune-noncompliant-five-digit-build-revisions-maximum-os-version/"><span>Older</span>Intune devices suddenly noncompliant after December&#x27;s update? Your maximum OS version policy is probably the cause</a></nav>
+<section class="comments" aria-label="Comments">
+<h2>Comments</h2>
+<p class="comments-note">Questions, corrections or your own experience with this? Sign in with GitHub to comment.</p>
+<script src="https://giscus.app/client.js"
+        data-repo="maheshkumarse16/blog"
+        data-repo-id="R_kgDOVQLa_A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOVQLa_M4DJdAM"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async></script>
+</section>
+</article></main><aside><section><h2>About</h2><p>I'm Mahesh, a Senior End User Computing Architect with a long career in enterprise IT. I write here regularly about what is new, what is broken and how to fix it across the Microsoft endpoint stack. <a href="/about/">More about me</a></p></section>
+<section><h2>Topics</h2><ul class="tags"><li><a href="/topics/intune/">Intune</a></li><li><a href="/topics/configmgr/">ConfigMgr</a></li><li><a href="/topics/windows-11/">Windows 11</a></li><li><a href="/topics/android/">Android</a></li><li><a href="/topics/cloud-pc/">Cloud PC</a></li><li><a href="/topics/defender/">Defender</a></li><li><a href="/topics/purview/">Purview</a></li><li><a href="/topics/vulnerability-management/">Vulnerability Management</a></li><li><a href="/topics/entra-id/">Entra ID</a></li><li><a href="/topics/microsoft-365/">Microsoft 365</a></li><li><a href="/topics/copilot/">Copilot</a></li></ul></section>
+<section><h2>Recent posts</h2><ul class="recent"><li><a href="/2026/12/09/ntlm-signing-by-default-audit-unsigned-connections-kb5135557/"><time datetime="2026-12-09">9 December 2026</time>NTLM signing is now on by default. Find the apps that will break in May 2027 before your servers start rejecting them</a></li><li><a href="/2026/12/09/intune-noncompliant-five-digit-build-revisions-maximum-os-version/"><time datetime="2026-12-09">9 December 2026</time>Intune devices suddenly noncompliant after December&#x27;s update? Your maximum OS version policy is probably the cause</a></li><li><a href="/2026/12/09/intune-maintenance-windows-autopatch-client-broker-retirement/"><time datetime="2026-12-09">9 December 2026</time>Maintenance windows finally come to Intune, and Microsoft is retiring the Autopatch Client Broker. What to do about each</a></li><li><a href="/2026/12/09/exchange-se-owa-zero-day-cve-2026-145693-no-patch-yet-mitigation/"><time datetime="2026-12-09">9 December 2026</time>Exchange SE zero day exploited with a single email, and there is no patch yet. Check your mitigation today</a></li><li><a href="/2026/12/09/december-2026-patch-tuesday-kb5135566/"><time datetime="2026-12-09">9 December 2026</time>December 2026 Patch Tuesday is out. KB5135566 fixes the boot failures and the Word printing bug, so what is left to check?</a></li><li><a href="/2026/11/30/web-sign-in-hybrid-joined-devices/"><time datetime="2026-11-30">30 November 2026</time>Passwordless sign in at the Windows lock screen now works on hybrid joined devices. How to turn on web sign in with Intune</a></li></ul></section></aside></div>
+<footer class="site-foot">
+<span>Copyright 2026 MaheshKumarSE. Views here are my own.</span>
+<span class="foot-links"><a href="/about/">About</a> &nbsp; <a href="/contact/">Contact</a> &nbsp; <a href="/privacy/">Privacy Policy</a> &nbsp; <a href="/disclaimer/">Disclaimer</a> &nbsp; <a href="/feed.xml">RSS</a></span>
+</footer>
+</div>
+</body>
+</html>
