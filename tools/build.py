@@ -24,7 +24,7 @@ SITE = {
     "email": "contact@maheshkumarse.com",
     # Google AdSense publisher ID, for example "ca-pub-1234567890123456".
     # When set, the AdSense script and verification tag go on every page and ads.txt is written.
-    "adsense_client": "",
+    "adsense_client": "ca-pub-5892900203401930",
     "description": "Practical notes on Intune, ConfigMgr, Windows 11, Cloud PC, AVD, Defender, Purview and Microsoft 365. What is new, what is broken, how to fix it and how to roll it out.",
 }
 TOPICS = [
