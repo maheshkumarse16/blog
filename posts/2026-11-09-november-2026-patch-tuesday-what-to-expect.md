@@ -67,9 +67,5 @@ The update at the top of this post links to everything that went wrong after the
 **References**
 
 1. [Microsoft support article for KB5127936, the October 2026 preview update](https://support.microsoft.com/en-us/servicing/os/windows-11/2026/10/kb5127936-windows-11-25h2-26h2-update)
-2. [BleepingComputer on Microsoft fixing the VPN issues caused by the September updates](https://bleepingcomputer.com/news/microsoft/microsoft-finally-fixes-vpn-issues-caused-by-september-updates)
-3. [Help Desk Geek on Microsoft resolving most tracked Windows 11 26H2 issues](https://helpdeskgeek.com/microsoft-resolves-windows-11-26h2-bugs-recommends-upgrading-from-25h2/)
-4. [BleepingComputer on Microsoft fixing Smart App Control after the October update](https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-smart-app-control-broken-by-october-windows-update/)
-5. [IT Connect on the October update and the 23H2 end of updates](https://www.it-connect.tech/windows-11-kb5127648-what-you-need-to-know-about-the-october-2026-update/)
 
 </div>

@@ -57,10 +57,6 @@ The preview has now shipped. See the update at the top of this post.
 
 **References**
 
-1. [Windows Report on the KB5127648 Remote Desktop and USB audio known issues](https://windowsreport.com/?p=1512407)
-2. [BleepingComputer on the Remote Desktop failures with Administrator protection](https://bleepingcomputer.com/news/security/microsoft-recent-windows-updates-may-trigger-remote-desktop-failures)
-3. [Message Center MC1508562 on the NTLMv1 hardening change](https://mc.merill.net/message/MC1508562)
 4. [Microsoft Q&A report of BitLocker drives showing as RAW after the October updates](https://learn.microsoft.com/en-us/answers/questions/6046419/windows-11-october-2026-updates-bitlocker-drives-b)
-5. [IT Connect on the October update and the 23H2 end of updates](https://www.it-connect.tech/windows-11-kb5127648-what-you-need-to-know-about-the-october-2026-update/)
 
 </div>

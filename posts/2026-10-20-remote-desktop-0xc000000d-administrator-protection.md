@@ -78,8 +78,6 @@ I will update this post once Microsoft releases the fix.
 
 **References**
 
-1. [BleepingComputer on recent Windows updates causing Remote Desktop failures](https://bleepingcomputer.com/news/security/microsoft-recent-windows-updates-may-trigger-remote-desktop-failures)
-2. [Windows Report on the KB5127648 known issues](https://windowsreport.com/?p=1512407)
-3. [Cloudinfra on configuring UAC settings with Intune](https://cloudinfra.net/configure-uac-user-account-control-using-intune/)
+1. [Microsoft support article for KB5127648, the October 2026 security update](https://support.microsoft.com/en-us/servicing/os/windows-11/2026/10/kb5127648-windows-11-24h2-25h2-26h2-security-update)
 
 </div>

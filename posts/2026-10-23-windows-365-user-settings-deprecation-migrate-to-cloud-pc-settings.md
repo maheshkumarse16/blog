@@ -16,7 +16,7 @@ tags: [Cloud PC, Intune]
 >
 > The steps in this guide have not changed. The pressure is lower, but doing the migration yourself still means you choose the values, the assignments and the rank, instead of inheriting whatever the automatic migration produces. I have updated the timeline and the sections below to match.
 
-We have been working through this change in our own environment over the last couple of weeks, and it is one of those Microsoft retirements that looks small in the Message Center but can quietly break things if nobody owns it. So I wanted to write up what we found and the order we did it in, in case it saves someone else the head scratching.
+This is one of those Microsoft retirements that looks small in the Message Center but can quietly break things if nobody owns it. I have worked through it step by step, so here is what to check and the order to do it in, in case it saves someone else the head scratching.
 
 ## What is changing
 
@@ -55,9 +55,8 @@ Under the updated plan, nothing breaks straight away. The old policies keep appl
 * When Microsoft migrates the remaining policies, they arrive with the lowest rank. If you have already created some new profiles, the migrated ones may not behave the way the old ones did for the same users.
 * You inherit whatever overlaps and conflicts exist in the old policies today, instead of cleaning them up as part of the move.
 
-## Before you start
+## What you need
 
-* **Role.** You need an Intune role that can manage Windows 365, such as Intune Administrator or Windows 365 Administrator.
 * **Access to Microsoft Graph PowerShell** if you want to export the old policies rather than copying them by hand. The read only scope `CloudPC.Read.All` is enough.
 * **A list of the groups** each policy is assigned to. These are user groups.
 * **A test user with a Cloud PC** in a group you can assign on its own.
@@ -166,12 +165,8 @@ The part that caught us out was the conflict rule. A few users were in two old p
 
 **References**
 
-1. [Message Center MC1418556 on Windows 365 User settings moving to the new settings framework](https://www.itelio.com/en/microsoft-message-center/mc1418556)
-1. [Message Center MC1528019 summary on the updated Windows 365 User settings transition](https://pupuweb.com/mc1528019-update-to-windows-365-user-settings-transition/)
-2. [Summary of MC1418556 with the admin actions](https://pupuweb.com/mc1418556-windows-365-user-settings-transition-to-the-new-settings-framework/)
 3. [Microsoft Learn on making users local admins on Cloud PCs](https://learn.microsoft.com/en-us/windows-365/enterprise/assign-users-as-local-admin)
 4. [Microsoft Learn on configuring point in time restore](https://learn.microsoft.com/en-us/windows-365/enterprise/restore-configure)
 5. [Microsoft Graph reference for cloudPcUserSetting](https://learn.microsoft.com/en-us/graph/api/resources/cloudpcusersetting)
-6. [Anoop C Nair on the new Cloud PC Configuration and Windows App settings](https://www.anoopcnair.com/cloud-pc-configurations-and-windows-app-intune/)
 
 </div>

@@ -11,11 +11,9 @@ FTP and SFTP have always been the hole in an Endpoint DLP design. You could bloc
 
 It is not on by default. Existing policies do nothing about FTP until you tick the new activity in a rule. Below is how I would put it in, starting in audit and only blocking once the data in Activity explorer says it is safe.
 
-## Before you start
+## What you need
 
 **Licensing.** Endpoint DLP licensing has not changed for this feature. Check the Purview service description for the plan you hold, the Learn pages for the feature do not name a separate SKU.
-
-**Roles.** To create and deploy the policy you need to be in one of the Compliance administrator, Compliance data administrator, Information Protection, Information Protection Admin or Security administrator role groups. To read Activity explorer you need Information Protection Admin, Analyst or Investigator, or the Compliance Administrator, Security Administrator or Security Reader role groups. Device onboarding settings only honour Entra roles, so use Security admin or Compliance admin there.
 
 **Devices.** Windows 10 22H2 or Windows 11 21H2 through 24H2 on x64, or Windows 11 on ARM64. Devices must be Entra joined, hybrid joined or registered and onboarded to Purview. If they are already in Defender for Endpoint and device monitoring is on in Purview, they are onboarded.
 
@@ -108,7 +106,6 @@ One thing people get wrong is testing with a file that only just matches a sensi
 
 1. [Protect FTP and SFTP transfers with Endpoint DLP](https://learn.microsoft.com/en-us/purview/endpoint-dlp-ftp-sftp-short)
 2. [What's new in Microsoft Purview](https://learn.microsoft.com/en-us/purview/whats-new)
-3. [Message Center MC1404319 on Endpoint DLP support for FTP and SFTP](https://mc.merill.net/message/MC1404319)
 4. [Get started with device onboarding in Purview](https://learn.microsoft.com/en-us/purview/device-onboarding-overview)
 5. [Create and deploy a DLP policy](https://learn.microsoft.com/en-us/purview/dlp-create-deploy-policy)
 6. [Collect files that match DLP policies from devices](https://learn.microsoft.com/en-us/purview/dlp-copy-matched-items-get-started)

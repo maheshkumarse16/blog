@@ -32,9 +32,8 @@
 </header>
 <div class="prose"><p>Microsoft has opened a public preview of Defender for Endpoint on Linux desktops. The announcement went out on the Defender blog on 14 October 2026 and the Learn prerequisites page now carries the preview text. For most of us this closes an awkward gap. Developers have been running Ubuntu or Fedora laptops for years, and the honest answer to "is that box covered" was usually no.</p>
 <p>The good news is that nothing about the agent is new. It is the same <code>mdatp</code> package and the same onboarding script you already use on Linux servers. Defender decides whether a device is a workstation from signals on the box, and the deployment methods are identical. This post takes you from nothing to a desktop that shows in device inventory, passes a connectivity test and raises a test EDR alert.</p>
-<h2>Before you start</h2>
+<h2>What you need</h2>
 <p><strong>Licence.</strong> Linux desktops need Microsoft Defender for Endpoint Plan 2, which is also included in Microsoft 365 E5 and Microsoft 365 E7. Defender for Servers and Defender for Business servers cover servers only, so do not count those licences for laptops. Plan 1 is not listed for Linux desktops.</p>
-<p><strong>Permissions.</strong> You need root or sudo on the workstation and a Defender for Endpoint role that lets you download onboarding packages in the Defender portal.</p>
 <p><strong>Supported distributions.</strong> Every distribution supported on servers is supported on desktops, and support follows the distribution and kernel, not the desktop environment. GNOME, KDE and the rest make no difference. For x64 the list includes Ubuntu LTS 20.04, 22.04, 24.04 and 26.04 (older LTS releases are still listed too), Debian 9 to 13, RHEL 7.2 and later through 10, Fedora 33 to 44, openSUSE Leap 15.6 and 16, Rocky, Alma, Oracle Linux and SLES. Anything not on the published list is unsupported, and a home grown spin of a supported distribution may work but support can ask you to reproduce on stock.</p>
 <p><strong>Minimum system.</strong> Kernel 3.10.0 build 327 or later, 1 CPU core, 1 GB RAM, 2 GB of free disk and <code>systemd</code>. Device isolation needs <code>iptables</code> and <code>ip6tables</code> (or the <code>nft</code> variants) installed.</p>
 <p><strong>Network.</strong> Only static or transparent proxies work. PAC files, WPAD and authenticated proxies are not supported, and TLS inspection of the Defender endpoints breaks the agent. If your web proxy inspects traffic, get the bypass for the Defender domains in place first.</p>
@@ -192,7 +191,6 @@ mdatp log level set --level info
 <li><a href="https://learn.microsoft.com/en-us/defender-endpoint/linux-install-manually">Deploy Defender for Endpoint on Linux manually</a></li>
 <li><a href="https://learn.microsoft.com/en-us/defender-endpoint/linux-support-connectivity">Troubleshoot cloud connectivity on Linux</a></li>
 <li><a href="https://learn.microsoft.com/en-us/defender-endpoint/linux-resources">Resources for Defender for Endpoint on Linux</a></li>
-<li><a href="https://petri.com/?p=780702">Petri coverage of Linux desktop support</a></li>
 </ol>
 </div></div>
 <nav class="post-nav" aria-label="More posts"><a href="/2026/10/20/microsoft-365-apps-october-2026-security-builds/"><span>Older</span>Microsoft 365 Apps October 2026 security update: the builds to check for and how to get there</a><a href="/2026/10/20/remote-desktop-0xc000000d-administrator-protection/" style="text-align:right"><span>Newer</span>Remote Desktop fails with 0xC000000D when Administrator protection is on</a></nav>

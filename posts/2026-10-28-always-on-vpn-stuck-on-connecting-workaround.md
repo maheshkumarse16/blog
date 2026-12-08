@@ -31,10 +31,9 @@ You are in scope if all of the following are true.
 
 If your profile already uses one fixed protocol, you may not see this bug, but it is still worth checking, because the profile can be set to automatic by default.
 
-## Before you start
+## What you need
 
 * **Know your gateway.** Confirm with your network or firewall team whether the VPN gateway supports IKEv2, SSTP, or both. Choose the protocol your organisation already uses and has tested. Do not pick one at random, because a protocol the gateway does not support will fail in a different way.
-* **Admin access.** You need the rights to edit the Always On VPN profile in Intune, or in your Group Policy or XML tooling, and local admin on a test device.
 * **A test device.** Pick one device that shows the problem and is on a network where you can reach internal resources.
 * **Install the fix if you can.** KB5127936, or the November security update once it ships, contains the fix. If you can install it on the affected devices, do that first and test. Use the workaround steps below only for devices that cannot take the update yet.
 
@@ -109,11 +108,7 @@ The bug is in the client, but the fix in the profile is simple. Most of the time
 
 **References**
 
-1. [Windows report on Microsoft admitting KB5127648 did not fix the Always On VPN bug, with the workaround](https://windowsreport.com/microsoft-admits-windows-11-kb5127648-didnt-fix-vpn-bug-shares-workaround/)
-2. [WinTips on Always On VPN stuck on Connecting after the KB5124008 update](https://www.wintips.org/always-on-vpn-stuck-on-connecting-after-kb5124008-update-how-to-fix/)
-3. [Windows forum on KB5127648 fixing VPN, AVD and storage issues](https://windowsforum.com/news/windows-11-kb5127648-october-2026-update-fixes-vpn-avd-and-storage-issues.448177/)
 4. [Microsoft Windows release health dashboard for Windows 11, version 25H2](https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-25h2)
 5. [Microsoft support article for KB5127936, the October 2026 preview update](https://support.microsoft.com/en-us/servicing/os/windows-11/2026/10/kb5127936-windows-11-25h2-26h2-update)
-6. [BleepingComputer on Microsoft fixing the VPN issues caused by the September updates](https://bleepingcomputer.com/news/microsoft/microsoft-finally-fixes-vpn-issues-caused-by-september-updates)
 
 </div>

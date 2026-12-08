@@ -52,11 +52,10 @@ If you are not sure which method your network uses, open the WiFi profile in Int
 * MSCHAPv2 based VPN profiles that relied on single sign on behave the same way.
 * WPA2 Personal and certificate based networks such as EAP TLS keep working.
 
-## Before you start
+## What you need
 
 * **Confirm the device is affected before you change anything.** Use the event check in step 1. This is a security control, so you only want to relax it where you have to.
 * **Licences for Remediations.** Users need Windows Enterprise E3 or E5 (included in Microsoft 365 F3, E3 or E5), Windows Education A3 or A5, or Windows VDA per user. Devices must be Entra joined or hybrid joined and enrolled in Intune, or comanaged.
-* **Role.** You need rights to create and assign script packages in Intune.
 * **A device group** containing only the machines that need the exception, for example `Devices NTLMv1 SSO Exception`.
 * **No restart is needed.** Microsoft states the registry change takes effect without one.
 * **Do not uninstall KB5127648.** It fixes `CVE-2026-96951`, which is being exploited. Removing the whole update to fix WiFi is the wrong trade.
@@ -182,9 +181,6 @@ What surprised me most when reading through this is how long the warning has bee
 **References**
 
 1. [Microsoft Support KB5066470 on the NTLMv1 changes in Windows 11 24H2 and Windows Server 2025](https://support.microsoft.com/help/5066470)
-2. [Message Center MC1508562 on NTLMv1 hardening and network connections](https://mc.merill.net/message/MC1508562)
-3. [Windows Report on KB5127648 and WPA2 Enterprise PEAP authentication](https://windowsreport.com/?p=1512387)
-4. [Borncity on Microsoft confirming 802.1X failures in company networks](https://borncity.com/news/windows-updates-microsoft-bestaetigt-wpa-802-1x-ausfaelle-in-firmennetzen/)
 5. [Microsoft Learn on Remediations in Intune](https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/remediations)
 6. [Microsoft Learn on configuring Credential Guard](https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure)
 

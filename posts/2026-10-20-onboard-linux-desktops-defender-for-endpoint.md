@@ -11,11 +11,9 @@ Microsoft has opened a public preview of Defender for Endpoint on Linux desktops
 
 The good news is that nothing about the agent is new. It is the same `mdatp` package and the same onboarding script you already use on Linux servers. Defender decides whether a device is a workstation from signals on the box, and the deployment methods are identical. This post takes you from nothing to a desktop that shows in device inventory, passes a connectivity test and raises a test EDR alert.
 
-## Before you start
+## What you need
 
 **Licence.** Linux desktops need Microsoft Defender for Endpoint Plan 2, which is also included in Microsoft 365 E5 and Microsoft 365 E7. Defender for Servers and Defender for Business servers cover servers only, so do not count those licences for laptops. Plan 1 is not listed for Linux desktops.
-
-**Permissions.** You need root or sudo on the workstation and a Defender for Endpoint role that lets you download onboarding packages in the Defender portal.
 
 **Supported distributions.** Every distribution supported on servers is supported on desktops, and support follows the distribution and kernel, not the desktop environment. GNOME, KDE and the rest make no difference. For x64 the list includes Ubuntu LTS 20.04, 22.04, 24.04 and 26.04 (older LTS releases are still listed too), Debian 9 to 13, RHEL 7.2 and later through 10, Fedora 33 to 44, openSUSE Leap 15.6 and 16, Rocky, Alma, Oracle Linux and SLES. Anything not on the published list is unsupported, and a home grown spin of a supported distribution may work but support can ask you to reproduce on stock.
 
@@ -169,6 +167,5 @@ The part that trips people up on developer laptops is not the agent, it is the p
 4. [Deploy Defender for Endpoint on Linux manually](https://learn.microsoft.com/en-us/defender-endpoint/linux-install-manually)
 5. [Troubleshoot cloud connectivity on Linux](https://learn.microsoft.com/en-us/defender-endpoint/linux-support-connectivity)
 6. [Resources for Defender for Endpoint on Linux](https://learn.microsoft.com/en-us/defender-endpoint/linux-resources)
-7. [Petri coverage of Linux desktop support](https://petri.com/?p=780702)
 
 </div>

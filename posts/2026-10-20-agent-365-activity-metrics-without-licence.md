@@ -78,7 +78,6 @@ My view is that the run time figure will turn out to be the interesting one. Act
 
 **References**
 
-1. [Message Center MC1506727 on agent usage and activity insights](https://mc.merill.net/message/MC1506727)
 2. [Understand agent details in the Microsoft 365 admin center](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-details)
 3. [Agent 365 overview in the Microsoft 365 admin center](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-365-overview)
 4. [Agent registry in the Microsoft 365 admin center](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-registry)

@@ -43,13 +43,3 @@ From 1 July 2026, Endpoint Privilege Management and Enterprise App Management ar
 * Review your Android offboarding steps now that eSIMs are kept when a device record is deleted.
 * If you run shared Android devices, test Teams call handling on Managed Home Screen with your frontline team.
 * Check whether your E5 licences now cover EPM and Enterprise App Management.
-
-<div class="refs" markdown="1">
-
-**References**
-
-1. [Windows Report on what Microsoft added to Intune in September 2026](https://windowsreport.com/?p=1511069)
-2. [Petri on Intune phased deployments and Android changes](https://petri.com/?p=780379)
-3. [IT Connect on the June 2026 Intune features and the E5 licensing change](https://www.it-connect.tech/intune-vulnerability-management-and-app-updates-june-2026s-new-features/)
-
-</div>

@@ -30,9 +30,8 @@ Two things to note from the change.
 * Turning the setting off does not delete blueprints or agents that already exist.
 * The setting is separate from **Users can register applications**. A directory that has blocked app registrations is not automatically protected from this change, so check both settings.
 
-## Before you start
+## What you need
 
-* **Role.** You need at least the Cloud Application Administrator role to change the setting.
 * **Know your current position.** Open the setting and record what it says now. The screenshot above shows **No** in the directory I checked, which means nothing changes for users until Microsoft's rollout reaches it. Yours may be different.
 * **Know who holds the Agent ID Developer role.** Those people can still create blueprints even with the setting off, so you need their names before you start.
 * **Decide who should create agents.** Agree the answer with the people who own agent use cases. In most organisations that is a small group, and everyone else should go through them.
@@ -91,14 +90,3 @@ Rolling back does not change anything that already exists. The inventory from st
 ## Priorities for this week
 
 Check the switch now. It takes a few minutes, and it means the change is already in place when the rollout reaches your directory. Then do the inventory and the log check, because those tell you whether anyone has already created agents you did not expect. The rest of the steps can follow on your normal review cycle.
-
-<div class="refs" markdown="1">
-
-**References**
-
-1. [Microsoft message center post MC1506733 on users creating agent blueprints in Microsoft Entra](https://mc.ai-news.cz/message/MC1506733)
-2. [precloud.us summary of MC1506733 with the admin steps](https://precloud.us/blog/mc1506733-entra-users-create-agent-blueprints)
-3. [LazyAdmin on Microsoft Entra letting users create agent blueprints by default](https://lazyadmin.nl/office-365/microsoft-entra-lets-users-create-agent-blueprints-by-default/)
-4. [Office365ITPros on the agent blueprint option](https://office365itpros.com/2026/10/15/agent-blueprint-option/)
-
-</div>

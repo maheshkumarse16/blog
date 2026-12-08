@@ -13,9 +13,9 @@ Every estate has them. The handful of laptops that missed the last feature updat
 
 That leaves about two weeks. Here is how I would use them.
 
-## Before you start
+## What you need
 
-* **Licences and roles.** Feature update policies need Microsoft Intune Plan 1 and a Windows licence that includes the Windows Autopatch entitlement. To create policies you need the Policy and Profile manager role, or a custom role with the Device configurations permissions. To view reports, Read Only Operator or Help Desk Operator is enough.
+* **Licences.** Feature update policies need Microsoft Intune Plan 1 and a Windows licence that includes the Windows Autopatch entitlement. To create policies you need the Policy and Profile manager role, or a custom role with the Device configurations permissions. To view reports, Read Only Operator or Help Desk Operator is enough.
 * **Device requirements.** Devices must be Intune managed and Entra joined or hybrid joined, running Pro, Pro Education, Enterprise or Education. Enterprise LTSC is not supported by feature update policies.
 * **Diagnostic data** must be set to at least **Required**.
 * **The Microsoft Account Sign In Assistant service** (`wlidsvc`) must be enabled and running. This one is disabled by hardening scripts more often than you would think.
@@ -123,10 +123,7 @@ In most estates I have seen, the real work here is step 2, not step 3. Creating 
 
 **References**
 
-1. [IT Connect on the October 2026 update and the end of updates for 23H2 Enterprise and Education](https://www.it-connect.tech/windows-11-kb5127648-what-you-need-to-know-about-the-october-2026-update/)
-2. [Neoteo on the November 2026 end of updates for 23H2 Enterprise and Education](https://www.neoteo.com/en/microsoft-adds-a-remote-desktop-issue-to-its-october-windows-11-update)
 3. [Microsoft Learn on Windows feature update prerequisites and update ring interaction in Intune](https://learn.microsoft.com/lt-LT/mem/intune/protect/windows-10-feature-updates)
 4. [Microsoft Learn on creating a Windows feature update policy and its reports](https://learn.microsoft.com/lt-lt/intune/device-updates/windows/configure-feature-update-policy)
-5. [Anoop C Nair on upgrading with the Intune feature update deployment policy](https://www.anoopcnair.com/windows-11-feature-update-deployment-policy/)
 
 </div>

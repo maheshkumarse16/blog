@@ -94,11 +94,5 @@ I will update this post again when Microsoft publishes the post incident review 
 **References**
 
 1. [Microsoft 365 service status page](https://status.cloud.microsoft)
-2. [Cyber Security News on the Microsoft 365 outage, incidents EX1550543 and MO1550821](https://cybersecuritynews.com/massive-microsoft-365-outage/)
-3. [Tom's Guide live updates on the Microsoft 365 outage](https://www.tomsguide.com/news/live/microsoft-outlook-down-live-updates-outage-11-12-26)
-4. [Forbes Australia on the global Microsoft outage](https://www.forbes.com.au/news/world-news/microsoft-servers-crash-in-global-outage/)
-5. [BleepingComputer on the Microsoft 365 outage disrupting Outlook, Teams and Copilot](https://www.bleepingcomputer.com/news/microsoft/massive-microsoft-365-outage-disrupts-outlook-teams-copilot-worldwide/)
-6. [Windows Forum on the MO1550821 patch rollout after the first fixes failed](https://windowsforum.com/news/outlook-outage-mo1550821-microsoft-rolls-out-patch-after-initial-fixes-fail-megathread.452141/)
-7. [Microsoft 365 Status on X](https://x.com/MSFT365Status/status/2120962673911181437)
 
 </div>

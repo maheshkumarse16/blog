@@ -33,7 +33,7 @@ There are a few things it does **not** do, and they matter.
 * It does not move a device to any particular update source by itself. It only removes Group Policy from consideration.
 * A script that writes to the same Windows Update policy keys is treated the same as a real GPO, so it is ignored too.
 
-## Before you start
+## What you need
 
 * **Supported builds.** Support starts with Windows 11 24H2 with KB5101684, build 26100.8973, released in July 2026. Check the Update Policy CSP page for the full list of supported versions before you target anything older.
 * **Know what your GPOs set today.** Run `gpresult /h gp.html` on a typical device, or open the GPOs in Group Policy Management, and write down every Windows Update setting they configure. Pay particular attention to WSUS server settings, deferral periods, active hours and restart behaviour.
@@ -126,9 +126,5 @@ The setting itself is a single value. The real work is making sure Intune alread
 **References**
 
 1. [Microsoft Learn Update Policy CSP](https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-update)
-2. [Patch My PC on how Intune bypasses Windows Update Group Policy](https://patchmypc.com/blog/ignore-windows-update-group-policy-intune/)
-3. [Admin365 Blog on IgnoreWindowsUpdateGroupPolicies](https://admin365.blog/2026/10/04/ignorewindowsupdategrouppolicies-make-intune-override-update-gpo/)
-4. [Call4Cloud on Intune bypassing Windows Update Group Policy](https://call4cloud.nl/intune-can-now-bypass-windows-update-group-policy/)
-5. [Andrew Taylor Intune newsletter, 6 November 2026](https://andrewstaylor.com/2026/11/06/intune-newsletter-6th-november-2026/)
 
 </div>

@@ -92,7 +92,5 @@ I tend to find that the October problem devices are the ones nobody remembers. S
 6. [Configure update settings for Microsoft 365 Apps](https://learn.microsoft.com/deployoffice/configure-update-settings-microsoft-365-apps)
 7. [Office Deployment Tool configuration options](https://learn.microsoft.com/en-us/microsoft-365-apps/deploy/office-deployment-tool-configuration-options)
 8. [Cloud update for Microsoft 365 Apps](https://learn.microsoft.com/deployoffice/admincenter/cloud-update)
-9. [BleepingComputer on October 2026 Patch Tuesday](https://www.bleepingcomputer.com/news/microsoft/microsoft-october-2026-patch-tuesday-fixes-1-411-flaws-3-zero-days/)
-10. [Community summary of classic Outlook updates](https://robert365.com/news/latest-updates-for-classic-outlook)
 
 </div>

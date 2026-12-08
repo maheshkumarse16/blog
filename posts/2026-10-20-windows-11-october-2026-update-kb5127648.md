@@ -68,9 +68,6 @@ If you still have 23H2 devices in the estate, now is the time to target a featur
 
 **References**
 
-1. [Windows Report on the October 2026 Patch Tuesday updates](https://windowsreport.com/windows-11-kb5126653-kb5127648-kb5127646-october-2026-patch-tuesday-released/)
-2. [BleepingComputer on the October 2026 Patch Tuesday CVEs and zero days](https://www.bleepingcomputer.com/news/microsoft/microsoft-october-2026-patch-tuesday-fixes-1-411-flaws-3-zero-days/)
-3. [IT Connect on what KB5127648 fixes and the lifecycle dates](https://www.it-connect.tech/windows-11-kb5127648-what-you-need-to-know-about-the-october-2026-update/)
-4. [Neoteo on the build numbers and known issues](https://www.neoteo.com/en/microsoft-adds-a-remote-desktop-issue-to-its-october-windows-11-update)
+1. [Microsoft support article for KB5127648, the October 2026 security update](https://support.microsoft.com/en-us/servicing/os/windows-11/2026/10/kb5127648-windows-11-24h2-25h2-26h2-security-update)
 
 </div>

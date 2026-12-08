@@ -27,10 +27,9 @@ App inventory extends the device inventory agent on Windows so it also collects 
 
 Win32 apps are read from the registry Uninstall keys, both machine wide and per user, including 32 bit apps on 64 bit Windows. Store apps come from the Windows package manager. Each record says whether the app is installed for the whole device or for a specific user.
 
-## Before you start
+## What you need
 
 * **Devices.** Windows 10 or 11, enrolled in Intune and **Microsoft Entra joined**, which is the requirement Microsoft's documentation states. If most of your estate is hybrid joined, include a few hybrid devices in the pilot and check that they report.
-* **Role.** You need rights to create device configuration profiles, such as Policy and Profile manager.
 * **A pilot group.** A small device group to assign the policy to first.
 * **Cloud.** It works in GCC High, but not in Microsoft Azure operated by 21Vianet.
 

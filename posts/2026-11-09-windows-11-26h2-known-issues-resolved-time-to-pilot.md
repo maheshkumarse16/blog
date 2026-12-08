@@ -55,8 +55,6 @@ If the pilot is clean through December, a wider rollout in the new year looks re
 
 **References**
 
-1. [Help Desk Geek on Microsoft resolving most tracked Windows 11 26H2 issues](https://helpdeskgeek.com/microsoft-resolves-windows-11-26h2-bugs-recommends-upgrading-from-25h2/)
-2. [PCWorld on the Windows 11 26H2 known issues at launch](https://www.pcworld.com/article/3247667/windows-11-26h2-update-has-known-issues-you-might-want-to-wait.html)
 3. [Microsoft Intune Settings catalog updated to support Windows 11 version 26H2](https://techcommunity.microsoft.com/blog/intunecustomersuccess/microsoft-intune-settings-catalog-updated-to-support-windows-11-version-26h2/4560815)
 4. [Microsoft support article for KB5127936, the October 2026 preview update](https://support.microsoft.com/en-us/servicing/os/windows-11/2026/10/kb5127936-windows-11-25h2-26h2-update)
 

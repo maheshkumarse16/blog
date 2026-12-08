@@ -28,13 +28,12 @@
 </header>
 <div class="layout"><main><article>
 <header class="post-head"><div class="meta"><span class="kind kind-howto">How to</span><time datetime="2026-10-20">20 October 2026</time><a class="tag" href="/topics/purview/">Purview</a><a class="tag" href="/topics/windows-11/">Windows 11</a><a class="tag" href="/topics/defender/">Defender</a></div><h1>How to audit and block FTP and SFTP uploads with Endpoint DLP</h1><p class="dek">Endpoint DLP can now see and stop sensitive files leaving Windows devices over FTP and SFTP. This covers device readiness, the policy settings, evidence collection, testing in Activity explorer and moving from audit to block.</p>
-<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-10-20">20 October 2026</time><span>8 min read</span></div>
+<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-10-20">20 October 2026</time><span>7 min read</span></div>
 </header>
 <div class="prose"><p>FTP and SFTP have always been the hole in an Endpoint DLP design. You could block USB, printing, browser uploads and network shares, and a user with WinSCP open could still push a spreadsheet of customer data to any server they liked. That gap is now closed. Endpoint DLP support for FTP and SFTP transfers on managed Windows devices is generally available, with the roadmap item marked as rolling out on 5 October 2026 and the Learn how to page published on 16 October 2026.</p>
 <p>It is not on by default. Existing policies do nothing about FTP until you tick the new activity in a rule. Below is how I would put it in, starting in audit and only blocking once the data in Activity explorer says it is safe.</p>
-<h2>Before you start</h2>
+<h2>What you need</h2>
 <p><strong>Licensing.</strong> Endpoint DLP licensing has not changed for this feature. Check the Purview service description for the plan you hold, the Learn pages for the feature do not name a separate SKU.</p>
-<p><strong>Roles.</strong> To create and deploy the policy you need to be in one of the Compliance administrator, Compliance data administrator, Information Protection, Information Protection Admin or Security administrator role groups. To read Activity explorer you need Information Protection Admin, Analyst or Investigator, or the Compliance Administrator, Security Administrator or Security Reader role groups. Device onboarding settings only honour Entra roles, so use Security admin or Compliance admin there.</p>
 <p><strong>Devices.</strong> Windows 10 22H2 or Windows 11 21H2 through 24H2 on x64, or Windows 11 on ARM64. Devices must be Entra joined, hybrid joined or registered and onboarded to Purview. If they are already in Defender for Endpoint and device monitoring is on in Purview, they are onboarded.</p>
 <p><strong>Antimalware client.</strong> Version 4.18.2110 or later, with real time protection and behaviour monitoring on. Versions older than N minus 2 are not supported. <code>MpDlpService.exe</code> must be allowed through any firewall, third party antivirus or application control you run.</p>
 <p><strong>A test server.</strong> You need an FTP or SFTP server you control, and a test file containing data that matches a sensitive information type, such as a few dummy credit card numbers.</p>
@@ -147,7 +146,6 @@
 <ol>
 <li><a href="https://learn.microsoft.com/en-us/purview/endpoint-dlp-ftp-sftp-short">Protect FTP and SFTP transfers with Endpoint DLP</a></li>
 <li><a href="https://learn.microsoft.com/en-us/purview/whats-new">What's new in Microsoft Purview</a></li>
-<li><a href="https://mc.merill.net/message/MC1404319">Message Center MC1404319 on Endpoint DLP support for FTP and SFTP</a></li>
 <li><a href="https://learn.microsoft.com/en-us/purview/device-onboarding-overview">Get started with device onboarding in Purview</a></li>
 <li><a href="https://learn.microsoft.com/en-us/purview/dlp-create-deploy-policy">Create and deploy a DLP policy</a></li>
 <li><a href="https://learn.microsoft.com/en-us/purview/dlp-copy-matched-items-get-started">Collect files that match DLP policies from devices</a></li>

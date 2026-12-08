@@ -28,7 +28,7 @@
 </header>
 <div class="layout"><main><article>
 <header class="post-head"><div class="meta"><span class="kind kind-howto">How to</span><time datetime="2026-10-20">20 October 2026</time><a class="tag" href="/topics/intune/">Intune</a><a class="tag" href="/topics/windows-11/">Windows 11</a></div><h1>How to roll out apps and policies in rings with Intune deployments</h1><p class="dek">Intune can now release a Win32 app or a policy to one group at a time on a schedule. A step by step guide to deployment plans, plus the limits you need to know before you rely on it.</p>
-<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-10-20">20 October 2026</time><span>5 min read</span></div>
+<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-10-20">20 October 2026</time><span>4 min read</span></div>
 </header>
 <div class="prose"><p>If you have ever pushed a bad policy to every laptop at once, you will like this one. Intune now has <strong>Deployments</strong>, a public preview feature that releases a single app or policy through a series of rings, one group at a time, on a schedule you set.</p>
 <p>Until now most of us did this by hand. Assign to a pilot group, wait, add the next group, wait again. Deployments automates that.</p>
@@ -95,15 +95,7 @@
 </ul>
 <p>If you use Multi Admin Approval, a deployment waiting for approval will not show in the list until it is approved.</p>
 <h2>Is it ready for production?</h2>
-<p>For apps and low risk policies, yes, I would start using it now. It is still better than doing rings by hand, as long as someone is watching each ring. For security baselines and anything that could stop people signing in, I would wait until it can check success before moving on, or keep the gaps between rings long.</p>
-<div class="refs">
-<p><strong>References</strong></p>
-<ol>
-<li><a href="https://cloudinfra.net/?p=22264">Cloudinfra guide to Intune deployments and deployment plans</a></li>
-<li><a href="https://petri.com/?p=780379">Petri on Intune phased deployments and Android changes</a></li>
-<li><a href="https://windowsreport.com/?p=1511069">Windows Report on what Microsoft added to Intune in September 2026</a></li>
-</ol>
-</div></div>
+<p>For apps and low risk policies, yes, I would start using it now. It is still better than doing rings by hand, as long as someone is watching each ring. For security baselines and anything that could stop people signing in, I would wait until it can check success before moving on, or keep the gaps between rings long.</p></div>
 <nav class="post-nav" aria-label="More posts"><a href="/2026/10/20/intune-cname-auto-discovery-mdm-only-enrollment-ends/"><span>Older</span>Intune stops using the EnterpriseEnrollment CNAME for Windows MDM only enrolment in January 2027</a><a href="/2026/10/20/intune-device-page-android-esim-updates/" style="text-align:right"><span>Newer</span>Intune&#x27;s new device page, bulk eSIM actions for Android and Teams calls on Managed Home Screen</a></nav>
 <section class="comments" aria-label="Comments">
 <h2>Comments</h2>

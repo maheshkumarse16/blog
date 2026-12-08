@@ -60,10 +60,7 @@ I would not spend long on this one. Find the two or three places where someone c
 
 **References**
 
-1. [Message Center MC1474107 on archive file classification in Endpoint DLP](https://mc.merill.net/message/MC1474107)
-2. [Roadmap item 570965 on archive classification for Windows endpoints](https://mc.merill.net/message/RM570965)
 3. [Learn about Endpoint data loss prevention](https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about)
 4. [Get started with Activity explorer](https://learn.microsoft.com/en-us/purview/data-classification-activity-explorer)
-5. [Roadmap item 566617 on labels inside archives](https://mc.merill.net/message/RM566617)
 
 </div>

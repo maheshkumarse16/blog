@@ -48,9 +48,6 @@ Copilot in SharePoint and OneDrive has also reached general availability. Everyd
 
 **References**
 
-1. [M365 Admin on the new Copilot entry point in classic Outlook](https://m365admin.handsontek.net/microsoft-copilot-outlook-new-copilot-entry-point-classic-outlook/)
-2. [M365 Admin on the Copilot button prompt in Word, Excel and PowerPoint](https://m365admin.handsontek.net/?p=23856)
-3. [Message Center MC1282571 on Copilot entry point changes in Excel](https://mc.merill.net/message/MC1282571/v/2026-04-16T21-20-23-877Z)
-4. [Message Center MC1240704 on Copilot entry point changes in Word](https://mc.merill.net/message/MC1240704/v/2026-03-05T16-57-34-253Z)
+1. [Microsoft Learn on Microsoft Copilot requirements](https://learn.microsoft.com/en-us/copilot/plan/microsoft-copilot-requirements)
 
 </div>

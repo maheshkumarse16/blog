@@ -11,9 +11,8 @@ Message Center post MC1511052, published on 16 October 2026, sets the end date f
 
 Microsoft will not upgrade agents for you. Someone has to find each file, decide what it should become and move it. If your users built dozens of these, that takes longer than five months sounds. This is the process I would follow.
 
-## Before you start
+## What you need
 
-**Roles.** You need SharePoint administrator to run the Agent Insights report, and AI Administrator (or Global Administrator in an emergency) to work in the agent registry in the Microsoft 365 admin center. The person upgrading a given agent needs edit permission on the .agent file, the ability to share agents, and page edit rights if the agent will go onto a page with the Agent Chat web part.
 
 **Licences.** Users need a Microsoft Copilot licence to use Copilot in SharePoint, including skills. The SharePoint Agents pay as you go meter only applies to .agent files. Upgraded agents follow the Copilot app licensing model, and use by unlicensed people is billed under Copilot app pay as you go. If you rely on pay as you go today, confirm that billing is set up for the Copilot app before you upgrade anything.
 
@@ -123,7 +122,6 @@ The gotcha that bites is usage history. People upgrade the busy agents first, th
 
 **References**
 
-1. [Message Center MC1511052 on upcoming changes to agents in SharePoint and OneDrive](https://mc.merill.net/message/MC1511052)
 2. [Upgrade SharePoint agents](https://learn.microsoft.com/en-us/sharepoint/upgrade-sharepoint-agents)
 3. [Manage access to agents in SharePoint](https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint)
 4. [Insights on SharePoint agents](https://learn.microsoft.com/sharepoint/insights-on-sharepoint-agents)

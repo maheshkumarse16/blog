@@ -29,9 +29,8 @@ You are in scope if all of the following are true.
 
 If the app still crashes on a fixed build, it may have a separate problem, so check the app vendor's support pages before you continue.
 
-## Before you start
+## What you need
 
-* **Admin access.** You need local admin on the affected device to remove an update or install a codec.
 * **A test device.** Pick one device that shows the crash, and keep a copy of the app's error or crash behaviour so you can compare after the fix.
 * **Know the app.** Note the app name, version and what triggers the crash, such as opening a file or starting playback.
 * **Check your software policy.** If you plan to install a third party codec pack, check your organisation's rules first, because a codec installed outside the standard process is an extra piece of software you have to manage.
@@ -111,9 +110,6 @@ The quickest path is to install the fixed build. Use the codec or the uninstall 
 
 **References**
 
-1. [BetaNews on KB5127648 fixing the Dolby Digital crashes in games and apps](https://betanews.com/article/windows-11-kb5127648-dolby-digital-crashes/)
-2. [WinTips on apps and games crashing after KB5124010 because of AC3 audio](https://www.wintips.org/apps-and-games-crash-after-kb5124010-due-to-ac-3-audio-how-to-fix/)
-3. [Windows forum on KB5127648 fixing Dolby Digital AC3 app crashes](https://windowsforum.com/news/kb5127648-fixes-windows-11-dolby-digital-ac-3-app-crashes-but-usb-audio-issues-remain.449851/)
 4. [Microsoft Windows release health entry for applications that require AC3 audio decoding, Windows 11 version 25H2 page](https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-25h2)
 
 </div>

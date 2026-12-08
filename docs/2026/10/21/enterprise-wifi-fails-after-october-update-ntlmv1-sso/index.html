@@ -28,7 +28,7 @@
 </header>
 <div class="layout"><main><article>
 <header class="post-head"><div class="meta"><span class="kind kind-workaround">Workaround</span><time datetime="2026-10-21">21 October 2026</time><a class="tag" href="/topics/windows-11/">Windows 11</a><a class="tag" href="/topics/intune/">Intune</a><a class="tag" href="/topics/entra-id/">Entra ID</a></div><h1>Enterprise WiFi stopped connecting after the October update? Here is the cause and the Intune fix</h1><p class="dek">After KB5127648, WiFi, wired 802.1X and VPN connections that use PEAP with MSCHAPv2 stop signing in automatically on Windows 11. Why it happens, how to confirm it, and how to roll out Microsoft&#x27;s temporary workaround with an Intune remediation.</p>
-<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-10-21">21 October 2026</time><span>10 min read</span></div>
+<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-10-21">21 October 2026</time><span>9 min read</span></div>
 </header>
 <div class="prose"><p>Over the last few days my LinkedIn feed has filled up with EUC engineers saying the same thing. The October update went out, and the next morning laptops would not join the corporate WiFi. Home networks were fine. The office WPA2 Enterprise network was not. A few people said uninstalling <code>KB5127648</code> brought WiFi back, which is the last thing you want to do this month with an exploited zero day in that update.</p>
 <p>So I spent some time digging into it. The short version is that this is not a random bug. It is a planned security change that Microsoft announced over a year ago, and it finally switched on by default with the October update. Once you know that, the fix is straightforward, and you can push it to the right devices with Intune in about fifteen minutes.</p>
@@ -66,11 +66,10 @@
 <li>MSCHAPv2 based VPN profiles that relied on single sign on behave the same way.</li>
 <li>WPA2 Personal and certificate based networks such as EAP TLS keep working.</li>
 </ul>
-<h2>Before you start</h2>
+<h2>What you need</h2>
 <ul>
 <li><strong>Confirm the device is affected before you change anything.</strong> Use the event check in step 1. This is a security control, so you only want to relax it where you have to.</li>
 <li><strong>Licences for Remediations.</strong> Users need Windows Enterprise E3 or E5 (included in Microsoft 365 F3, E3 or E5), Windows Education A3 or A5, or Windows VDA per user. Devices must be Entra joined or hybrid joined and enrolled in Intune, or comanaged.</li>
-<li><strong>Role.</strong> You need rights to create and assign script packages in Intune.</li>
 <li><strong>A device group</strong> containing only the machines that need the exception, for example <code>Devices NTLMv1 SSO Exception</code>.</li>
 <li><strong>No restart is needed.</strong> Microsoft states the registry change takes effect without one.</li>
 <li><strong>Do not uninstall KB5127648.</strong> It fixes <code>CVE-2026-96951</code>, which is being exploited. Removing the whole update to fix WiFi is the wrong trade.</li>
@@ -209,9 +208,6 @@ exit 0
 <p><strong>References</strong></p>
 <ol>
 <li><a href="https://support.microsoft.com/help/5066470">Microsoft Support KB5066470 on the NTLMv1 changes in Windows 11 24H2 and Windows Server 2025</a></li>
-<li><a href="https://mc.merill.net/message/MC1508562">Message Center MC1508562 on NTLMv1 hardening and network connections</a></li>
-<li><a href="https://windowsreport.com/?p=1512387">Windows Report on KB5127648 and WPA2 Enterprise PEAP authentication</a></li>
-<li><a href="https://borncity.com/news/windows-updates-microsoft-bestaetigt-wpa-802-1x-ausfaelle-in-firmennetzen/">Borncity on Microsoft confirming 802.1X failures in company networks</a></li>
 <li><a href="https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/remediations">Microsoft Learn on Remediations in Intune</a></li>
 <li><a href="https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure">Microsoft Learn on configuring Credential Guard</a></li>
 </ol>

@@ -13,10 +13,9 @@ What catches people out is that nothing happens to your existing profiles. Once 
 
 This guide is the way I do that move so devices never sit without a baseline and you can back out in minutes.
 
-## Before you start
+## What you need
 
 * **Licence.** Security baselines need Microsoft Intune Plan 1.
-* **Permissions.** Your role needs **Organization** Read and **Security baselines** Assign, Create, Delete, Read and Update. The least privileged built in role that has these is **Policy and Profile Manager**.
 * **Comanaged devices.** If ConfigMgr also manages these devices, the **Device configuration** workload must be switched to Intune or the baseline will not apply.
 * **Profile age.** The in place **Update Version** option works for baseline profiles created from May 2023 onwards. Older profiles have to be rebuilt, which is covered in the troubleshooting table.
 * **A pilot group.** Have an Entra ID device group with a handful of real machines from different hardware models and teams. Include at least one device used for Remote Desktop and one used by a developer, because those are the people who complain first.

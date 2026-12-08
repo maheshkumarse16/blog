@@ -26,9 +26,8 @@ The difference between the two still matters.
 | Supported OS, apps, browser and network | Required | Required |
 | Secure and governed foundation | Recommended | Recommended |
 
-## Before you start
+## What you need
 
-* **Roles.** The **AI Administrator** role gives access to Copilot and AI administration without Global Administrator. Use it for the people running the rollout.
 * **Intune reporting.** You need to be able to report on OS versions and run scripts or remediations on Windows devices.
 * **Network contacts.** You will need whoever owns the proxy, firewall and TLS inspection rules. Most of the hard problems are on the network, not the device.
 * **A pilot group.** Pick users on different device models, sites and connection types, including some who work over VPN.

@@ -33,10 +33,9 @@
 <div class="prose"><p>The Windows security baseline for Windows 11 version 26H2 arrived in Intune in the week of 5 October 2026. It brings new settings, some changed defaults and updated guidance, and it is now the latest Windows baseline in the admin center.</p>
 <p>What catches people out is that nothing happens to your existing profiles. Once a newer version exists, the settings in your current profile become read only. You can still change its name, description and assignments, but to get the 26H2 settings you have to create a new version of the profile and move devices onto it.</p>
 <p>This guide is the way I do that move so devices never sit without a baseline and you can back out in minutes.</p>
-<h2>Before you start</h2>
+<h2>What you need</h2>
 <ul>
 <li><strong>Licence.</strong> Security baselines need Microsoft Intune Plan 1.</li>
-<li><strong>Permissions.</strong> Your role needs <strong>Organization</strong> Read and <strong>Security baselines</strong> Assign, Create, Delete, Read and Update. The least privileged built in role that has these is <strong>Policy and Profile Manager</strong>.</li>
 <li><strong>Comanaged devices.</strong> If ConfigMgr also manages these devices, the <strong>Device configuration</strong> workload must be switched to Intune or the baseline will not apply.</li>
 <li><strong>Profile age.</strong> The in place <strong>Update Version</strong> option works for baseline profiles created from May 2023 onwards. Older profiles have to be rebuilt, which is covered in the troubleshooting table.</li>
 <li><strong>A pilot group.</strong> Have an Entra ID device group with a handful of real machines from different hardware models and teams. Include at least one device used for Remote Desktop and one used by a developer, because those are the people who complain first.</li>

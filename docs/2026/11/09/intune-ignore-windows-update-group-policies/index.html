@@ -28,7 +28,7 @@
 </header>
 <div class="layout"><main><article>
 <header class="post-head"><div class="meta"><span class="kind kind-howto">How to</span><time datetime="2026-11-09">9 November 2026</time><a class="tag" href="/topics/intune/">Intune</a><a class="tag" href="/topics/windows-11/">Windows 11</a></div><h1>Old Windows Update group policies still fighting your Intune update rings? How to make Windows ignore them</h1><p class="dek">Windows 11 now has a policy that tells Windows Update to skip the Group Policy source completely, so old WSUS and deferral GPOs stop overriding Intune. This step by step guide covers what IgnoreWindowsUpdateGroupPolicies does, how to deploy it from Intune, how to prove it is working and how to back it out.</p>
-<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-11-09">9 November 2026</time><span>8 min read</span></div>
+<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-11-09">9 November 2026</time><span>7 min read</span></div>
 </header>
 <div class="prose"><p>If you run a hybrid estate, you have almost certainly seen this. Intune update rings are assigned, the policy shows as succeeded, and yet the device still behaves as if it is pointed at WSUS, or it keeps a deferral that nobody remembers setting. Somewhere in the domain there is an old Windows Update GPO, and Windows is still reading it.</p>
 <p>The usual answer used to be the <strong>MDM wins over GP</strong> setting. The problem is that it never worked for Windows Update. Microsoft documents that <code>ControlPolicyConflict</code>, the policy behind MDM wins over GP, does not apply to the Update Policy CSP. So for update settings there was no clean way to tell Windows to listen to Intune and ignore the GPO, short of unlinking the GPO or cleaning up the registry with scripts.</p>
@@ -69,7 +69,7 @@
 <li>It does not move a device to any particular update source by itself. It only removes Group Policy from consideration.</li>
 <li>A script that writes to the same Windows Update policy keys is treated the same as a real GPO, so it is ignored too.</li>
 </ul>
-<h2>Before you start</h2>
+<h2>What you need</h2>
 <ul>
 <li><strong>Supported builds.</strong> Support starts with Windows 11 24H2 with KB5101684, build 26100.8973, released in July 2026. Check the Update Policy CSP page for the full list of supported versions before you target anything older.</li>
 <li><strong>Know what your GPOs set today.</strong> Run <code>gpresult /h gp.html</code> on a typical device, or open the GPOs in Group Policy Management, and write down every Windows Update setting they configure. Pay particular attention to WSUS server settings, deferral periods, active hours and restart behaviour.</li>
@@ -188,10 +188,6 @@ Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' -E
 <p><strong>References</strong></p>
 <ol>
 <li><a href="https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-update">Microsoft Learn Update Policy CSP</a></li>
-<li><a href="https://patchmypc.com/blog/ignore-windows-update-group-policy-intune/">Patch My PC on how Intune bypasses Windows Update Group Policy</a></li>
-<li><a href="https://admin365.blog/2026/10/04/ignorewindowsupdategrouppolicies-make-intune-override-update-gpo/">Admin365 Blog on IgnoreWindowsUpdateGroupPolicies</a></li>
-<li><a href="https://call4cloud.nl/intune-can-now-bypass-windows-update-group-policy/">Call4Cloud on Intune bypassing Windows Update Group Policy</a></li>
-<li><a href="https://andrewstaylor.com/2026/11/06/intune-newsletter-6th-november-2026/">Andrew Taylor Intune newsletter, 6 November 2026</a></li>
 </ol>
 </div></div>
 <nav class="post-nav" aria-label="More posts"><a href="/2026/10/28/always-on-vpn-stuck-on-connecting-workaround/"><span>Older</span>Always On VPN stuck on Connecting after the September 2026 updates: now fixed in KB5127936, plus the workaround until you install it</a><a href="/2026/11/09/november-2026-patch-tuesday-what-to-expect/" style="text-align:right"><span>Newer</span>November 2026 Patch Tuesday: what it brought, what went wrong and what to check</a></nav>

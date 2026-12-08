@@ -80,8 +80,6 @@ In the console, go to the updates node.
 **References**
 
 1. [Microsoft Tech Community on the annual release cadence for Configuration Manager](https://techcommunity.microsoft.com/blog/configurationmanagerblog/announcing-the-annual-release-cadence-for-microsoft-configuration-manager/4464794)
-2. [Windows Report on Windows 11 26H2 support in ConfigMgr 2603 and 2609](https://windowsreport.com/?p=1511156)
-3. [Prajwal Desai on the Configuration Manager 2609 upgrade](https://www.prajwaldesai.com/?p=341736)
 4. [Microsoft Learn on supported Configuration Manager current branch versions](https://learn.microsoft.com/en-au/mem/configmgr/core/servers/manage/current-branch-versions-supported)
 
 </div>

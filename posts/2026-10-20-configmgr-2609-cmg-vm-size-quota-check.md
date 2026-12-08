@@ -25,12 +25,10 @@ Medium and Large double their vCPU count. That doubling is what pushes subscript
 
 The same update also moves CMGs from Azure Load Balancer inbound NAT rules version 1 to version 2, turns off shared key access on CMG storage and uses a Windows Server 2022 image without the old .NET 6 packages. Version 1 NAT rules retire on 30 September 2027, so 2609 is not an update to sit on for a year.
 
-## Before you start
+## What you need
 
 * **ConfigMgr version.** The site must be on 2503 or later to take 2609 as an in console update.
-* **ConfigMgr role.** You need **Full administrator** or **Infrastructure administrator** to manage the CMG.
 * **SQL access.** Read access to the site database at the top level site, which is the CAS if you have one or the standalone primary otherwise.
-* **Azure role.** Contributor, or a role that includes Contributor access, on each subscription that hosts a CMG. You need it to raise a quota request.
 * **Azure CLI.** Installed on your admin workstation, or use Cloud Shell in the Azure portal.
 * **Time.** Quota requests are often approved within minutes, but some need a support ticket. Do this at least a few days before the upgrade window.
 

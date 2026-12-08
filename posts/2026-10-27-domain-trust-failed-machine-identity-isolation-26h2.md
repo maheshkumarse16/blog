@@ -39,11 +39,9 @@ You are in scope if all of the following are true.
 
 If your domain is already at Windows Server 2025 DFL, the feature can stay on and you should not see this issue. Check before you make changes, because the right fix depends on your domain.
 
-## Before you start
+## What you need
 
-* **Admin access.** You need local admin on the affected device, and rights to reset a computer account in the domain.
 * **Active Directory module.** Install the RSAT Active Directory tools on a management machine so you can read the domain level.
-* **Management access.** Make sure you can change Group Policy or Intune, because whichever method turned the feature on is the one you need to change.
 * **Network path.** The device must reach a domain controller, either on the corporate network or through VPN.
 * **Confirm the symptom.** Ask the user for the exact message. The one you are looking for is the trust relationship failure, not a wrong password message. Also ask whether they can sign in with cached credentials while offline. If they can, the local session is intact and the secure channel is the problem.
 
@@ -147,10 +145,9 @@ If you see this in your estate, check the Microsoft release health entry first. 
 
 **References**
 
-1. [Microsoft release health: Domain-joined devices might lose their secure trust relationship with the domain (Windows 11, version 25H2)](https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-25h2)
+1. [Microsoft release health on domain joined devices that might lose their secure trust relationship with the domain (Windows 11, version 25H2)](https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-25h2)
 2. [Microsoft release health: Windows 11, version 26H2 known issues and notifications](https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h2)
 3. [Microsoft release health: Resolved issues in Windows 11, version 26H2](https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-26h2)
-4. [KB5124010 quick reference from Admin365 Blog](https://admin365.blog/2026/09/23/kb5124010-quick-reference-whats-new-whats-fixed-and-known-issues/)
 5. [Microsoft support article for KB5124010](https://support.microsoft.com/help/5124010)
 
 </div>

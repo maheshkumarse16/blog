@@ -33,9 +33,9 @@
 <div class="prose"><p>Every estate has them. The handful of laptops that missed the last feature update because they were in a drawer, on a long leave, stuck on a safeguard hold or simply never in the right group. For Windows 11 23H2 Enterprise and Education, that tail now has a hard deadline.</p>
 <p><strong>The 10 November 2026 security update is the last one for 23H2 Enterprise and Education.</strong> From December, any 23H2 device stops getting security fixes, and it will start lighting up in every vulnerability report you run. 22H2 Enterprise and Education already reached end of servicing in October 2025, so anything still on 22H2 is already unpatched.</p>
 <p>That leaves about two weeks. Here is how I would use them.</p>
-<h2>Before you start</h2>
+<h2>What you need</h2>
 <ul>
-<li><strong>Licences and roles.</strong> Feature update policies need Microsoft Intune Plan 1 and a Windows licence that includes the Windows Autopatch entitlement. To create policies you need the Policy and Profile manager role, or a custom role with the Device configurations permissions. To view reports, Read Only Operator or Help Desk Operator is enough.</li>
+<li><strong>Licences.</strong> Feature update policies need Microsoft Intune Plan 1 and a Windows licence that includes the Windows Autopatch entitlement. To create policies you need the Policy and Profile manager role, or a custom role with the Device configurations permissions. To view reports, Read Only Operator or Help Desk Operator is enough.</li>
 <li><strong>Device requirements.</strong> Devices must be Intune managed and Entra joined or hybrid joined, running Pro, Pro Education, Enterprise or Education. Enterprise LTSC is not supported by feature update policies.</li>
 <li><strong>Diagnostic data</strong> must be set to at least <strong>Required</strong>.</li>
 <li><strong>The Microsoft Account Sign In Assistant service</strong> (<code>wlidsvc</code>) must be enabled and running. This one is disabled by hardening scripts more often than you would think.</li>
@@ -167,12 +167,9 @@ $devices |
 <p>In most estates I have seen, the real work here is step 2, not step 3. Creating the policy takes five minutes. Finding out that one old update ring was pausing feature updates for a whole department is what eats the day, so check the rings before you blame the devices.</p>
 <div class="refs">
 <p><strong>References</strong></p>
-<ol>
-<li><a href="https://www.it-connect.tech/windows-11-kb5127648-what-you-need-to-know-about-the-october-2026-update/">IT Connect on the October 2026 update and the end of updates for 23H2 Enterprise and Education</a></li>
-<li><a href="https://www.neoteo.com/en/microsoft-adds-a-remote-desktop-issue-to-its-october-windows-11-update">Neoteo on the November 2026 end of updates for 23H2 Enterprise and Education</a></li>
+<ol start="3">
 <li><a href="https://learn.microsoft.com/lt-LT/mem/intune/protect/windows-10-feature-updates">Microsoft Learn on Windows feature update prerequisites and update ring interaction in Intune</a></li>
 <li><a href="https://learn.microsoft.com/lt-lt/intune/device-updates/windows/configure-feature-update-policy">Microsoft Learn on creating a Windows feature update policy and its reports</a></li>
-<li><a href="https://www.anoopcnair.com/windows-11-feature-update-deployment-policy/">Anoop C Nair on upgrading with the Intune feature update deployment policy</a></li>
 </ol>
 </div></div>
 <nav class="post-nav" aria-label="More posts"><a href="/2026/10/26/hurry-up-free-microsoft-certification-voucher/"><span>Older</span>Free Microsoft certification exam vouchers for Certification Week</a><a href="/2026/10/26/windows-11-october-preview-update-what-to-watch/" style="text-align:right"><span>Newer</span>Coming up this week: the Windows 11 October preview update and what to watch for</a></nav>

@@ -13,11 +13,9 @@ The last builds those products received came out on the same day. Office LTSC 20
 
 Microsoft offers two ways forward. Microsoft 365 Apps is the default for anything that connects to the internet. Office LTSC 2024, supported until October 2029, is meant for regulated, process control and fully disconnected machines. This guide covers the Microsoft 365 Apps route on Windows.
 
-## Before you start
+## What you need
 
 **Licences.** Users need a plan that includes Microsoft 365 Apps. For enterprises that is Microsoft 365 E3, Office 365 E3 or Microsoft 365 Apps for enterprise. Under 300 users, Business Premium, Business Standard or Apps for business. Visio and Project need their own subscriptions, such as Visio Plan 2 or Project Plan 3 or 5.
-
-**Permissions.** Local administrator on the target devices, or a deployment tool such as Configuration Manager or Intune that runs as system.
 
 **Tools.** The Office Deployment Tool (`setup.exe`) from the Microsoft Download Center, a share or package to hold it, and the Office ADMX templates (Download Center ID 49030) if you manage settings with Group Policy.
 
@@ -136,7 +134,6 @@ The machines that hold this up are rarely the desktops. It is the one PC on a la
 
 **References**
 
-1. [Message Center MC1509797 on the end of support for Office LTSC 2021](https://mc.merill.net/message/MC1509797)
 2. [Office LTSC 2021 lifecycle](https://learn.microsoft.com/lifecycle/products/office-ltsc-2021)
 3. [End of support for Office 2021](https://support.microsoft.com/en-us/office/system-requirements/end-of-support-for-office-2021)
 4. [Plan your upgrade from older versions of Office](https://learn.microsoft.com/en-us/microsoft-365-apps/end-of-support/plan-upgrade-older-versions-office)

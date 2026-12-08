@@ -31,9 +31,8 @@ A sixth one, `CVE-2026-92707`, a denial of service in the MessagePack library us
 
 **The two ConfigMgr flaws are SQL injection.** Both let a low privileged user on the network escalate privileges through the site. In most estates the ConfigMgr site server and its database can push software to every device, so elevation there means control of the fleet.
 
-## Before you start
+## What you need
 
-* **Access.** You need rights to view device update status in Intune, and Full Administrator or an equivalent role in Configuration Manager for the site update.
 * **Know your build numbers.** After the October update, Windows 11 should report build 26100.9711 (24H2), 26200.9711 (25H2), 26300.9711 (26H2), 28000.3231 (26H1) or 22621.7652 (23H2). Anything lower is missing the Shell fix.
 * **Know your ConfigMgr version.** The CVE records list fixed builds for 2503, 2509 and 2603. Version 2609 is not listed as affected.
 * **Expedited updates in Intune have prerequisites.** Intune Plan 1, a Windows licence that includes the Windows Autopatch entitlement, Pro, Enterprise or Education editions (not LTSC), devices that are Entra joined or hybrid joined, diagnostic data set to at least Required, and the Microsoft Account Sign In Assistant service (`wlidsvc`) running.
@@ -127,13 +126,6 @@ The part that usually catches people out this month is .NET. Teams see a complia
 
 **References**
 
-1. [BleepingComputer on the October 2026 Patch Tuesday fixes and zero days](https://www.bleepingcomputer.com/news/microsoft/microsoft-october-2026-patch-tuesday-fixes-1-411-flaws-3-zero-days/)
-2. [Fortra analysis of the October 2026 Patch Tuesday](https://www.fortra.com/blog/october-2026-patch-tuesday-analysis)
-3. [CVE record for CVE-2026-70229, Active Directory Domain Services](https://app.opencve.io/cve/CVE-2026-70229)
-4. [CVE record for CVE-2026-88075, Configuration Manager](https://app.opencve.io/cve/CVE-2026-88075)
-5. [CVE record for CVE-2026-70049, Configuration Manager](https://app.opencve.io/cve/CVE-2026-70049)
 6. [Microsoft Learn on expedited Windows quality updates in Intune](https://learn.microsoft.com/en-us/intune/intune-service/protect/windows-10-expedite-updates)
-7. [Windows Report on the KB5127648 known issues](https://windowsreport.com/?p=1512407)
-8. [IT Connect on the October 2026 Windows 11 builds](https://www.it-connect.tech/windows-11-kb5127648-what-you-need-to-know-about-the-october-2026-update/)
 
 </div>

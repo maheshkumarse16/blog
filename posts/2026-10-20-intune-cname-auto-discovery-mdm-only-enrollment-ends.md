@@ -89,7 +89,6 @@ The bigger win is to ask why devices are still enrolling this way at all. In mos
 
 **References**
 
-1. [Message center post MC1509780 on the end of CNAME auto discovery](https://mc.merill.net/message/MC1509780)
 2. [Intune Customer Success blog on preparing for the end of CNAME auto discovery](https://techcommunity.microsoft.com/blog/intunecustomersuccess/preparing-for-end-of-support-for-cname-auto-discovery-in-windows-mdm-only-enroll/4564973)
 3. [Microsoft Learn on enabling auto discovery of the Intune enrolment server](https://learn.microsoft.com/en-us/intune/device-enrollment/windows/create-cname-autodiscovery)
 4. [Microsoft Learn on MDM enrolment of Windows devices and the deep link format](https://learn.microsoft.com/en-us/windows/client-management/mdm-enrollment-of-windows-devices)

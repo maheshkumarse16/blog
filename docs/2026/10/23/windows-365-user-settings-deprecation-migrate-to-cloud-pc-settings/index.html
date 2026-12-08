@@ -28,7 +28,7 @@
 </header>
 <div class="layout"><main><article>
 <header class="post-head"><div class="meta"><span class="kind kind-howto">How to</span><time datetime="2026-10-23">23 October 2026</time><a class="tag" href="/topics/cloud-pc/">Cloud PC</a><a class="tag" href="/topics/intune/">Intune</a></div><h1>Windows 365 User settings are going away: what changes, when, and how to migrate (updated for MC1528019)</h1><p class="dek">Microsoft is retiring Windows 365 User settings in Intune. Under the updated plan in MC1528019, existing policies become read only in early December 2026 but keep applying until they are migrated, and Microsoft plans to migrate any that remain between April and June 2027. A step by step guide to inventory, recreate and validate everything in the new Cloud PC settings yourself.</p>
-<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-10-23">23 October 2026</time><span>10 min read</span></div>
+<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-10-23">23 October 2026</time><span>9 min read</span></div>
 </header>
 <div class="prose"><blockquote>
 <p><strong>Update, 9 November 2026.</strong> Microsoft has changed the plan in Message Center post MC1528019, published on 27 October 2026. The main changes are these.</p>
@@ -40,7 +40,7 @@
 </ul>
 <p>The steps in this guide have not changed. The pressure is lower, but doing the migration yourself still means you choose the values, the assignments and the rank, instead of inheriting whatever the automatic migration produces. I have updated the timeline and the sections below to match.</p>
 </blockquote>
-<p>We have been working through this change in our own environment over the last couple of weeks, and it is one of those Microsoft retirements that looks small in the Message Center but can quietly break things if nobody owns it. So I wanted to write up what we found and the order we did it in, in case it saves someone else the head scratching.</p>
+<p>This is one of those Microsoft retirements that looks small in the Message Center but can quietly break things if nobody owns it. I have worked through it step by step, so here is what to check and the order to do it in, in case it saves someone else the head scratching.</p>
 <h2>What is changing</h2>
 <p>Windows 365 <strong>User settings</strong> is being retired. It is the policy type in Intune that most of us have used for years to do three things on Cloud PCs.</p>
 <ul>
@@ -88,9 +88,8 @@
 <li>When Microsoft migrates the remaining policies, they arrive with the lowest rank. If you have already created some new profiles, the migrated ones may not behave the way the old ones did for the same users.</li>
 <li>You inherit whatever overlaps and conflicts exist in the old policies today, instead of cleaning them up as part of the move.</li>
 </ul>
-<h2>Before you start</h2>
+<h2>What you need</h2>
 <ul>
-<li><strong>Role.</strong> You need an Intune role that can manage Windows 365, such as Intune Administrator or Windows 365 Administrator.</li>
 <li><strong>Access to Microsoft Graph PowerShell</strong> if you want to export the old policies rather than copying them by hand. The read only scope <code>CloudPC.Read.All</code> is enough.</li>
 <li><strong>A list of the groups</strong> each policy is assigned to. These are user groups.</li>
 <li><strong>A test user with a Cloud PC</strong> in a group you can assign on its own.</li>
@@ -221,14 +220,10 @@ $settings | ForEach-Object {
 <p>The part that caught us out was the conflict rule. A few users were in two old policies, and the one in effect was not the one anyone expected, because it was simply the newest. Sorting the export by created date before rebuilding anything saved us from copying the wrong values into the new profiles.</p>
 <div class="refs">
 <p><strong>References</strong></p>
-<ol>
-<li><a href="https://www.itelio.com/en/microsoft-message-center/mc1418556">Message Center MC1418556 on Windows 365 User settings moving to the new settings framework</a></li>
-<li><a href="https://pupuweb.com/mc1528019-update-to-windows-365-user-settings-transition/">Message Center MC1528019 summary on the updated Windows 365 User settings transition</a></li>
-<li><a href="https://pupuweb.com/mc1418556-windows-365-user-settings-transition-to-the-new-settings-framework/">Summary of MC1418556 with the admin actions</a></li>
+<ol start="3">
 <li><a href="https://learn.microsoft.com/en-us/windows-365/enterprise/assign-users-as-local-admin">Microsoft Learn on making users local admins on Cloud PCs</a></li>
 <li><a href="https://learn.microsoft.com/en-us/windows-365/enterprise/restore-configure">Microsoft Learn on configuring point in time restore</a></li>
 <li><a href="https://learn.microsoft.com/en-us/graph/api/resources/cloudpcusersetting">Microsoft Graph reference for cloudPcUserSetting</a></li>
-<li><a href="https://www.anoopcnair.com/cloud-pc-configurations-and-windows-app-intune/">Anoop C Nair on the new Cloud PC Configuration and Windows App settings</a></li>
 </ol>
 </div></div>
 <nav class="post-nav" aria-label="More posts"><a href="/2026/10/21/october-2026-patch-tuesday-what-to-patch-first/"><span>Older</span>October 2026 Patch Tuesday: the five CVEs I am patching first</a><a href="/2026/10/26/hurry-up-free-microsoft-certification-voucher/" style="text-align:right"><span>Newer</span>Free Microsoft certification exam vouchers for Certification Week</a></nav>

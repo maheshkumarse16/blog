@@ -28,7 +28,7 @@
 </header>
 <div class="layout"><main><article>
 <header class="post-head"><div class="meta"><span class="kind kind-whatsnew">What&#x27;s new</span><time datetime="2026-10-20">20 October 2026</time><a class="tag" href="/topics/microsoft-365/">Microsoft 365</a><a class="tag" href="/topics/vulnerability-management/">Vulnerability Management</a></div><h1>Microsoft 365 Apps October 2026 security update: the builds to check for and how to get there</h1><p class="dek">The 13 October 2026 Office security release fixes 132 CVEs, including eight in Outlook. This lists the exact build for every channel and LTSC version, and shows how to push a device to it and confirm it.</p>
-<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-10-20">20 October 2026</time><span>6 min read</span></div>
+<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-10-20">20 October 2026</time><span>5 min read</span></div>
 </header>
 <div class="prose"><p>The October Office security release shipped on 13 October 2026 alongside the Windows updates. By my count from the Learn security updates page it covers 132 CVEs. Excel takes the biggest share with 51, then the shared Office components with 36, Access and Word with 13 each, Outlook with 8, PowerPoint with 7, Visio with 3 and OneNote with 1.</p>
 <p>The Outlook items are the ones I would chase first. All eight are remote code execution bugs, and community analysis of the advisories lists the Preview Pane as an attack vector for at least two of them, <code>CVE-2026-70242</code> and <code>CVE-2026-70291</code>. None was public or exploited at release. Also bear in mind the Windows side of Patch Tuesday fixed an actively exploited Mark of the Web bypass, <code>CVE-2026-96951</code>, which press reports say stops Office Protected View and macro blocking from kicking in on files from the internet. Patching Office without Windows leaves that door open.</p>
@@ -164,8 +164,6 @@ Enable <strong>Update deadline</strong> and set the date and time the update mus
 <li><a href="https://learn.microsoft.com/deployoffice/configure-update-settings-microsoft-365-apps">Configure update settings for Microsoft 365 Apps</a></li>
 <li><a href="https://learn.microsoft.com/en-us/microsoft-365-apps/deploy/office-deployment-tool-configuration-options">Office Deployment Tool configuration options</a></li>
 <li><a href="https://learn.microsoft.com/deployoffice/admincenter/cloud-update">Cloud update for Microsoft 365 Apps</a></li>
-<li><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-october-2026-patch-tuesday-fixes-1-411-flaws-3-zero-days/">BleepingComputer on October 2026 Patch Tuesday</a></li>
-<li><a href="https://robert365.com/news/latest-updates-for-classic-outlook">Community summary of classic Outlook updates</a></li>
 </ol>
 </div></div>
 <nav class="post-nav" aria-label="More posts"><a href="/2026/10/20/intune-windows-11-26h2-security-baseline-upgrade/"><span>Older</span>How to move your Intune Windows security baseline to version 26H2 without a big bang</a><a href="/2026/10/20/onboard-linux-desktops-defender-for-endpoint/" style="text-align:right"><span>Newer</span>How to onboard Linux desktops to Defender for Endpoint now the preview is open</a></nav>

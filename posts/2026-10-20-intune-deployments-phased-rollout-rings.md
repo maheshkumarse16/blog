@@ -89,13 +89,3 @@ If you use Multi Admin Approval, a deployment waiting for approval will not show
 ## Is it ready for production?
 
 For apps and low risk policies, yes, I would start using it now. It is still better than doing rings by hand, as long as someone is watching each ring. For security baselines and anything that could stop people signing in, I would wait until it can check success before moving on, or keep the gaps between rings long.
-
-<div class="refs" markdown="1">
-
-**References**
-
-1. [Cloudinfra guide to Intune deployments and deployment plans](https://cloudinfra.net/?p=22264)
-2. [Petri on Intune phased deployments and Android changes](https://petri.com/?p=780379)
-3. [Windows Report on what Microsoft added to Intune in September 2026](https://windowsreport.com/?p=1511069)
-
-</div>
