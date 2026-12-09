@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Copilot&#x27;s built in browser becomes the default in January. I checked what policies control it, and Microsoft names only one | MaheshKumarSE</title>
+<meta name="description" content="From early January 2027 the Microsoft Copilot desktop app opens links inside its own browser by default. Microsoft says new policies cover security, privacy, downloads and authentication, but names only BrowsingEnabled. What I found in the message center and on Microsoft Learn, where the Edge controls stop, and a step by step plan to test and control it before the rollout.">
+<meta name="author" content="Mahesh">
+<link rel="canonical" href="https://maheshkumarse.com/2026/12/09/copilot-built-in-browser-default-january-2027-policies/">
+<meta property="og:site_name" content="MaheshKumarSE">
+<meta property="og:title" content="Copilot&#x27;s built in browser becomes the default in January. I checked what policies control it, and Microsoft names only one">
+<meta property="og:description" content="From early January 2027 the Microsoft Copilot desktop app opens links inside its own browser by default. Microsoft says new policies cover security, privacy, downloads and authentication, but names only BrowsingEnabled. What I found in the message center and on Microsoft Learn, where the Edge controls stop, and a step by step plan to test and control it before the rollout.">
+<meta property="og:url" content="https://maheshkumarse.com/2026/12/09/copilot-built-in-browser-default-january-2027-policies/">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="MaheshKumarSE" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="/style.css">
+<meta name="google-adsense-account" content="ca-pub-5892900203401930">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5892900203401930" crossorigin="anonymous"></script>
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-09"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Copilot's built in browser becomes the default in January. I checked what policies control it, and Microsoft names only one", "description": "From early January 2027 the Microsoft Copilot desktop app opens links inside its own browser by default. Microsoft says new policies cover security, privacy, downloads and authentication, but names only BrowsingEnabled. What I found in the message center and on Microsoft Learn, where the Edge controls stop, and a step by step plan to test and control it before the rollout.", "datePublished": "2026-12-09", "author": {"@type": "Person", "name": "Mahesh", "url": "https://maheshkumarse.com/about/"}, "publisher": {"@type": "Person", "name": "Mahesh"}, "mainEntityOfPage": "https://maheshkumarse.com/2026/12/09/copilot-built-in-browser-default-january-2027-policies/", "keywords": "Copilot, Intune, Windows 11, macOS"}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="site-head">
+<a class="brand" href="/">MaheshKumar<span>SE</span></a>
+<nav class="nav" aria-label="Main"><a href="/">Home</a><a href="/topics/">Topics</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+</header>
+<div class="layout"><main><article>
+<header class="post-head"><div class="meta"><span class="kind kind-howto">How to</span><time datetime="2026-12-09">9 December 2026</time><a class="tag" href="/topics/copilot/">Copilot</a><a class="tag" href="/topics/intune/">Intune</a><a class="tag" href="/topics/windows-11/">Windows 11</a><a class="tag" href="/topics/macos/">macOS</a></div><h1>Copilot&#x27;s built in browser becomes the default in January. I checked what policies control it, and Microsoft names only one</h1><p class="dek">From early January 2027 the Microsoft Copilot desktop app opens links inside its own browser by default. Microsoft says new policies cover security, privacy, downloads and authentication, but names only BrowsingEnabled. What I found in the message center and on Microsoft Learn, where the Edge controls stop, and a step by step plan to test and control it before the rollout.</p>
+<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-12-09">9 December 2026</time><span>9 min read</span></div>
+</header>
+<div class="prose"><p>A few friends who run Windows estates messaged me this week with the same worry. Their web filtering, their Edge policies and their download rules are all built around Edge. If Copilot starts opening links in a browser of its own, do any of those controls still apply?</p>
+<p>I did not want to answer from a hunch, so I went through every Microsoft message center item and Learn page I could find on the Copilot desktop app browser and checked each claim against them. This post is what I found out, what I could not confirm, and the plan I would follow before January.</p>
+<h2>What is actually changing</h2>
+<p>The Microsoft Copilot desktop app for Windows and Mac can open the websites it shares in chat inside the app, in a pane next to the conversation. Users can open several links as tabs, resize the pane or go full screen.</p>
+<p>Here is the timeline from Microsoft's message center.</p>
+<ul>
+<li><strong>19 September 2026, MC1474455.</strong> In app browsing arrives as opt in. An admin turns it on with the <strong>BrowsingEnabled</strong> policy.</li>
+<li><strong>13 November 2026, MC1552386.</strong> Copilot can read the content of the open tabs in the built in browser and use it as page context. Microsoft says this is limited to the current conversation.</li>
+<li><strong>20 November 2026, MC1560922.</strong> In app browsing becomes <strong>on by default</strong>. Worldwide rollout starts in early January 2027 and should finish by the end of January. The admin action date is 3 January 2027.</li>
+<li><strong>20 November 2026, MC1562269.</strong> Optional sync between the Copilot desktop app and Microsoft Edge. Microsoft lists passwords, personal info, settings and browsing history, and says payment info is excluded. Rollout runs from mid to late December. Users opt in themselves.</li>
+<li><strong>25 November 2026, MC1568702.</strong> Microsoft announces new in app browsing control policies.</li>
+<li><strong>1 December 2026, MC1574669.</strong> A New Tab flow lets users type a web address or search directly in the built in browser, without waiting for Copilot to surface a link. This rolls out from mid December to early January.</li>
+</ul>
+<p>That last one matters. Until now the browser only opened links Copilot gave the user. With a New Tab, it behaves much more like a normal browser.</p>
+<h2>What I found about the controls</h2>
+<p>This is the part my friends were really asking about, and it is thinner than I expected.</p>
+<p><strong>Microsoft says the controls exist.</strong> MC1568702 says the new policies cover security, privacy, content access, authentication and network behavior, and downloads and permissions.</p>
+<p><strong>Microsoft names exactly one policy.</strong> Every message I read names only <strong>BrowsingEnabled</strong>. The message says the other policies apply only when that one is enabled. It does not list the other policy names, the settings, or how they are delivered. It does not say whether Edge policies carry over, and the Microsoft Korea write up of the same message says the controls do not mean every existing browser policy is compatible.</p>
+<p><strong>The Learn page I could read documents the same single policy.</strong> The Configure Microsoft Copilot policies page describes BrowsingEnabled as "Enable browsing capabilities" with these details.</p>
+<ul>
+<li><strong>ADMX file.</strong> CopilotApp.admx</li>
+<li><strong>Group Policy path.</strong> Administrative Templates, Microsoft Copilot, Browsing</li>
+<li><strong>Registry.</strong> <code>HKLM\SOFTWARE\Policies\Microsoft\Copilot</code>, value name BrowsingEnabled, type REG_DWORD</li>
+<li><strong>Mac.</strong> Preference key BrowsingEnabled</li>
+<li><strong>Behavior.</strong> If enabled or not configured, users can browse inside the app. If disabled, browsing is off.</li>
+</ul>
+<p>The page lists no URL block list, no download restriction and nothing about authentication. It also does not say whether the Edge policies apply. The copy I read had been refreshed on 28 October, so check the live page, because Microsoft says documentation is coming.</p>
+<p><strong>The messages contradict each other on the default.</strong> MC1560922 says it will be on by default from January. MC1568702 describes BrowsingEnabled as off by default, and the Learn page says "enabled or not configured" means users can browse. I would not rely on any of those readings. Set the value explicitly.</p>
+<p><strong>One thing is documented about data.</strong> MC1474455 says browsing history, cookies and autofill information are stored locally, using the same approach as Edge, in a User Data folder under <code>%localappdata%\Microsoft\Copilot</code>.</p>
+<p>So my honest answer to my friends was this. Your Edge policies are not documented to apply to the Copilot browser. Microsoft says dedicated policies are coming or are here, but has not published their names. Until it does, the one control you can count on is the on and off switch.</p>
+<h2>What you need</h2>
+<ul>
+<li>Copilot desktop app version 152 or later on Windows, which is where Microsoft lists the BrowsingEnabled policy as supported.</li>
+<li>A way to deploy a registry value or an ADMX policy to Windows devices, and a preference to Macs.</li>
+<li>A pilot device with a user who can test sign in and downloads.</li>
+<li>A few URLs your organization blocks in Edge, and a harmless test file to download.</li>
+</ul>
+<h2>The steps, in order</h2>
+<ol>
+<li>
+<p><strong>Find out who has the app and which version.</strong> Open the app on a test device and check the version in its settings. The policy needs a recent version, so any device on an older build will not follow it.</p>
+</li>
+<li>
+<p><strong>Decide whether you want the feature at all.</strong> Be honest about the risk. A browser that opens inside the app, can read the page context, has its own stored cookies and autofill, and soon accepts any typed address is a browser you have not yet governed. For many organizations, off until the controls are documented is a sensible position.</p>
+</li>
+<li>
+<p><strong>Set BrowsingEnabled explicitly, whatever you decide.</strong> Because the messages disagree on the default, do not leave it as not configured. For Windows, the policy lives under <code>HKLM\SOFTWARE\Policies\Microsoft\Copilot</code>. This is the script I would use as an Intune platform script or part of a remediation. Use 0 to turn browsing off and 1 to allow it.</p>
+</li>
+</ol>
+<pre><code class="language-powershell">$path = 'HKLM:\SOFTWARE\Policies\Microsoft\Copilot'
+if (-not (Test-Path $path)) { New-Item -Path $path -Force | Out-Null }
+New-ItemProperty -Path $path -Name 'BrowsingEnabled' -Value 0 -PropertyType DWord -Force
+</code></pre>
+<ol start="4">
+<li>
+<p><strong>Prefer ADMX if you manage it that way.</strong> Import CopilotApp.admx and set Enable browsing capabilities under Administrative Templates, Microsoft Copilot, Browsing. I could not confirm a settings catalog entry for this policy, so I would not promise one.</p>
+</li>
+<li>
+<p><strong>Set a pilot ring to on, and the rest to off.</strong> Pilot users get the feature so you can see how it behaves. Everyone else stays off until you are happy.</p>
+</li>
+<li>
+<p><strong>Test your blocked sites.</strong> From a Copilot chat on a pilot device, get a link to a site your web filter and Edge policies block, then open it in the Copilot browser. Try typing the address into the New Tab once that is available. Record what happens, because this is the question my friends asked.</p>
+</li>
+<li>
+<p><strong>Test downloads.</strong> Download a harmless test file through the Copilot browser. Check whether your download restrictions, file type rules and Defender scanning react the same way they do in Edge.</p>
+</li>
+<li>
+<p><strong>Test sign in.</strong> Open an internal site and a Microsoft 365 site. Check single sign on, Conditional Access and device compliance, and watch the sign in logs in Entra to see which application and device the request comes from.</p>
+</li>
+<li>
+<p><strong>Check the network path.</strong> Look in your proxy, web filter or secure access logs and confirm the traffic from the Copilot browser shows up and is filtered. If it bypasses your inspection, that is the finding to escalate.</p>
+</li>
+<li>
+<p><strong>Look at the local data.</strong> After a test session, open <code>%localappdata%\Microsoft\Copilot</code> and see what is stored. Decide whether your device encryption and your data policies are enough, and decide whether users should sign in to sync with Edge at all, because that includes passwords.</p>
+</li>
+<li>
+<p><strong>Write down the result and brief the service desk.</strong> Say who has it, why, and who to contact. Add a calendar reminder to read the Microsoft documentation again, because the policy names are expected to arrive.</p>
+</li>
+</ol>
+<h2>Verify it worked</h2>
+<ul>
+<li><strong>The registry value is present.</strong> Run <code>Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Copilot'</code> on a device and confirm BrowsingEnabled shows the value you expect.</li>
+<li><strong>The behavior matches.</strong> On a device set to 0, clicking a link in Copilot should open your default browser rather than the side pane. On a device set to 1, it should open in the pane.</li>
+<li><strong>Your tests are written down.</strong> You should be able to say for each of blocked sites, downloads, sign in and network logs whether the Copilot browser respected your controls.</li>
+<li><strong>Nothing is left on default.</strong> Every device group has an explicit value, so the January rollout changes nothing for you by surprise.</li>
+</ul>
+<h2>Roll back</h2>
+<p>Set BrowsingEnabled back to its earlier value, or remove the value to return to the not configured state. Microsoft's page says the policy refreshes dynamically, so devices should pick it up without a restart, but allow time for the policy to sync. If you removed the value, remember that not configured means users can browse, so only do that if you are happy with the January default.</p>
+<p>If you turned the feature on for a pilot and found a gap, set the pilot group back to 0 first, then raise it with Microsoft.</p>
+<h2>What I have not verified</h2>
+<p>I want to be clear about the limits of this post. Everything above comes from Microsoft's own message center and Learn pages, and I checked the dates and policy names against them. I have not seen Microsoft publish the full list of in app browsing policies, and I have not seen it confirm whether Edge policies apply. The testing steps above are how you find out for your own estate, and I would trust your own test results over any article, including this one. If Microsoft publishes the policy names, I will update this post.</p>
+<div class="refs">
+<p><strong>References</strong></p>
+<ol>
+<li><a href="https://learn.microsoft.com/en-us/windows/client-management/configure-microsoft-copilot-policies">Configure Microsoft Copilot policies on Microsoft Learn</a></li>
+<li><a href="https://learn.microsoft.com/en-us/copilot/manage">Manage Copilot Chat on Microsoft Learn</a></li>
+<li>Microsoft 365 message center, MC1474455, In app browsing in Copilot app, in the Microsoft 365 admin center under Health, Message center</li>
+<li>Microsoft 365 message center, MC1560922, In app browsing will be enabled by default, in the Microsoft 365 admin center under Health, Message center</li>
+<li>Microsoft 365 message center, MC1568702, Adding in app browsing control policies, in the Microsoft 365 admin center under Health, Message center</li>
+<li>Microsoft 365 message center, MC1552386, Page context for open tabs, in the Microsoft 365 admin center under Health, Message center</li>
+<li>Microsoft 365 message center, MC1562269, Sync between the Copilot desktop app and Microsoft Edge, in the Microsoft 365 admin center under Health, Message center</li>
+<li>Microsoft 365 message center, MC1574669, New tab for the Copilot desktop app built in browser, in the Microsoft 365 admin center under Health, Message center</li>
+</ol>
+</div></div>
+<nav class="post-nav" aria-label="More posts"><a href="/2026/11/30/web-sign-in-hybrid-joined-devices/"><span>Older</span>Passwordless sign in at the Windows lock screen now works on hybrid joined devices. How to turn on web sign in with Intune</a><a href="/2026/12/09/december-2026-patch-tuesday-kb5135566/" style="text-align:right"><span>Newer</span>December 2026 Patch Tuesday is out. KB5135566 fixes the boot failures and the Word printing bug, so what is left to check?</a></nav>
+<section class="comments" aria-label="Comments">
+<h2>Comments</h2>
+<p class="comments-note">Questions, corrections or your own experience with this? Sign in with GitHub to comment.</p>
+<script src="https://giscus.app/client.js"
+        data-repo="maheshkumarse16/blog"
+        data-repo-id="R_kgDOVQLa_A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOVQLa_M4DJdAM"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async></script>
+</section>
+</article></main><aside><section><h2>About</h2><p>I'm Mahesh, a Senior End User Computing Architect with a long career in enterprise IT. I write here regularly about what is new, what is broken and how to fix it across the Microsoft endpoint stack. <a href="/about/">More about me</a></p></section>
+<section><h2>Topics</h2><ul class="tags"><li><a href="/topics/intune/">Intune</a></li><li><a href="/topics/configmgr/">ConfigMgr</a></li><li><a href="/topics/windows-11/">Windows 11</a></li><li><a href="/topics/macos/">macOS</a></li><li><a href="/topics/android/">Android</a></li><li><a href="/topics/cloud-pc/">Cloud PC</a></li><li><a href="/topics/defender/">Defender</a></li><li><a href="/topics/purview/">Purview</a></li><li><a href="/topics/vulnerability-management/">Vulnerability Management</a></li><li><a href="/topics/entra-id/">Entra ID</a></li><li><a href="/topics/microsoft-365/">Microsoft 365</a></li><li><a href="/topics/copilot/">Copilot</a></li></ul></section>
+<section><h2>Recent posts</h2><ul class="recent"><li><a href="/2026/12/09/ntlm-signing-by-default-audit-unsigned-connections-kb5135557/"><time datetime="2026-12-09">9 December 2026</time>NTLM signing is now on by default. Find the apps that will break in May 2027 before your servers start rejecting them</a></li><li><a href="/2026/12/09/intune-noncompliant-five-digit-build-revisions-maximum-os-version/"><time datetime="2026-12-09">9 December 2026</time>Intune devices suddenly noncompliant after December&#x27;s update? Your maximum OS version policy is probably the cause</a></li><li><a href="/2026/12/09/intune-maintenance-windows-autopatch-client-broker-retirement/"><time datetime="2026-12-09">9 December 2026</time>Maintenance windows finally come to Intune, and Microsoft is retiring the Autopatch Client Broker. What to do about each</a></li><li><a href="/2026/12/09/exchange-se-owa-zero-day-cve-2026-145693-no-patch-yet-mitigation/"><time datetime="2026-12-09">9 December 2026</time>Exchange SE zero day exploited with a single email, and there is no patch yet. Check your mitigation today</a></li><li><a href="/2026/12/09/december-2026-patch-tuesday-kb5135566/"><time datetime="2026-12-09">9 December 2026</time>December 2026 Patch Tuesday is out. KB5135566 fixes the boot failures and the Word printing bug, so what is left to check?</a></li><li><a href="/2026/12/09/copilot-built-in-browser-default-january-2027-policies/"><time datetime="2026-12-09">9 December 2026</time>Copilot&#x27;s built in browser becomes the default in January. I checked what policies control it, and Microsoft names only one</a></li></ul></section></aside></div>
+<footer class="site-foot">
+<span>Copyright 2026 MaheshKumarSE. Views here are my own.</span>
+<span class="foot-links"><a href="/about/">About</a> &nbsp; <a href="/contact/">Contact</a> &nbsp; <a href="/privacy/">Privacy Policy</a> &nbsp; <a href="/disclaimer/">Disclaimer</a> &nbsp; <a href="/feed.xml">RSS</a></span>
+</footer>
+</div>
+</body>
+</html>
