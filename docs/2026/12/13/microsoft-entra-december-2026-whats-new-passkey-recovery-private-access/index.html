@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Microsoft Entra December 2026 update, the six changes that matter if you run Windows devices | MaheshKumarSE</title>
+<meta name="description" content="Microsoft&#x27;s December 2026 Entra update is long and most of it is in preview. The items that matter to endpoint teams are passkey registration during account recovery, hard deletion protection, private access to domain resources before Windows sign in, Edge for Business private app access, the Identity Risk Reduction Agent and the new agent controls. What each one does, its status and what to try.">
+<meta name="author" content="Mahesh">
+<link rel="canonical" href="https://maheshkumarse.com/2026/12/13/microsoft-entra-december-2026-whats-new-passkey-recovery-private-access/">
+<meta property="og:site_name" content="MaheshKumarSE">
+<meta property="og:title" content="Microsoft Entra December 2026 update, the six changes that matter if you run Windows devices">
+<meta property="og:description" content="Microsoft&#x27;s December 2026 Entra update is long and most of it is in preview. The items that matter to endpoint teams are passkey registration during account recovery, hard deletion protection, private access to domain resources before Windows sign in, Edge for Business private app access, the Identity Risk Reduction Agent and the new agent controls. What each one does, its status and what to try.">
+<meta property="og:url" content="https://maheshkumarse.com/2026/12/13/microsoft-entra-december-2026-whats-new-passkey-recovery-private-access/">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="MaheshKumarSE" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="/style.css">
+<meta name="google-adsense-account" content="ca-pub-5892900203401930">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5892900203401930" crossorigin="anonymous"></script>
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-13"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Microsoft Entra December 2026 update, the six changes that matter if you run Windows devices", "description": "Microsoft's December 2026 Entra update is long and most of it is in preview. The items that matter to endpoint teams are passkey registration during account recovery, hard deletion protection, private access to domain resources before Windows sign in, Edge for Business private app access, the Identity Risk Reduction Agent and the new agent controls. What each one does, its status and what to try.", "datePublished": "2026-12-13", "author": {"@type": "Person", "name": "Mahesh", "url": "https://maheshkumarse.com/about/"}, "publisher": {"@type": "Person", "name": "Mahesh"}, "mainEntityOfPage": "https://maheshkumarse.com/2026/12/13/microsoft-entra-december-2026-whats-new-passkey-recovery-private-access/", "keywords": "Entra ID, Windows 11, Intune, Defender"}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="site-head">
+<a class="brand" href="/">MaheshKumar<span>SE</span></a>
+<nav class="nav" aria-label="Main"><a href="/">Home</a><a href="/topics/">Topics</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+</header>
+<div class="layout"><main><article>
+<header class="post-head"><div class="meta"><span class="kind kind-whatsnew">What&#x27;s new</span><time datetime="2026-12-13">13 December 2026</time><a class="tag" href="/topics/entra-id/">Entra ID</a><a class="tag" href="/topics/windows-11/">Windows 11</a><a class="tag" href="/topics/intune/">Intune</a><a class="tag" href="/topics/defender/">Defender</a></div><h1>Microsoft Entra December 2026 update, the six changes that matter if you run Windows devices</h1><p class="dek">Microsoft&#x27;s December 2026 Entra update is long and most of it is in preview. The items that matter to endpoint teams are passkey registration during account recovery, hard deletion protection, private access to domain resources before Windows sign in, Edge for Business private app access, the Identity Risk Reduction Agent and the new agent controls. What each one does, its status and what to try.</p>
+<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-12-13">13 December 2026</time><span>5 min read</span></div>
+</header>
+<div class="prose"><p>Every month Microsoft publishes a long list of Entra announcements, and every month I read it looking for the ones that change how devices and users behave. This month the list is full of agent and AI controls, but hidden in it are some changes that matter much more to a normal Windows estate.</p>
+<p>I read Microsoft's December 2026 Entra post and picked out the items I would actually look at. Almost everything here is <strong>public preview</strong>, so treat it as something to test, not something to roll out to everyone.</p>
+<h2>1. Passkey registration during account recovery</h2>
+<p>Public preview. After a user proves who they are during recovery, they can register a passkey in the same session. On supported devices this does not need a <strong>Temporary Access Pass</strong>. Microsoft also says the recovery flow can be protected with Conditional Access.</p>
+<p>This matters because recovery is where many password free rollouts fall apart. People lose a phone, get locked out and the helpdesk ends up issuing a temporary code, which is exactly the process attackers like to imitate. A recovery path that lands on a passkey is a better outcome.</p>
+<p><strong>What to try.</strong> If you are moving users to passkeys, test the recovery flow with a pilot group and compare it to your current helpdesk process.</p>
+<h2>2. Hard deletion protection</h2>
+<p>Public preview. Critical Entra objects cannot be permanently deleted for <strong>seven days</strong> after they are soft deleted. That gives you time to notice and restore something that should not have gone.</p>
+<p>If you have ever seen a cleanup script or an automation remove the wrong objects, you will understand why this is useful. It is a safety net rather than a feature people will notice day to day.</p>
+<h2>3. Private resources before Windows sign in</h2>
+<p>Public preview, as part of Entra Private Access. Windows devices can reach approved private resources, such as domain controllers, before a user has signed in. Microsoft says this supports the sign in itself, Group Policy processing and changing an expired password.</p>
+<p>This is the one I find most interesting for hybrid estates. The classic problem is a remote laptop with an expired password or a cached sign in that cannot reach a domain controller until a VPN connects, and the VPN needs a signed in user. Anything that closes that loop is worth a close look. Setup is covered by a device access profile guide that Microsoft links from the post.</p>
+<p><strong>What to try.</strong> Use a test device that is off the corporate network, and check sign in, an expired password change and Group Policy refresh.</p>
+<h2>4. Edge for Business private app access</h2>
+<p>Public preview. Users sign in to the Edge for Business work profile, even on a personal device, and reach private web apps through Entra Private Access. No Global Secure Access client is needed. Microsoft positions it as an alternative to a VPN for unmanaged Windows and Mac devices.</p>
+<p>This is relevant for contractors and bring your own device. It is also a good reason to check your Edge for Business profile settings and Conditional Access conditions, because that browser profile is becoming the access point.</p>
+<h2>5. Identity Risk Reduction Agent</h2>
+<p>Public preview. It reviews sign in patterns, your Conditional Access policies and identity risk, then recommends protections. Microsoft says administrators stay in control and approve what it suggests. Two examples from the post.</p>
+<ul>
+<li><strong>Credential phishing risk.</strong> It checks whether privileged users are ready for phishing resistant sign in, such as passkeys, and recommends a Conditional Access policy that requires it. Emergency access accounts are excluded, and the policy starts in report only mode.</li>
+<li><strong>Attack paths.</strong> It uses detections such as device code phishing and adversary in the middle attacks to find targeted users that no Conditional Access policy covers. With approval it can create report only policies, and Microsoft says it does not modify policies you created yourself.</li>
+</ul>
+<p>Licensing and setup details are not given in the post, so check the linked documentation before planning.</p>
+<h2>6. Controls for AI agents</h2>
+<p>Most of the length of this month's post is about agents, and a few items are worth knowing even if you are not using agents yet.</p>
+<ul>
+<li><strong>Local agent discovery</strong> (public preview). Finds about 60 types of agents running on employee devices and gives each one an agent identity. This one needs Defender and Global Secure Access.</li>
+<li><strong>Agent lifecycle policies</strong> (generally available). Rules for sponsor reconfirmation, minimum sponsor counts and inactivity, so agents with no owner can be flagged and disabled automatically. It needs Agent 365 with Entra ID P1 or Microsoft 365 E7.</li>
+<li><strong>Conditional Access for assistive agents</strong> (public preview). Separates a person from the local agent acting for them, so a risky agent can be blocked while the employee keeps working.</li>
+<li><strong>MCP firewall</strong> (public preview). Policies for MCP servers, tools and connections through Entra Internet Access.</li>
+<li><strong>Microsoft MCP Server for IT Admins</strong> (generally available). Lets approved tools query and automate tasks across Entra, Purview and Intune.</li>
+</ul>
+<p>If staff are already running agents on their laptops, local discovery is a good way to see what is out there before you write a policy.</p>
+<h2>What I would do this week</h2>
+<ul>
+<li>Pick one preview item that matches a real problem you have, most likely passkey recovery or private access before sign in, and run a small pilot.</li>
+<li>Leave report only on for anything the Identity Risk Reduction Agent proposes until you understand what it would change.</li>
+<li>Check licensing for anything on the agent side before you promise it to anyone.</li>
+<li>Remember that preview features can change or disappear, and do not build a production process on them.</li>
+</ul>
+<div class="refs">
+<p><strong>References</strong></p>
+<ol>
+<li><a href="https://techcommunity.microsoft.com/blog/microsoft-entra-blog/whats-new-in-microsoft-entra-december-2026/4556459">What's new in Microsoft Entra, December 2026 on the Microsoft Entra Blog</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/fundamentals/whats-new">Microsoft Entra releases and announcements on Microsoft Learn</a></li>
+</ol>
+</div></div>
+<nav class="post-nav" aria-label="More posts"><a href="/2026/12/13/bluetooth-hands-free-calling-fails-december-update-kb5143899/"><span>Older</span>December&#x27;s Windows update broke Bluetooth calling, and there are now two out of band updates. Which one do you actually need?</a></nav>
+<section class="comments" aria-label="Comments">
+<h2>Comments</h2>
+<p class="comments-note">Questions, corrections or your own experience with this? Sign in with GitHub to comment.</p>
+<script src="https://giscus.app/client.js"
+        data-repo="maheshkumarse16/blog"
+        data-repo-id="R_kgDOVQLa_A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOVQLa_M4DJdAM"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async></script>
+</section>
+</article></main><aside><section><h2>About</h2><p>I'm Mahesh, a Senior End User Computing Architect with a long career in enterprise IT. I write here regularly about what is new, what is broken and how to fix it across the Microsoft endpoint stack. <a href="/about/">More about me</a></p></section>
+<section><h2>Topics</h2><ul class="tags"><li><a href="/topics/intune/">Intune</a></li><li><a href="/topics/configmgr/">ConfigMgr</a></li><li><a href="/topics/windows-11/">Windows 11</a></li><li><a href="/topics/macos/">macOS</a></li><li><a href="/topics/android/">Android</a></li><li><a href="/topics/cloud-pc/">Cloud PC</a></li><li><a href="/topics/defender/">Defender</a></li><li><a href="/topics/purview/">Purview</a></li><li><a href="/topics/vulnerability-management/">Vulnerability Management</a></li><li><a href="/topics/entra-id/">Entra ID</a></li><li><a href="/topics/microsoft-365/">Microsoft 365</a></li><li><a href="/topics/copilot/">Copilot</a></li></ul></section>
+<section><h2>Recent posts</h2><ul class="recent"><li><a href="/2026/12/13/microsoft-entra-december-2026-whats-new-passkey-recovery-private-access/"><time datetime="2026-12-13">13 December 2026</time>Microsoft Entra December 2026 update, the six changes that matter if you run Windows devices</a></li><li><a href="/2026/12/13/bluetooth-hands-free-calling-fails-december-update-kb5143899/"><time datetime="2026-12-13">13 December 2026</time>December&#x27;s Windows update broke Bluetooth calling, and there are now two out of band updates. Which one do you actually need?</a></li><li><a href="/2026/12/10/intune-windows-updates-quality-update-approvals-deadlines-what-changed/"><time datetime="2026-12-10">10 December 2026</time>Does the Intune Windows updates page look different? Here is what really changed and the settings to check before the next Patch Tuesday</a></li><li><a href="/2026/12/09/ntlm-signing-by-default-audit-unsigned-connections-kb5135557/"><time datetime="2026-12-09">9 December 2026</time>NTLM signing is now on by default. Find the apps that will break in May 2027 before your servers start rejecting them</a></li><li><a href="/2026/12/09/intune-noncompliant-five-digit-build-revisions-maximum-os-version/"><time datetime="2026-12-09">9 December 2026</time>Intune devices suddenly noncompliant after December&#x27;s update? Your maximum OS version policy is probably the cause</a></li><li><a href="/2026/12/09/intune-maintenance-windows-autopatch-client-broker-retirement/"><time datetime="2026-12-09">9 December 2026</time>Maintenance windows finally come to Intune, and Microsoft is retiring the Autopatch Client Broker. What to do about each</a></li></ul></section></aside></div>
+<footer class="site-foot">
+<span>Copyright 2026 MaheshKumarSE. Views here are my own.</span>
+<span class="foot-links"><a href="/about/">About</a> &nbsp; <a href="/contact/">Contact</a> &nbsp; <a href="/privacy/">Privacy Policy</a> &nbsp; <a href="/disclaimer/">Disclaimer</a> &nbsp; <a href="/feed.xml">RSS</a></span>
+</footer>
+</div>
+</body>
+</html>

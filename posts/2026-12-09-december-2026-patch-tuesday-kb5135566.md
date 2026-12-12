@@ -9,7 +9,9 @@ tags: [Windows 11, Vulnerability Management, Intune, Microsoft 365, Copilot]
 
 The last Patch Tuesday of the year landed on 8 December, and for once the headline is that a lot of November's mess gets fixed. Two of the problems people kept asking me about, devices that would not start and Word documents that would not print, are both in the release notes this time.
 
-It is not a free pass though. There is one new thing that can break compliance reports, one change to PowerShell remoting and one known issue for anyone running Autodesk. Here is the short version of what you need to know before you approve it.
+It is not a free pass though. There is one new thing that can break compliance reports, one change to PowerShell remoting and known issues for anyone running Autodesk or using Bluetooth calling. Here is the short version of what you need to know before you approve it.
+
+**Update, 13 December.** Microsoft has since added a Bluetooth known issue to this update. Some devices pair with a phone but cannot make or take hands free calls, including in Phone Link. Two out of band updates followed, KB5143579 on 10 December for an IIS security flaw and KB5143899 on 11 December, which fixes the Bluetooth problem. I have written up which one you need in [December's Windows update broke Bluetooth calling](/2026/12/13/bluetooth-hands-free-calling-fails-december-update-kb5143899/).
 
 ## What was released
 
@@ -59,6 +61,7 @@ If you were waiting for a clean month to move a pilot ring forward, this is a re
 * Put the update in your pilot ring today and watch the first two days of tickets.
 * Check compliance policies for any maximum OS version with a revision of 9999.
 * Hold back Autodesk users until you have the mitigation.
+* Test Bluetooth calling on a few device models, and plan for KB5143899.
 * Test admin scripts that run through constrained PowerShell endpoints.
 * Remove any printing workaround for Word after the update is confirmed on the affected devices.
 
