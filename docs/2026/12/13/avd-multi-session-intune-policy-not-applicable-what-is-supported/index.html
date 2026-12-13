@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Intune policy shows Not applicable on your AVD session hosts? Here is what multi session really supports and how to set it up properly | MaheshKumarSE</title>
+<meta name="description" content="Managing Azure Virtual Desktop multi session hosts with Intune works, but only for a defined set of policies, apps and scripts. Enrollment for Entra joined and hybrid joined hosts, the Enterprise multi session filter in the settings catalog, device scope versus user scope, what compliance supports, why update rings do not apply and how Microsoft recommends you patch. With verify and roll back steps.">
+<meta name="author" content="Mahesh">
+<link rel="canonical" href="https://maheshkumarse.com/2026/12/13/avd-multi-session-intune-policy-not-applicable-what-is-supported/">
+<meta property="og:site_name" content="MaheshKumarSE">
+<meta property="og:title" content="Intune policy shows Not applicable on your AVD session hosts? Here is what multi session really supports and how to set it up properly">
+<meta property="og:description" content="Managing Azure Virtual Desktop multi session hosts with Intune works, but only for a defined set of policies, apps and scripts. Enrollment for Entra joined and hybrid joined hosts, the Enterprise multi session filter in the settings catalog, device scope versus user scope, what compliance supports, why update rings do not apply and how Microsoft recommends you patch. With verify and roll back steps.">
+<meta property="og:url" content="https://maheshkumarse.com/2026/12/13/avd-multi-session-intune-policy-not-applicable-what-is-supported/">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="MaheshKumarSE" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="/style.css">
+<meta name="google-adsense-account" content="ca-pub-5892900203401930">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5892900203401930" crossorigin="anonymous"></script>
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-13"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Intune policy shows Not applicable on your AVD session hosts? Here is what multi session really supports and how to set it up properly", "description": "Managing Azure Virtual Desktop multi session hosts with Intune works, but only for a defined set of policies, apps and scripts. Enrollment for Entra joined and hybrid joined hosts, the Enterprise multi session filter in the settings catalog, device scope versus user scope, what compliance supports, why update rings do not apply and how Microsoft recommends you patch. With verify and roll back steps.", "datePublished": "2026-12-13", "author": {"@type": "Person", "name": "Mahesh", "url": "https://maheshkumarse.com/about/"}, "publisher": {"@type": "Person", "name": "Mahesh"}, "mainEntityOfPage": "https://maheshkumarse.com/2026/12/13/avd-multi-session-intune-policy-not-applicable-what-is-supported/", "keywords": "AVD, Intune, Windows 11, Entra ID"}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="site-head">
+<a class="brand" href="/">MaheshKumar<span>SE</span></a>
+<nav class="nav" aria-label="Main"><a href="/">Home</a><a href="/topics/">Topics</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+</header>
+<div class="layout"><main><article>
+<header class="post-head"><div class="meta"><span class="kind kind-howto">How to</span><time datetime="2026-12-13">13 December 2026</time><a class="tag" href="/topics/avd/">AVD</a><a class="tag" href="/topics/intune/">Intune</a><a class="tag" href="/topics/windows-11/">Windows 11</a><a class="tag" href="/topics/entra-id/">Entra ID</a></div><h1>Intune policy shows Not applicable on your AVD session hosts? Here is what multi session really supports and how to set it up properly</h1><p class="dek">Managing Azure Virtual Desktop multi session hosts with Intune works, but only for a defined set of policies, apps and scripts. Enrollment for Entra joined and hybrid joined hosts, the Enterprise multi session filter in the settings catalog, device scope versus user scope, what compliance supports, why update rings do not apply and how Microsoft recommends you patch. With verify and roll back steps.</p>
+<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-12-13">13 December 2026</time><span>8 min read</span></div>
+</header>
+<div class="prose"><p>If you manage Azure Virtual Desktop with Intune, you have probably hit this. You build a perfectly good configuration profile, assign it to the session hosts and the status says <strong>Not applicable</strong>. Or you create an update ring and nothing happens. Or you cannot find the host in Intune at all.</p>
+<p>None of that is a bug. Windows Enterprise multi session is managed differently from a normal Windows 11 laptop, and Intune supports only part of what you can do on a physical device. I read Microsoft's Intune guidance for multi session and its update management guidance for session hosts, and this post is the practical version. It covers how to enrol the hosts, what you can configure and what to do about updates.</p>
+<h2>The short version</h2>
+<ul>
+<li>Enrolment works for <strong>Entra joined</strong> and <strong>hybrid joined</strong> hosts. Entra Domain Services joined hosts are not supported.</li>
+<li>Use the <strong>settings catalog</strong> and filter by the OS edition <strong>Enterprise multi session</strong>. Most templates are not delivered.</li>
+<li>Device settings target devices and user settings target users. Mix them up and you get Error or Not applicable.</li>
+<li><strong>Update ring policies are not supported</strong> on multi session. Microsoft recommends replacing hosts from an updated image instead of patching them in place.</li>
+</ul>
+<h2>What you need</h2>
+<ul>
+<li>A <strong>pooled</strong> host pool, created through an Azure Resource Manager template, in the same tenant as Intune. Microsoft says personal host pools of Windows client multi session are not supported.</li>
+<li>The Azure Virtual Desktop agent version <strong>1.0.2944.1400 or later</strong> on the session hosts.</li>
+<li>Valid licences for Azure Virtual Desktop and for Intune.</li>
+<li>Rights to create configuration profiles and groups in Intune, and to edit the host pool in the Azure portal.</li>
+<li>A session host image that has <strong>not</strong> been enrolled before you capture it. Microsoft does not support cloned images that were already enrolled.</li>
+</ul>
+<h2>The steps, in order</h2>
+<ol>
+<li>
+<p><strong>Check your hosts fit the supported scenario.</strong> Windows Enterprise multi session in Azure Virtual Desktop is supported, including Azure Government. Citrix and VMware hosts are not, and neither is more than one MDM provider. If a host is joined to Entra Domain Services, it cannot be managed this way.</p>
+</li>
+<li>
+<p><strong>Pick the enrolment method.</strong> For Entra joined hosts, turn on <strong>Enroll the VM with Intune</strong> in the Azure portal when you deploy the host pool. For hybrid joined hosts, enrol through an Active Directory Group Policy for automatic MDM enrolment set to use <strong>device credentials</strong>, or use Configuration Manager co management.</p>
+</li>
+<li>
+<p><strong>Do not clone an enrolled image.</strong> Capture your golden image before it enrols, then let each new host enrol on its own. A cloned image that is already enrolled leads to error <strong>0x8007064c</strong>, which means already enrolled.</p>
+</li>
+<li>
+<p><strong>Create a device group for the session hosts.</strong> Use a group that contains the hosts, either static or dynamic. A rule based on a naming prefix works well, for example <code>device.displayName -startsWith "avd-"</code>. You will use this group for device policies, apps and compliance.</p>
+</li>
+<li>
+<p><strong>Create a configuration profile with the settings catalog.</strong> In the Intune admin center go to Devices, By platform, Windows, Manage devices, Configuration, Create, New policy, and choose Windows 10 and later with the Settings catalog. In the settings picker, add the filter <strong>OS edition</strong> equal to <strong>Enterprise multi session</strong>, and only pick settings that show up.</p>
+</li>
+<li>
+<p><strong>Know which templates work.</strong> Microsoft supports only a few templates for multi session. They are trusted certificates, SCEP certificates, PKCS certificates and a device tunnel VPN. Any other template will show Not applicable, so use the settings catalog for everything else.</p>
+</li>
+<li>
+<p><strong>Keep device scope and user scope apart.</strong> A device based profile can target only devices, and a user based profile can target only users. If you target the wrong thing, the status is Error or Not applicable. Settings catalog policies with a user scope, user certificates and PowerShell scripts that run in user context are the supported user scope items.</p>
+</li>
+<li>
+<p><strong>Create compliance policies for devices only.</strong> Assign them to your host group, not to users. Microsoft lists the supported settings, which include minimum and maximum OS version, valid OS builds, password settings, Defender antimalware, firewall, antivirus, real time protection and the Defender risk score. Anything else shows Not applicable. Conditional Access works with both user and device configurations.</p>
+</li>
+<li>
+<p><strong>Deploy apps in the system context, to devices.</strong> The assignment intent must be <strong>Required</strong> or <strong>Uninstall</strong>, because Available is not supported. Web apps always run in user context and will not apply. RemoteApp and MSIX app attach are not supported. If a system context Win32 app depends on, or supersedes, a user context app, it will not install, so keep all dependencies in the same context.</p>
+</li>
+<li>
+<p><strong>Target scripts at devices.</strong> In the script settings, <strong>Run this script using the logged on credentials</strong> set to No runs as system, and Yes runs as the user.</p>
+</li>
+<li>
+<p><strong>Plan updates differently.</strong> Do not create an update ring for these hosts. Quality update settings are available in the settings catalog under the Windows Update for Business category, after you apply the multi session filter. They include active hours, deferral, deadline and grace period settings. Microsoft's update guidance goes further, as covered in the next section.</p>
+</li>
+<li>
+<p><strong>Do not expect remote actions.</strong> Autopilot reset, BitLocker key rotation, Fresh Start, remote lock, reset password and wipe are not available for these hosts. Autopilot and the enrolment status page are also not supported for multi session.</p>
+</li>
+</ol>
+<h2>About updates, the part people get wrong</h2>
+<p>This is where most of the confusion comes from, so here is how I read it.</p>
+<p>Microsoft's Intune page says update ring policies are not supported and points you to the settings catalog for quality updates. The Azure Virtual Desktop update page then goes further and shows how each method fits multi session.</p>
+<ul>
+<li><strong>Session host update</strong> and <strong>Azure Compute Gallery</strong> images are marked as <strong>recommended</strong> for monthly and feature updates.</li>
+<li><strong>Configuration Manager</strong> is supported.</li>
+<li><strong>Windows Update</strong> is marked as <strong>not recommended</strong>.</li>
+<li><strong>Windows Autopatch</strong> (Windows Update for Business) and <strong>Azure Update Manager</strong> are marked as <strong>not supported</strong>.</li>
+<li><strong>Hotpatch</strong> is not supported for multi session.</li>
+<li><strong>In place upgrades</strong> with Setup or an ISO are not supported.</li>
+</ul>
+<p>Microsoft's reasoning is that pooled environments do better when you update the image, publish a new version, deploy fresh hosts, drain the old ones and remove them. That gives consistent hosts and an easy rollback. The trade off, which Microsoft states, is that anything saved on a host's local storage is lost when it is replaced, so keep user data in FSLogix profiles or other storage.</p>
+<p>If you use the settings catalog quality update settings, treat them as a stop gap and not as your main patching method. For a new design, plan on image based servicing.</p>
+<h2>Verify it worked</h2>
+<ul>
+<li><strong>The host is in Intune.</strong> Open Devices, All devices and search for a session host. It should show as enrolled and not stuck in a pending state.</li>
+<li><strong>Enrolment is visible on the host.</strong> Run <code>dsregcmd /status</code> on the session host and check the device is joined and that an MDM URL is present.</li>
+<li><strong>Profile status is sensible.</strong> Open your configuration profile and look at the per device status. Succeeded is what you want. For anything marked Not applicable, check whether it is a template, a setting or a user scope mismatch.</li>
+<li><strong>Compliance reports.</strong> The device should report as compliant or noncompliant for the supported settings, not stuck in an error.</li>
+<li><strong>An app installed.</strong> Check one required system context app on a host.</li>
+</ul>
+<h2>Roll back</h2>
+<ul>
+<li><strong>Policies.</strong> Unassign the profile from the host group, or delete it, and then sync a host to confirm the settings revert. Test this on one host first, because not every setting returns to its old value.</li>
+<li><strong>Apps.</strong> Change the assignment to <strong>Uninstall</strong> for the group if you need an app removed.</li>
+<li><strong>Enrolment.</strong> Wipe and retire are not available, so the practical way to remove a host is to drain it, remove it from the host pool and delete the virtual machine in Azure.</li>
+<li><strong>Orphaned records.</strong> Deleting a VM in Azure leaves its Intune device record behind. Intune tries to delete records that have been inactive for 60 days or more, but Microsoft says that is not guaranteed, so clean up stale records yourself.</li>
+</ul>
+<h2>Common problems and quick answers</h2>
+<ul>
+<li><strong>A hybrid joined host will not enrol.</strong> Check that the policy uses device credentials, the agent is 1.0.2944.1400 or later, only one MDM provider is in play, the host is in a host pool and the pool was created from an Azure Resource Manager template.</li>
+<li><strong>A settings catalog policy fails.</strong> Confirm the host enrolled with device credentials.</li>
+<li><strong>Edge or Office settings are missing from the picker.</strong> Remove the multi session filter in the settings picker and search again, as Microsoft says some of these settings do not show with the filter on.</li>
+<li><strong>A new Windows 11 image.</strong> Windows 11 version 26H2 images for multi session are available in the Azure Marketplace.</li>
+</ul>
+<p>If you run into a case that is not on this list, let me know and I will add it.</p>
+<div class="refs">
+<p><strong>References</strong></p>
+<ol>
+<li><a href="https://learn.microsoft.com/en-us/intune/solutions/azure-virtual-desktop-multi-session">Intune for Azure Virtual Desktop multi session on Microsoft Learn</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/virtual-desktop/windows-update-management-methodologies-session-hosts">Windows update management methodologies for session hosts on Microsoft Learn</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/virtual-desktop/whats-new">What's new in Azure Virtual Desktop on Microsoft Learn</a></li>
+</ol>
+</div></div>
+<nav class="post-nav" aria-label="More posts"><a href="/2026/12/10/intune-windows-updates-quality-update-approvals-deadlines-what-changed/"><span>Older</span>Does the Intune Windows updates page look different? Here is what really changed and the settings to check before the next Patch Tuesday</a><a href="/2026/12/13/bluetooth-hands-free-calling-fails-december-update-kb5143899/" style="text-align:right"><span>Newer</span>December&#x27;s Windows update broke Bluetooth calling, and there are now two out of band updates. Which one do you actually need?</a></nav>
+<section class="comments" aria-label="Comments">
+<h2>Comments</h2>
+<p class="comments-note">Questions, corrections or your own experience with this? Sign in with GitHub to comment.</p>
+<script src="https://giscus.app/client.js"
+        data-repo="maheshkumarse16/blog"
+        data-repo-id="R_kgDOVQLa_A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOVQLa_M4DJdAM"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async></script>
+</section>
+</article></main><aside><section><h2>About</h2><p>I'm Mahesh, a Senior End User Computing Architect with a long career in enterprise IT. I write here regularly about what is new, what is broken and how to fix it across the Microsoft endpoint stack. <a href="/about/">More about me</a></p></section>
+<section><h2>Topics</h2><ul class="tags"><li><a href="/topics/intune/">Intune</a></li><li><a href="/topics/configmgr/">ConfigMgr</a></li><li><a href="/topics/windows-11/">Windows 11</a></li><li><a href="/topics/macos/">macOS</a></li><li><a href="/topics/android/">Android</a></li><li><a href="/topics/cloud-pc/">Cloud PC</a></li><li><a href="/topics/avd/">AVD</a></li><li><a href="/topics/defender/">Defender</a></li><li><a href="/topics/purview/">Purview</a></li><li><a href="/topics/vulnerability-management/">Vulnerability Management</a></li><li><a href="/topics/entra-id/">Entra ID</a></li><li><a href="/topics/microsoft-365/">Microsoft 365</a></li><li><a href="/topics/copilot/">Copilot</a></li></ul></section>
+<section><h2>Recent posts</h2><ul class="recent"><li><a href="/2026/12/13/microsoft-entra-december-2026-whats-new-passkey-recovery-private-access/"><time datetime="2026-12-13">13 December 2026</time>Microsoft Entra December 2026 update, the six changes that matter if you run Windows devices</a></li><li><a href="/2026/12/13/bluetooth-hands-free-calling-fails-december-update-kb5143899/"><time datetime="2026-12-13">13 December 2026</time>December&#x27;s Windows update broke Bluetooth calling, and there are now two out of band updates. Which one do you actually need?</a></li><li><a href="/2026/12/13/avd-multi-session-intune-policy-not-applicable-what-is-supported/"><time datetime="2026-12-13">13 December 2026</time>Intune policy shows Not applicable on your AVD session hosts? Here is what multi session really supports and how to set it up properly</a></li><li><a href="/2026/12/10/intune-windows-updates-quality-update-approvals-deadlines-what-changed/"><time datetime="2026-12-10">10 December 2026</time>Does the Intune Windows updates page look different? Here is what really changed and the settings to check before the next Patch Tuesday</a></li><li><a href="/2026/12/09/ntlm-signing-by-default-audit-unsigned-connections-kb5135557/"><time datetime="2026-12-09">9 December 2026</time>NTLM signing is now on by default. Find the apps that will break in May 2027 before your servers start rejecting them</a></li><li><a href="/2026/12/09/intune-noncompliant-five-digit-build-revisions-maximum-os-version/"><time datetime="2026-12-09">9 December 2026</time>Intune devices suddenly noncompliant after December&#x27;s update? Your maximum OS version policy is probably the cause</a></li></ul></section></aside></div>
+<footer class="site-foot">
+<span>Copyright 2026 MaheshKumarSE. Views here are my own.</span>
+<span class="foot-links"><a href="/about/">About</a> &nbsp; <a href="/contact/">Contact</a> &nbsp; <a href="/privacy/">Privacy Policy</a> &nbsp; <a href="/disclaimer/">Disclaimer</a> &nbsp; <a href="/feed.xml">RSS</a></span>
+</footer>
+</div>
+</body>
+</html>
