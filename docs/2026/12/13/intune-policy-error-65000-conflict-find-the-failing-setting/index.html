@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Intune policy stuck on Error 65000 or Conflict? Here is how to find the one setting that is actually failing | MaheshKumarSE</title>
+<meta name="description" content="Error 65000, Conflict and 0x87D1FDE8 Remediation failed are among the most searched Intune problems. Microsoft calls 65000 a general error, so the real cause is in the device log. How to read the status, use per setting status, find conflicting policies, check the Windows MDM event log, collect diagnostics from the admin center and fix the setting.">
+<meta name="author" content="Mahesh">
+<link rel="canonical" href="https://maheshkumarse.com/2026/12/13/intune-policy-error-65000-conflict-find-the-failing-setting/">
+<meta property="og:site_name" content="MaheshKumarSE">
+<meta property="og:title" content="Intune policy stuck on Error 65000 or Conflict? Here is how to find the one setting that is actually failing">
+<meta property="og:description" content="Error 65000, Conflict and 0x87D1FDE8 Remediation failed are among the most searched Intune problems. Microsoft calls 65000 a general error, so the real cause is in the device log. How to read the status, use per setting status, find conflicting policies, check the Windows MDM event log, collect diagnostics from the admin center and fix the setting.">
+<meta property="og:url" content="https://maheshkumarse.com/2026/12/13/intune-policy-error-65000-conflict-find-the-failing-setting/">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="MaheshKumarSE" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="/style.css">
+<meta name="google-adsense-account" content="ca-pub-5892900203401930">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5892900203401930" crossorigin="anonymous"></script>
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-13"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Intune policy stuck on Error 65000 or Conflict? Here is how to find the one setting that is actually failing", "description": "Error 65000, Conflict and 0x87D1FDE8 Remediation failed are among the most searched Intune problems. Microsoft calls 65000 a general error, so the real cause is in the device log. How to read the status, use per setting status, find conflicting policies, check the Windows MDM event log, collect diagnostics from the admin center and fix the setting.", "datePublished": "2026-12-13", "author": {"@type": "Person", "name": "Mahesh", "url": "https://maheshkumarse.com/about/"}, "publisher": {"@type": "Person", "name": "Mahesh"}, "mainEntityOfPage": "https://maheshkumarse.com/2026/12/13/intune-policy-error-65000-conflict-find-the-failing-setting/", "keywords": "Intune, Windows 11, Entra ID"}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="site-head">
+<a class="brand" href="/">MaheshKumar<span>SE</span></a>
+<nav class="nav" aria-label="Main"><a href="/">Home</a><a href="/topics/">Topics</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+</header>
+<div class="layout"><main><article>
+<header class="post-head"><div class="meta"><span class="kind kind-howto">How to</span><time datetime="2026-12-13">13 December 2026</time><a class="tag" href="/topics/intune/">Intune</a><a class="tag" href="/topics/windows-11/">Windows 11</a><a class="tag" href="/topics/entra-id/">Entra ID</a></div><h1>Intune policy stuck on Error 65000 or Conflict? Here is how to find the one setting that is actually failing</h1><p class="dek">Error 65000, Conflict and 0x87D1FDE8 Remediation failed are among the most searched Intune problems. Microsoft calls 65000 a general error, so the real cause is in the device log. How to read the status, use per setting status, find conflicting policies, check the Windows MDM event log, collect diagnostics from the admin center and fix the setting.</p>
+<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-12-13">13 December 2026</time><span>7 min read</span></div>
+</header>
+<div class="prose"><p>You assign a policy, wait, and the report says <strong>Error 65000</strong>. Or it says <strong>Conflict</strong> and does not tell you with what. Or the Windows device shows 0x87D1FDE8 and a short phrase, Remediation failed, which sounds serious and explains nothing.</p>
+<p>These are some of the most searched Intune problems, and for good reason. The status in the admin center tells you that something failed, not what. I went through Microsoft's own documentation on policy status, error codes and diagnostics to put together a process that works every time, from the report down to the one setting that is wrong.</p>
+<h2>What the statuses mean</h2>
+<p>Microsoft defines the profile statuses like this.</p>
+<ul>
+<li><strong>Succeeded.</strong> The policy was applied.</li>
+<li><strong>Error.</strong> The policy failed to apply, and the message usually carries an error code.</li>
+<li><strong>Conflict.</strong> Two settings are applied to the same device and Intune cannot sort out the conflict. Microsoft says an administrator should review. The page for troubleshooting also describes it as an existing setting on the device that Intune cannot override, or two policies that set the same setting to different values.</li>
+<li><strong>Pending.</strong> The device has not checked in with Intune yet, or it received the policy and has not reported back.</li>
+<li><strong>Not applicable.</strong> The device cannot receive the policy, for example because the setting is for a different platform or version.</li>
+</ul>
+<h2>What about 65000?</h2>
+<p>This is the important one to understand. On Microsoft's own Q&amp;A site, a Microsoft support engineer describes 65000 as <strong>a general error</strong>. It is not a specific cause. Treat it as a flag that a setting failed on the device, and go to the device to find out why. That is why the same code appears for such different things, such as a device encryption setting, an attack surface reduction policy and an account setting.</p>
+<p>In one thread, the engineer pointed to a different, more specific code in the device log. It was 0xc0000063, which usually means the referenced account does not exist. That happened when a policy tried to rename the built in Administrator account. The lesson is that the real error is in the log, and it can be completely different from what you first assume.</p>
+<h2>What about 0x87D1FDE8?</h2>
+<p>Microsoft's list of common errors defines it as <strong>Remediation failed</strong>. Two nearby codes are worth knowing because they show up together.</p>
+<ul>
+<li><strong>0x87D1FDEE</strong> is Not applicable because it lost in conflict resolution.</li>
+<li><strong>0x87D1FDE9</strong> is Not applicable for this device.</li>
+</ul>
+<p>Microsoft's page does not give a fix for any of these. So the same method applies. Find the setting that failed, then find out why on the device.</p>
+<h2>What you need</h2>
+<ul>
+<li>Access to the Intune admin center with permission to view devices, reports and policies.</li>
+<li>One affected device that you can sign in to, with local administrator rights.</li>
+<li>The name of the policy that shows the error.</li>
+</ul>
+<h2>The steps, in order</h2>
+<ol>
+<li>
+<p><strong>Check the basics first.</strong> In the Intune admin center, open Troubleshooting and support, then Troubleshoot, and select the user. Look at the device. Microsoft says the Managed column should show MDM, the Intune compliant and Microsoft Entra compliant columns should show Yes, and the join type should be Workplace or AzureAD. If the last check in is more than 24 hours ago, the device has a bigger problem than the policy.</p>
+</li>
+<li>
+<p><strong>Sync the device.</strong> On a Windows device, open Settings, then Accounts, then Access work or school, select the account, choose Info and select Sync. Wait a few minutes and refresh the report. Many Pending statuses disappear here.</p>
+</li>
+<li>
+<p><strong>Open the policy report.</strong> Go to Devices, Manage devices, Configuration, and open the policy on the Policies tab. Select Device and user check in status and filter by Error or Conflict to get the list of affected devices.</p>
+</li>
+<li>
+<p><strong>Use per setting status.</strong> In the same policy, select Per setting status. It lists each setting and its status, which narrows an Error down to one line. Microsoft notes this is available for most endpoint security policies. For firewall rules and attack surface reduction rules managed through MDM, only policy level status is shown unless the devices use Defender for Endpoint security settings management.</p>
+</li>
+<li>
+<p><strong>Look at the assignment failures.</strong> Go to Devices, Manage devices, Configuration, then the Monitor tab and Configuration policy assignment failures. This shows which policies failed to assign at all.</p>
+</li>
+<li>
+<p><strong>Check one device for conflicts.</strong> Go to Devices, All devices, open the device, select Device configuration, and look for the row marked Conflict. Select the policy, and Intune shows the policies that contain the conflicting setting. Remember that the Device assignment status report can take 24 to 48 hours to reflect new assignments, so do not trust a fresh change in that report.</p>
+</li>
+<li>
+<p><strong>Read the device log.</strong> This is where the real error lives. On the affected device, open Event Viewer and go to the following path.</p>
+</li>
+</ol>
+<pre><code>Applications and Services Logs &gt; Microsoft &gt; Windows &gt; DeviceManagement-Enterprise-Diagnostic-Provider &gt; Admin
+</code></pre>
+<p>Look for events that match the time of your sync. The entries contain the specific code and the setting that failed. Microsoft's support staff point to this log in almost every answer about 65000.</p>
+<ol start="8">
+<li>
+<p><strong>Check enrolment health.</strong> Open a command prompt as administrator and run <code>dsregcmd /status</code> and confirm the device shows the join state and a primary refresh token where it should. If enrolment is not healthy, settings will fail in confusing ways.</p>
+</li>
+<li>
+<p><strong>Collect diagnostics remotely if you cannot reach the device.</strong> In the Intune admin center, go to Devices, All devices, open the device and select Collect diagnostics, then Collect data. Progress is under Monitor, Device diagnostics. The data arrives in about 30 minutes, you download it from the three dots menu, and Microsoft keeps it for 28 days. It works for corporate owned Windows devices, and the device must be online and able to reach Microsoft's storage. You need a role such as Help Desk Operator.</p>
+</li>
+<li>
+<p><strong>Fix the cause.</strong> Decide which situation you are in.</p>
+<ul>
+<li><strong>A real conflict.</strong> Find the other policy with the same setting, whether it is another profile, a security baseline or an endpoint security policy. Remove the duplicate or make the values match. If the setting comes from Group Policy or a local setting, the device may be setting it as well, so check that too.</li>
+<li><strong>A setting that cannot apply.</strong> The device edition, version or join type may not support it. Use the log to confirm, then change the policy or the assignment.</li>
+<li><strong>A missing dependency.</strong> The log may show a missing account, file or feature. Fix that, as in the Administrator account example.</li>
+</ul>
+</li>
+<li>
+<p><strong>Sync and recheck.</strong> After the change, sync the device again and check the per setting status.</p>
+</li>
+<li>
+<p><strong>Write it down.</strong> Note the setting, the code and the cause. The same one will come back on another device group.</p>
+</li>
+</ol>
+<h2>Verify it worked</h2>
+<ul>
+<li><strong>The status turns to Succeeded.</strong> Check the per setting status for the policy as well as the overall one.</li>
+<li><strong>The log is quiet.</strong> Open the Admin log on the device and confirm there is no new failure after the sync.</li>
+<li><strong>The setting is in effect.</strong> Check the actual setting on the device, such as the encryption state, the password rule or the account name.</li>
+<li><strong>A second device agrees.</strong> Pick another device from the same group and check it is clean too.</li>
+</ul>
+<h2>Roll back</h2>
+<ul>
+<li><strong>Policy edits.</strong> If you changed a value or removed a duplicate, restore the previous value from your notes. Note the old value before you start.</li>
+<li><strong>Assignments.</strong> Unassign the policy from the group to stop it applying, and sync a device to confirm.</li>
+<li><strong>Do not assume settings revert.</strong> Some settings keep their last value when the policy is removed, so test on one device before you roll the change across a group.</li>
+</ul>
+<h2>A short checklist for next time</h2>
+<ul>
+<li>Is the device checking in, and is it enrolled properly?</li>
+<li>Does per setting status show one setting or many?</li>
+<li>Does another policy set the same setting?</li>
+<li>What does the device log say?</li>
+<li>Did you sync before you looked at the report?</li>
+</ul>
+<p>If you see a code that is not in this post, tell me what it says and what the log showed, and I will add it.</p>
+<div class="refs">
+<p><strong>References</strong></p>
+<ol>
+<li><a href="https://learn.microsoft.com/en-us/troubleshoot/mem/intune/device-configuration/troubleshoot-policies-in-microsoft-intune">Troubleshoot policies and configuration profiles in Microsoft Intune on Microsoft Learn</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/device-configuration/monitor-device-profile">Monitor device configuration profiles in Microsoft Intune on Microsoft Learn</a></li>
+<li><a href="https://learn.microsoft.com/en-us/troubleshoot/mem/intune/general/troubleshoot-company-resource-access-problems">Error and status codes in Microsoft Intune on Microsoft Learn</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/device-management/actions/collect-diagnostics">Collect diagnostics device action in Microsoft Intune on Microsoft Learn</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows/client-management/mdm-diagnose-enrollment">Diagnose MDM enrollment failures on Microsoft Learn</a></li>
+<li><a href="https://learn.microsoft.com/en-us/answers/questions/1323868/getting-65000-error-for-multiple-configurations-in">Getting 65000 error for multiple configurations in Setting Catalog on Microsoft Q&amp;A</a></li>
+</ol>
+</div></div>
+<nav class="post-nav" aria-label="More posts"><a href="/2026/12/13/bluetooth-hands-free-calling-fails-december-update-kb5143899/"><span>Older</span>December&#x27;s Windows update broke Bluetooth calling, and there are now two out of band updates. Which one do you actually need?</a><a href="/2026/12/13/microsoft-entra-december-2026-whats-new-passkey-recovery-private-access/" style="text-align:right"><span>Newer</span>Microsoft Entra December 2026 update, the six changes that matter if you run Windows devices</a></nav>
+<section class="comments" aria-label="Comments">
+<h2>Comments</h2>
+<p class="comments-note">Questions, corrections or your own experience with this? Sign in with GitHub to comment.</p>
+<script src="https://giscus.app/client.js"
+        data-repo="maheshkumarse16/blog"
+        data-repo-id="R_kgDOVQLa_A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOVQLa_M4DJdAM"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async></script>
+</section>
+</article></main><aside><section><h2>About</h2><p>I'm Mahesh, a Senior End User Computing Architect with a long career in enterprise IT. I write here regularly about what is new, what is broken and how to fix it across the Microsoft endpoint stack. <a href="/about/">More about me</a></p></section>
+<section><h2>Topics</h2><ul class="tags"><li><a href="/topics/intune/">Intune</a></li><li><a href="/topics/configmgr/">ConfigMgr</a></li><li><a href="/topics/windows-11/">Windows 11</a></li><li><a href="/topics/macos/">macOS</a></li><li><a href="/topics/android/">Android</a></li><li><a href="/topics/cloud-pc/">Cloud PC</a></li><li><a href="/topics/avd/">AVD</a></li><li><a href="/topics/defender/">Defender</a></li><li><a href="/topics/purview/">Purview</a></li><li><a href="/topics/vulnerability-management/">Vulnerability Management</a></li><li><a href="/topics/entra-id/">Entra ID</a></li><li><a href="/topics/microsoft-365/">Microsoft 365</a></li><li><a href="/topics/copilot/">Copilot</a></li></ul></section>
+<section><h2>Recent posts</h2><ul class="recent"><li><a href="/2026/12/13/microsoft-entra-december-2026-whats-new-passkey-recovery-private-access/"><time datetime="2026-12-13">13 December 2026</time>Microsoft Entra December 2026 update, the six changes that matter if you run Windows devices</a></li><li><a href="/2026/12/13/intune-policy-error-65000-conflict-find-the-failing-setting/"><time datetime="2026-12-13">13 December 2026</time>Intune policy stuck on Error 65000 or Conflict? Here is how to find the one setting that is actually failing</a></li><li><a href="/2026/12/13/bluetooth-hands-free-calling-fails-december-update-kb5143899/"><time datetime="2026-12-13">13 December 2026</time>December&#x27;s Windows update broke Bluetooth calling, and there are now two out of band updates. Which one do you actually need?</a></li><li><a href="/2026/12/13/avd-multi-session-intune-policy-not-applicable-what-is-supported/"><time datetime="2026-12-13">13 December 2026</time>Intune policy shows Not applicable on your AVD session hosts? Here is what multi session really supports and how to set it up properly</a></li><li><a href="/2026/12/10/intune-windows-updates-quality-update-approvals-deadlines-what-changed/"><time datetime="2026-12-10">10 December 2026</time>Does the Intune Windows updates page look different? Here is what really changed and the settings to check before the next Patch Tuesday</a></li><li><a href="/2026/12/09/ntlm-signing-by-default-audit-unsigned-connections-kb5135557/"><time datetime="2026-12-09">9 December 2026</time>NTLM signing is now on by default. Find the apps that will break in May 2027 before your servers start rejecting them</a></li></ul></section></aside></div>
+<footer class="site-foot">
+<span>Copyright 2026 MaheshKumarSE. Views here are my own.</span>
+<span class="foot-links"><a href="/about/">About</a> &nbsp; <a href="/contact/">Contact</a> &nbsp; <a href="/privacy/">Privacy Policy</a> &nbsp; <a href="/disclaimer/">Disclaimer</a> &nbsp; <a href="/feed.xml">RSS</a></span>
+</footer>
+</div>
+</body>
+</html>
