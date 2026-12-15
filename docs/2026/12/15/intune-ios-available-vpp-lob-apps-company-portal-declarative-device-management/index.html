@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Available iOS apps not showing in Company Portal? The declarative device management detail Intune admins miss | MaheshKumarSE</title>
+<meta name="description" content="Intune now lets iPhone and iPad users install declarative device management apps from Company Portal when they are assigned as Available for enrolled devices. How to assign VPP and line of business apps this way, the one requirement that makes apps silently not appear, the limits that catch people out, how to verify it and how to roll back.">
+<meta name="author" content="Mahesh">
+<link rel="canonical" href="https://maheshkumarse.com/2026/12/15/intune-ios-available-vpp-lob-apps-company-portal-declarative-device-management/">
+<meta property="og:site_name" content="MaheshKumarSE">
+<meta property="og:title" content="Available iOS apps not showing in Company Portal? The declarative device management detail Intune admins miss">
+<meta property="og:description" content="Intune now lets iPhone and iPad users install declarative device management apps from Company Portal when they are assigned as Available for enrolled devices. How to assign VPP and line of business apps this way, the one requirement that makes apps silently not appear, the limits that catch people out, how to verify it and how to roll back.">
+<meta property="og:url" content="https://maheshkumarse.com/2026/12/15/intune-ios-available-vpp-lob-apps-company-portal-declarative-device-management/">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="MaheshKumarSE" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="/style.css">
+<meta name="google-adsense-account" content="ca-pub-5892900203401930">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5892900203401930" crossorigin="anonymous"></script>
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-15"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Available iOS apps not showing in Company Portal? The declarative device management detail Intune admins miss", "description": "Intune now lets iPhone and iPad users install declarative device management apps from Company Portal when they are assigned as Available for enrolled devices. How to assign VPP and line of business apps this way, the one requirement that makes apps silently not appear, the limits that catch people out, how to verify it and how to roll back.", "datePublished": "2026-12-15", "author": {"@type": "Person", "name": "Mahesh", "url": "https://maheshkumarse.com/about/"}, "publisher": {"@type": "Person", "name": "Mahesh"}, "mainEntityOfPage": "https://maheshkumarse.com/2026/12/15/intune-ios-available-vpp-lob-apps-company-portal-declarative-device-management/", "keywords": "Intune, iOS"}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="site-head">
+<a class="brand" href="/">MaheshKumar<span>SE</span></a>
+<nav class="nav" aria-label="Main"><a href="/">Home</a><a href="/topics/">Topics</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+</header>
+<div class="layout"><main><article>
+<header class="post-head"><div class="meta"><span class="kind kind-howto">How to</span><time datetime="2026-12-15">15 December 2026</time><a class="tag" href="/topics/intune/">Intune</a><a class="tag" href="/topics/ios/">iOS</a></div><h1>Available iOS apps not showing in Company Portal? The declarative device management detail Intune admins miss</h1><p class="dek">Intune now lets iPhone and iPad users install declarative device management apps from Company Portal when they are assigned as Available for enrolled devices. How to assign VPP and line of business apps this way, the one requirement that makes apps silently not appear, the limits that catch people out, how to verify it and how to roll back.</p>
+<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-12-15">15 December 2026</time><span>7 min read</span></div>
+</header>
+<div class="prose"><p>Here is a ticket that will land on your desk sooner or later. You assigned an iOS app as <strong>Available for enrolled devices</strong>, the assignment shows as successful in Intune, and the user opens Company Portal and sees nothing. No error, no clue, just an empty Apps tab.</p>
+<p>If your apps are managed through declarative device management, there is a specific reason this happens. Microsoft added support for it in the week of 30 November, and there is one requirement that is easy to read past. I went through the Intune release notes and the Microsoft documentation for VPP and line of business apps, and this is what I found.</p>
+<h2>What changed</h2>
+<p>The iOS and iPadOS Company Portal app now supports apps managed through <strong>declarative device management (DDM)</strong> that are assigned as <strong>Available for enrolled devices</strong>. That covers both Apple volume purchased (VPP) apps and line of business (LOB) apps. You assign the app to a <strong>user group</strong>, and users choose and install it from the <strong>Apps</strong> tab in Company Portal.</p>
+<p>The important line in Microsoft's note is this one. <strong>The iOS and iPadOS Company Portal app itself must be configured as a DDM managed app</strong> for available DDM app assignments to show up. That applies to both VPP and LOB apps.</p>
+<p>So if the apps are DDM managed but Company Portal is still on the older MDM path, the apps do not appear. That is the empty Apps tab.</p>
+<h2>What you need</h2>
+<ul>
+<li>Intune admin rights for apps, and access to Apple Business to manage tokens.</li>
+<li>Devices on <strong>iOS or iPadOS 18 or later</strong>. Microsoft says DDM requires version 18, and earlier versions must use MDM.</li>
+<li>For VPP apps, a location token whose <strong>management type</strong> is set to DDM.</li>
+<li>For LOB apps, an .ipa file of up to 2 GB and a valid provisioning profile.</li>
+<li>A <strong>user group</strong> for the assignment. For VPP apps the Available intent works only with user groups, not device groups.</li>
+</ul>
+<h2>How to set it up</h2>
+<p>The numbered steps below cover a VPP app. LOB differences follow after them.</p>
+<ol>
+<li>In the Intune admin center, find your Apple VPP token in the app management settings. The menu names change between releases, so search for "Apple VPP tokens" if you cannot see it.</li>
+<li>Check the token's <strong>management type</strong>. It is set per token and is either MDM or DDM. Microsoft says you cannot move an existing token to DDM by uploading it again. You have to create a new token in Apple Business for DDM.</li>
+<li>Add the new DDM token to Intune and let it sync. Intune syncs with Apple once a day by default, and you can start a manual sync.</li>
+<li>Make sure the apps you want are purchased in Apple Business with enough licenses. Oversubscription is allowed, but extra members fail license assignment, and Intune raises an alert when 50 percent or more of the licenses are used.</li>
+<li>Confirm the iOS and iPadOS Company Portal app is deployed as a DDM managed app. Microsoft's note states the requirement but does not give the steps in that entry, so check how Company Portal is deployed in your own tenant and match it to the DDM token.</li>
+<li>Open <strong>Apps</strong>, then <strong>All apps</strong>, select the VPP app and go to <strong>Properties</strong>, then <strong>Assignments</strong>.</li>
+<li>Under <strong>Available for enrolled devices</strong>, add your <strong>user group</strong>.</li>
+<li>Choose the license type. New assignments default to <strong>device</strong> licensing. Device licensed apps install through device management and users cannot install them from the App Store by hand. User licensing uses one license for up to five devices on the same personal Apple Account.</li>
+<li>Save the assignment and wait for the next device check in. On a test device, open Company Portal, go to the <strong>Apps</strong> tab and look for the app.</li>
+<li>Tap the app, install it and confirm it opens.</li>
+</ol>
+<p>For an LOB app the flow is nearly the same.</p>
+<ul>
+<li>Go to <strong>Apps</strong>, <strong>All apps</strong>, <strong>Create</strong>, choose <strong>iOS/iPadOS</strong> and <strong>Line of business app</strong>, and select your .ipa.</li>
+<li>Fill in the app information and choose <strong>DDM</strong> as the management type. The default is MDM.</li>
+<li>Assign it to a user group as <strong>Available for enrolled devices</strong>.</li>
+<li>Required and Available assignments cannot target the same Entra group. Use two groups with the same members if you need both.</li>
+</ul>
+<h2>Limits that catch people out</h2>
+<p>These come straight from Microsoft's documentation, and several explain "why is this not working" tickets.</p>
+<ul>
+<li><strong>DDM needs iOS 18 or later.</strong> Older devices need MDM, so they will not show DDM apps.</li>
+<li><strong>Apps using the Intune App SDK can only use MDM.</strong> App configuration policies also work only with MDM based apps. If an app depends on either, keep it on MDM.</li>
+<li><strong>User Enrollment is different.</strong> Company Portal does not show device licensed apps on User Enrollment devices, because only user licensed apps can be installed there.</li>
+<li><strong>Switching Required to Available stops automatic updates</strong> for apps already installed. The user has to install the app again to resume them.</li>
+<li><strong>Available LOB apps only auto update</strong> if the user installed them from Company Portal and the assignment stays in place.</li>
+<li><strong>Removing an assignment does not free the license.</strong> You have to change it to <strong>Uninstall</strong> to reclaim it. Deleting a device from Intune also does not reclaim licenses.</li>
+<li><strong>Tokens last a year.</strong> Renew them by downloading a fresh one from Apple Business and uploading it. A token shows as invalid if the managed Apple Account changes or expires.</li>
+<li>A location token can be used with only one MDM, and only one Intune tenant, at a time.</li>
+</ul>
+<h2>How to verify it worked</h2>
+<p>Do this on a pilot device before telling anyone.</p>
+<ol>
+<li>On the device, confirm iOS or iPadOS 18 or later and that it is enrolled.</li>
+<li>Open Company Portal, go to <strong>Apps</strong> and confirm the available app is listed.</li>
+<li>Install it and wait for the status to change.</li>
+<li>In Intune, open the app and check <strong>Device install status</strong> for that device. DDM adds near real time app status reporting, so this should update quickly compared with MDM.</li>
+<li>If the app is missing, check three things in order. Is the assignment to a <strong>user group</strong>, not a device group? Is the device on iOS 18 or later? Is Company Portal itself DDM managed? The last one is the easiest to miss, since it gives no visible error.</li>
+</ol>
+<h2>How to roll back</h2>
+<p>If the DDM approach causes trouble, go back in small steps.</p>
+<ul>
+<li>For one app, remove the <strong>Available</strong> assignment and then set <strong>Uninstall</strong> if you want the license reclaimed. Removing the assignment alone does not release it.</li>
+<li>For a whole token, keep the old MDM token in place until the DDM one is proven. You cannot convert one to the other, so having both gives you a clean way back.</li>
+<li>For LOB apps, change the management type back to MDM on the app and reassign it.</li>
+<li>Remember that changing a Required app to Available stops automatic updates on devices that already have it.</li>
+</ul>
+<p>I would not delete a token to roll back. Microsoft warns that Intune cannot revoke licenses after a token is deleted.</p>
+<h2>My take</h2>
+<p>This is a useful change if you already moved to DDM, because users can finally pick their own apps the way they do on MDM. The risk is the silent failure. Put the Company Portal requirement in your build notes and your help desk checklist. If an available app is missing, that is the first thing to ask.</p>
+<div class="refs">
+<p><strong>References</strong></p>
+<ol>
+<li><a href="https://learn.microsoft.com/en-us/intune/whats-new/">What's new in Microsoft Intune</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/app-management/deployment/manage-vpp-apple#assign-a-volume-purchased-app">Manage Apple volume purchased apps</a></li>
+<li><a href="https://learn.microsoft.com/en-us/mem/intune/apps/vpp-apps-ios">Manage iOS/iPadOS volume purchased apps in Microsoft Intune</a></li>
+<li><a href="https://learn.microsoft.com/en-us/intune/app-management/deployment/add-lob-ios">Add an iOS/iPadOS line of business app</a></li>
+</ol>
+</div></div>
+<nav class="post-nav" aria-label="More posts"><a href="/2026/12/14/windows-hello-sign-in-fails-after-kb5135566-intune-ess-policy/"><span>Older</span>Windows Hello stopped working after the December update? Check this one Intune policy first</a></nav>
+<section class="comments" aria-label="Comments">
+<h2>Comments</h2>
+<p class="comments-note">Questions, corrections or your own experience with this? Sign in with GitHub to comment.</p>
+<script src="https://giscus.app/client.js"
+        data-repo="maheshkumarse16/blog"
+        data-repo-id="R_kgDOVQLa_A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOVQLa_M4DJdAM"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async></script>
+</section>
+</article></main><aside><section><h2>About</h2><p>I'm Mahesh, a Senior End User Computing Architect with a long career in enterprise IT. I write here regularly about what is new, what is broken and how to fix it across the Microsoft endpoint stack. <a href="/about/">More about me</a></p></section>
+<section><h2>Topics</h2><ul class="tags"><li><a href="/topics/intune/">Intune</a></li><li><a href="/topics/configmgr/">ConfigMgr</a></li><li><a href="/topics/windows-11/">Windows 11</a></li><li><a href="/topics/macos/">macOS</a></li><li><a href="/topics/ios/">iOS</a></li><li><a href="/topics/android/">Android</a></li><li><a href="/topics/cloud-pc/">Cloud PC</a></li><li><a href="/topics/avd/">AVD</a></li><li><a href="/topics/defender/">Defender</a></li><li><a href="/topics/purview/">Purview</a></li><li><a href="/topics/vulnerability-management/">Vulnerability Management</a></li><li><a href="/topics/entra-id/">Entra ID</a></li><li><a href="/topics/microsoft-365/">Microsoft 365</a></li><li><a href="/topics/copilot/">Copilot</a></li></ul></section>
+<section><h2>Recent posts</h2><ul class="recent"><li><a href="/2026/12/15/intune-ios-available-vpp-lob-apps-company-portal-declarative-device-management/"><time datetime="2026-12-15">15 December 2026</time>Available iOS apps not showing in Company Portal? The declarative device management detail Intune admins miss</a></li><li><a href="/2026/12/14/windows-hello-sign-in-fails-after-kb5135566-intune-ess-policy/"><time datetime="2026-12-14">14 December 2026</time>Windows Hello stopped working after the December update? Check this one Intune policy first</a></li><li><a href="/2026/12/13/microsoft-entra-december-2026-whats-new-passkey-recovery-private-access/"><time datetime="2026-12-13">13 December 2026</time>Microsoft Entra December 2026 update, the six changes that matter if you run Windows devices</a></li><li><a href="/2026/12/13/intune-policy-error-65000-conflict-find-the-failing-setting/"><time datetime="2026-12-13">13 December 2026</time>Intune policy stuck on Error 65000 or Conflict? Here is how to find the one setting that is actually failing</a></li><li><a href="/2026/12/13/bluetooth-hands-free-calling-fails-december-update-kb5143899/"><time datetime="2026-12-13">13 December 2026</time>December&#x27;s Windows update broke Bluetooth calling, and there are now two out of band updates. Which one do you actually need?</a></li><li><a href="/2026/12/13/avd-multi-session-intune-policy-not-applicable-what-is-supported/"><time datetime="2026-12-13">13 December 2026</time>Intune policy shows Not applicable on your AVD session hosts? Here is what multi session really supports and how to set it up properly</a></li></ul></section></aside></div>
+<footer class="site-foot">
+<span>Copyright 2026 MaheshKumarSE. Views here are my own.</span>
+<span class="foot-links"><a href="/about/">About</a> &nbsp; <a href="/contact/">Contact</a> &nbsp; <a href="/privacy/">Privacy Policy</a> &nbsp; <a href="/disclaimer/">Disclaimer</a> &nbsp; <a href="/feed.xml">RSS</a></span>
+</footer>
+</div>
+</body>
+</html>
