@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hotpatch devices failing to start with 0xC0000428? Microsoft pushed an emergency fix on 14 December | MaheshKumarSE</title>
+<meta name="description" content="Microsoft released out of band hotpatch KB5144098 for Windows 11 and KB5143994 for Windows Server 2025 after some enterprise devices failed to start with error 0xC0000428 following the December 2026 hotpatch update. What happened, who is affected, how to check your devices and the two older hotpatch issues that are still open.">
+<meta name="author" content="Mahesh">
+<link rel="canonical" href="https://maheshkumarse.com/2026/12/16/hotpatch-devices-fail-to-start-0xc0000428-out-of-band-kb5144098/">
+<meta property="og:site_name" content="MaheshKumarSE">
+<meta property="og:title" content="Hotpatch devices failing to start with 0xC0000428? Microsoft pushed an emergency fix on 14 December">
+<meta property="og:description" content="Microsoft released out of band hotpatch KB5144098 for Windows 11 and KB5143994 for Windows Server 2025 after some enterprise devices failed to start with error 0xC0000428 following the December 2026 hotpatch update. What happened, who is affected, how to check your devices and the two older hotpatch issues that are still open.">
+<meta property="og:url" content="https://maheshkumarse.com/2026/12/16/hotpatch-devices-fail-to-start-0xc0000428-out-of-band-kb5144098/">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="MaheshKumarSE" href="/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="/style.css">
+<meta name="google-adsense-account" content="ca-pub-5892900203401930">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5892900203401930" crossorigin="anonymous"></script>
+<meta property="og:type" content="article"><meta property="article:published_time" content="2026-12-16"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Hotpatch devices failing to start with 0xC0000428? Microsoft pushed an emergency fix on 14 December", "description": "Microsoft released out of band hotpatch KB5144098 for Windows 11 and KB5143994 for Windows Server 2025 after some enterprise devices failed to start with error 0xC0000428 following the December 2026 hotpatch update. What happened, who is affected, how to check your devices and the two older hotpatch issues that are still open.", "datePublished": "2026-12-16", "author": {"@type": "Person", "name": "Mahesh", "url": "https://maheshkumarse.com/about/"}, "publisher": {"@type": "Person", "name": "Mahesh"}, "mainEntityOfPage": "https://maheshkumarse.com/2026/12/16/hotpatch-devices-fail-to-start-0xc0000428-out-of-band-kb5144098/", "keywords": "Windows 11, Intune"}</script>
+</head>
+<body>
+<div class="wrap">
+<header class="site-head">
+<a class="brand" href="/">MaheshKumar<span>SE</span></a>
+<nav class="nav" aria-label="Main"><a href="/">Home</a><a href="/topics/">Topics</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+</header>
+<div class="layout"><main><article>
+<header class="post-head"><div class="meta"><span class="kind kind-knownissue">Known issue</span><time datetime="2026-12-16">16 December 2026</time><a class="tag" href="/topics/windows-11/">Windows 11</a><a class="tag" href="/topics/intune/">Intune</a></div><h1>Hotpatch devices failing to start with 0xC0000428? Microsoft pushed an emergency fix on 14 December</h1><p class="dek">Microsoft released out of band hotpatch KB5144098 for Windows 11 and KB5143994 for Windows Server 2025 after some enterprise devices failed to start with error 0xC0000428 following the December 2026 hotpatch update. What happened, who is affected, how to check your devices and the two older hotpatch issues that are still open.</p>
+<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-12-16">16 December 2026</time><span>5 min read</span></div>
+</header>
+<div class="prose"><p>If you run hotpatch, there is one December update you may have missed because it landed on a Monday with very little noise. Microsoft released an emergency out of band hotpatch on 14 December to fix a startup failure on enterprise devices.</p>
+<p>I read the Windows message center entry and the release notes for each December hotpatch to pull together what is confirmed. Here it is in plain terms.</p>
+<h2>What Microsoft says happened</h2>
+<p>After installing the December 2026 Windows hotpatch update, a limited number of enterprise devices <strong>failed to start and showed error 0xC0000428</strong>. Microsoft explains that this happens when a device restarts and Windows <strong>cannot verify the signatures of certain hotpatched drivers</strong> that load during startup.</p>
+<p>Two details matter for your risk assessment.</p>
+<ul>
+<li>Microsoft found it <strong>internally</strong>. It was observed only on a limited number of enterprise devices inside Microsoft's own environment, and Microsoft says there are no reports of it outside that environment.</li>
+<li>The fix is a <strong>proactive measure</strong>, which is why Windows installs it automatically.</li>
+</ul>
+<p>So this is not a case of customers calling in with boot loops. It is Microsoft catching a problem that would have shown up on restart and sending the fix before it spread.</p>
+<h2>The fix</h2>
+<p>Microsoft released a non security cumulative hotpatch for enterprise devices enrolled in hotpatching.</p>
+<ul>
+<li><strong>Windows 11 26H2, 25H2 and 24H2:</strong> hotpatch <strong>KB5144098</strong></li>
+<li><strong>Windows Server 2025:</strong> hotpatch <strong>KB5143994</strong></li>
+</ul>
+<p>It installs <strong>automatically</strong>, only on devices enrolled in hotpatching, and <strong>without a restart</strong>. The message center entry is dated 14 December at 14:00 Pacific.</p>
+<h2>Which December hotpatches are involved</h2>
+<p>Microsoft's note says "the December 2026 Windows hotpatch update" and does not list KB numbers. For reference, these are the Windows 11 hotpatch updates released in December.</p>
+<ul>
+<li><strong>KB5135659</strong>, 8 December. The Patch Tuesday hotpatch, builds 26300.10185, 26200.10185 and 26100.10185.</li>
+<li><strong>KB5143587</strong>, 10 December. An out of band security hotpatch that includes the fixes from KB5135659 and addresses CVE-2026-105519, an IIS flaw.</li>
+<li><strong>KB5143900</strong>, 11 December. A non security out of band hotpatch that fixes Bluetooth hands free calling lost after the December security update.</li>
+</ul>
+<p>Some news sites list all three as affected. Microsoft's own note does not, so I would not repeat that as fact. Treat it as a question to check against the message center entry for your devices.</p>
+<h2>What Microsoft has not said</h2>
+<p>I could not find these on the Microsoft pages I could open.</p>
+<ul>
+<li>Build numbers for the fix.</li>
+<li>Whether Windows 11 26H1 is covered.</li>
+<li>Any recovery steps for a device that is <strong>already stuck</strong> on 0xC0000428. The entry only points to the KB articles for guidance.</li>
+</ul>
+<p>If you have a device that will not start, do not guess at a recovery method from a forum. Open a Microsoft Support case and quote the message center entry.</p>
+<h2>How to check your devices</h2>
+<ol>
+<li>Open the Intune admin center and go to <strong>Devices</strong>, then <strong>Windows updates</strong>, then <strong>Quality updates</strong>.</li>
+<li>Find the policy that enables hotpatching and confirm which groups receive it.</li>
+<li>On a hotpatch enrolled test device, open <strong>Settings</strong>, <strong>Windows Update</strong>, <strong>Update history</strong>.</li>
+<li>Look for KB5144098 on Windows 11 or KB5143994 on Server 2025. On a Windows 11 device, the setting <strong>Enable hotpatching when available</strong> under Configured update policies shows whether it is enrolled.</li>
+<li>Compare the build on the device with the build in the release notes. Dashboards can lag, so trust the device first.</li>
+</ol>
+<p>The hotpatch needs the baseline update installed first. For Windows 11 the release notes list baseline KB5127648. If a device never took the baseline, it is not on the hotpatch track and the fix does not apply to it.</p>
+<h2>Two issues that are still open</h2>
+<p>Microsoft's December hotpatch notes list two problems that this update does <strong>not</strong> fix.</p>
+<ul>
+<li><strong>Office apps crash or fail to install</strong> with an msi.dll error, mostly 32 bit apps including Outlook. The documented workaround is for an IT admin to set the registry value <strong>HotPatchTableSize</strong> to <strong>2000</strong> under the Memory Management key, then restart. A permanent fix is planned.</li>
+<li><strong>Autodesk Desktop Connector files may become unreadable</strong> when a cloud file is updated to a larger version. Enterprises can request a mitigation through a Microsoft Support case. Microsoft is still investigating.</li>
+</ul>
+<p>A third item, Print Spooler failures with Forcepoint DLP Endpoint Agent, comes from the November hotpatch KB5132043, which I covered in <a href="/2026/11/29/hotpatch-kb5132043-print-spooler-fails-without-forcepoint/">this earlier post</a>. Microsoft suggests installing the standard November update KB5132061 instead or applying the Forcepoint fix.</p>
+<h2>What I would do</h2>
+<ul>
+<li>Confirm the fix arrived on a few hotpatch devices before you worry about the rest.</li>
+<li>Do not restart a device just to test this. The update needs no restart, and the failure only shows after one.</li>
+<li>Keep a pilot ring on hotpatch and watch it for a few days before widening.</li>
+<li>If you use the registry workaround for Outlook, test it first. It needs a restart.</li>
+</ul>
+<p>I will update this post when Microsoft publishes build numbers or recovery steps.</p>
+<div class="refs">
+<p><strong>References</strong></p>
+<ol>
+<li><a href="https://learn.microsoft.com/en-us/windows/release-health/windows-message-center">Windows message center</a></li>
+<li><a href="https://support.microsoft.com/kb/5135659">December 8, 2026: Hotpatch KB5135659</a></li>
+<li><a href="https://support.microsoft.com/help/5143587">December 10, 2026: Hotpatch KB5143587 Out of band</a></li>
+<li><a href="https://support.microsoft.com/help/5143900">December 11, 2026: Hotpatch KB5143900 Out of band</a></li>
+</ol>
+</div></div>
+<nav class="post-nav" aria-label="More posts"><a href="/2026/12/15/intune-ios-available-vpp-lob-apps-company-portal-declarative-device-management/"><span>Older</span>Available iOS apps not showing in Company Portal? The declarative device management detail Intune admins miss</a></nav>
+<section class="comments" aria-label="Comments">
+<h2>Comments</h2>
+<p class="comments-note">Questions, corrections or your own experience with this? Sign in with GitHub to comment.</p>
+<script src="https://giscus.app/client.js"
+        data-repo="maheshkumarse16/blog"
+        data-repo-id="R_kgDOVQLa_A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOVQLa_M4DJdAM"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="en"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async></script>
+</section>
+</article></main><aside><section><h2>About</h2><p>I'm Mahesh, a Senior End User Computing Architect with a long career in enterprise IT. I write here regularly about what is new, what is broken and how to fix it across the Microsoft endpoint stack. <a href="/about/">More about me</a></p></section>
+<section><h2>Topics</h2><ul class="tags"><li><a href="/topics/intune/">Intune</a></li><li><a href="/topics/configmgr/">ConfigMgr</a></li><li><a href="/topics/windows-11/">Windows 11</a></li><li><a href="/topics/macos/">macOS</a></li><li><a href="/topics/ios/">iOS</a></li><li><a href="/topics/android/">Android</a></li><li><a href="/topics/cloud-pc/">Cloud PC</a></li><li><a href="/topics/avd/">AVD</a></li><li><a href="/topics/defender/">Defender</a></li><li><a href="/topics/purview/">Purview</a></li><li><a href="/topics/vulnerability-management/">Vulnerability Management</a></li><li><a href="/topics/entra-id/">Entra ID</a></li><li><a href="/topics/microsoft-365/">Microsoft 365</a></li><li><a href="/topics/copilot/">Copilot</a></li></ul></section>
+<section><h2>Recent posts</h2><ul class="recent"><li><a href="/2026/12/16/hotpatch-devices-fail-to-start-0xc0000428-out-of-band-kb5144098/"><time datetime="2026-12-16">16 December 2026</time>Hotpatch devices failing to start with 0xC0000428? Microsoft pushed an emergency fix on 14 December</a></li><li><a href="/2026/12/15/intune-ios-available-vpp-lob-apps-company-portal-declarative-device-management/"><time datetime="2026-12-15">15 December 2026</time>Available iOS apps not showing in Company Portal? The declarative device management detail Intune admins miss</a></li><li><a href="/2026/12/14/windows-hello-sign-in-fails-after-kb5135566-intune-ess-policy/"><time datetime="2026-12-14">14 December 2026</time>Windows Hello stopped working after the December update? Check this one Intune policy first</a></li><li><a href="/2026/12/13/microsoft-entra-december-2026-whats-new-passkey-recovery-private-access/"><time datetime="2026-12-13">13 December 2026</time>Microsoft Entra December 2026 update, the six changes that matter if you run Windows devices</a></li><li><a href="/2026/12/13/intune-policy-error-65000-conflict-find-the-failing-setting/"><time datetime="2026-12-13">13 December 2026</time>Intune policy stuck on Error 65000 or Conflict? Here is how to find the one setting that is actually failing</a></li><li><a href="/2026/12/13/bluetooth-hands-free-calling-fails-december-update-kb5143899/"><time datetime="2026-12-13">13 December 2026</time>December&#x27;s Windows update broke Bluetooth calling, and there are now two out of band updates. Which one do you actually need?</a></li></ul></section></aside></div>
+<footer class="site-foot">
+<span>Copyright 2026 MaheshKumarSE. Views here are my own.</span>
+<span class="foot-links"><a href="/about/">About</a> &nbsp; <a href="/contact/">Contact</a> &nbsp; <a href="/privacy/">Privacy Policy</a> &nbsp; <a href="/disclaimer/">Disclaimer</a> &nbsp; <a href="/feed.xml">RSS</a></span>
+</footer>
+</div>
+</body>
+</html>
