@@ -11,6 +11,11 @@ Here is a ticket that will land on your desk sooner or later. You assigned an iO
 
 If your apps are managed through declarative device management, there is a specific reason this happens. Microsoft added support for it in the week of 30 November, and there is one requirement that is easy to read past. I went through the Intune release notes and the Microsoft documentation for VPP and line of business apps, and this is what I found.
 
+<figure>
+<img src="/images/2026/12/ios-ddm-company-portal-requirements.svg" alt="Three requirements for declarative device management apps to appear in Company Portal" width="760" height="300">
+<figcaption>All three pieces must be in place. The Company Portal requirement is the one that gives no error.</figcaption>
+</figure>
+
 ## What changed
 
 The iOS and iPadOS Company Portal app now supports apps managed through **declarative device management (DDM)** that are assigned as **Available for enrolled devices**. That covers both Apple volume purchased (VPP) apps and line of business (LOB) apps. You assign the app to a **user group**, and users choose and install it from the **Apps** tab in Company Portal.

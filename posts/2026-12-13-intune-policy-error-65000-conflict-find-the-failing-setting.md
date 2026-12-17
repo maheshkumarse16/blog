@@ -11,6 +11,11 @@ You assign a policy, wait, and the report says **Error 65000**. Or it says **Con
 
 These are some of the most searched Intune problems, and for good reason. The status in the admin center tells you that something failed, not what. I went through Microsoft's own documentation on policy status, error codes and diagnostics to put together a process that works every time, from the report down to the one setting that is wrong.
 
+<figure>
+<img src="/images/2026/12/intune-policy-errors-one-method.svg" alt="Error 65000, Conflict and 0x87D1FDE8 all lead to the same method of finding the failing setting" width="760" height="300">
+<figcaption>Different codes, one method. Find the setting that failed and read the device log.</figcaption>
+</figure>
+
 ## What the statuses mean
 
 Microsoft defines the profile statuses like this.

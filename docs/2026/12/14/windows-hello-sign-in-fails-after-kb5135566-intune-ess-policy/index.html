@@ -34,6 +34,11 @@
 </header>
 <div class="prose"><p>If users have been telling you since last week that they cannot sign in with their face, their fingerprint or even their PIN, do not start by reimaging anything. Microsoft has now confirmed a known issue with the December update, and it only hits a specific group of devices. Checking one Intune setting tells you quickly whether you are in that group.</p>
 <p>I pulled together what is public so far. Some details are still missing, and I will point out where.</p>
+<figure>
+<img src="/images/2026/12/windows-hello-ess-issue-scope.svg" alt="Scope of the Windows Hello issue, from Windows 11 with KB5135566 to Intune managed devices with the ESS policy" width="760" height="300">
+<figcaption>How narrow the confirmed scope is. Devices outside the ESS policy are not described as affected.</figcaption>
+</figure>
+
 <h2>What Microsoft has confirmed</h2>
 <p>After installing the December 2026 security update <strong>KB5135566</strong>, some users cannot sign in with Windows Hello using facial recognition, fingerprint or PIN.</p>
 <p>The scope, as reported, is narrow. It affects <strong>Windows 11 devices managed with Intune that have the policy <code>EnableESSwithSupportedPeripherals</code> turned on</strong>. Devices without that policy are not described as affected.</p>

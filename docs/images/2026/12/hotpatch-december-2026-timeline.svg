@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9aa4b6"/></marker></defs>
+  <rect width="760" height="300" fill="#ffffff"/>
+  <text x="32" y="40" font-size="17" font-weight="700" fill="#151b26">December 2026 hotpatches for Windows 11</text>
+  <text x="32" y="62" font-size="13" fill="#5a6476">Four updates in seven days, and the last one fixes a startup failure</text>
+  <line x1="60" y1="215" x2="720" y2="215" stroke="#c9d1de" stroke-width="2"/>
+  <rect x="45" y="95" width="130" height="80" rx="8" fill="#e7ecfb" stroke="#2446c7"/>
+  <text x="110.0" y="119" font-size="13" font-weight="700" fill="#2446c7" text-anchor="middle">KB5135659</text>
+  <text x="110.0" y="139" font-size="12" fill="#151b26" text-anchor="middle">Patch Tuesday</text>
+  <text x="110.0" y="155" font-size="12" fill="#151b26" text-anchor="middle">hotpatch</text>
+  <circle cx="110" cy="215" r="7" fill="#2446c7"/>
+  <text x="110" y="240" font-size="12" fill="#5a6476" text-anchor="middle">8 Dec</text>
+  <rect x="210" y="95" width="130" height="80" rx="8" fill="#e7ecfb" stroke="#2446c7"/>
+  <text x="275.0" y="119" font-size="13" font-weight="700" fill="#2446c7" text-anchor="middle">KB5143587</text>
+  <text x="275.0" y="139" font-size="12" fill="#151b26" text-anchor="middle">Security fix for</text>
+  <text x="275.0" y="155" font-size="12" fill="#151b26" text-anchor="middle">CVE-2026-105519</text>
+  <circle cx="275" cy="215" r="7" fill="#2446c7"/>
+  <text x="275" y="240" font-size="12" fill="#5a6476" text-anchor="middle">10 Dec</text>
+  <rect x="375" y="95" width="130" height="80" rx="8" fill="#e7ecfb" stroke="#2446c7"/>
+  <text x="440.0" y="119" font-size="13" font-weight="700" fill="#2446c7" text-anchor="middle">KB5143900</text>
+  <text x="440.0" y="139" font-size="12" fill="#151b26" text-anchor="middle">Fixes Bluetooth</text>
+  <text x="440.0" y="155" font-size="12" fill="#151b26" text-anchor="middle">hands free calling</text>
+  <circle cx="440" cy="215" r="7" fill="#2446c7"/>
+  <text x="440" y="240" font-size="12" fill="#5a6476" text-anchor="middle">11 Dec</text>
+  <rect x="540" y="95" width="130" height="80" rx="8" fill="#e3f4ea" stroke="#1d7a4a"/>
+  <text x="605.0" y="119" font-size="13" font-weight="700" fill="#1d7a4a" text-anchor="middle">KB5144098</text>
+  <text x="605.0" y="139" font-size="12" fill="#151b26" text-anchor="middle">Fixes startup error</text>
+  <text x="605.0" y="155" font-size="12" fill="#151b26" text-anchor="middle">0xC0000428</text>
+  <circle cx="605" cy="215" r="7" fill="#1d7a4a"/>
+  <text x="605" y="240" font-size="12" fill="#5a6476" text-anchor="middle">14 Dec</text>
+  <text x="32" y="280" font-size="12" fill="#5a6476">Source: Microsoft release notes and Windows message center</text>
+</svg>

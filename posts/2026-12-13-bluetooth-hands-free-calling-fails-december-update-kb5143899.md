@@ -11,6 +11,11 @@ Patch Tuesday was only five days ago and Microsoft has already shipped two more 
 
 I went through the release notes for each update on Microsoft's support site to sort it out. Here is what I found, in plain terms.
 
+<figure>
+<img src="/images/2026/12/bluetooth-calling-update-chain.svg" alt="Chain of three December updates showing that only KB5143899 fixes Bluetooth hands free calling" width="760" height="300">
+<figcaption>Three updates in four days. Only the last one addresses the Bluetooth calling problem.</figcaption>
+</figure>
+
 ## What is broken
 
 After installing the December security update **KB5135566**, some devices could still pair and connect to a phone over Bluetooth, but hands free calling did not work. Microsoft describes it as calls failing for apps that use the **Bluetooth Hands Free Profile**, including Microsoft Phone Link. Microsoft is clear that audio devices such as speakers and headphones are not affected.

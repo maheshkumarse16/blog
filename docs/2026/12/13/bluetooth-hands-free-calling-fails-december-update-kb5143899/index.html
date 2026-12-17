@@ -30,10 +30,15 @@
 </header>
 <div class="layout"><main><article>
 <header class="post-head"><div class="meta"><span class="kind kind-knownissue">Known issue</span><time datetime="2026-12-13">13 December 2026</time><a class="tag" href="/topics/windows-11/">Windows 11</a><a class="tag" href="/topics/intune/">Intune</a><a class="tag" href="/topics/vulnerability-management/">Vulnerability Management</a></div><h1>December&#x27;s Windows update broke Bluetooth calling, and there are now two out of band updates. Which one do you actually need?</h1><p class="dek">After the December 2026 security update KB5135566, some Windows 11 devices pair with a phone over Bluetooth but cannot make or take calls, including in Phone Link. Microsoft has now released two out of band updates, KB5143579 on 10 December and KB5143899 on 11 December. What each one does, which one fixes Bluetooth, what is still open and what to approve in Intune.</p>
-<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-12-13">13 December 2026</time><span>5 min read</span></div>
+<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-12-13">13 December 2026</time><span>6 min read</span></div>
 </header>
 <div class="prose"><p>Patch Tuesday was only five days ago and Microsoft has already shipped two more updates for Windows 11. If you only skimmed the headlines you could be forgiven for not knowing which one to deploy, or whether you need both.</p>
 <p>I went through the release notes for each update on Microsoft's support site to sort it out. Here is what I found, in plain terms.</p>
+<figure>
+<img src="/images/2026/12/bluetooth-calling-update-chain.svg" alt="Chain of three December updates showing that only KB5143899 fixes Bluetooth hands free calling" width="760" height="300">
+<figcaption>Three updates in four days. Only the last one addresses the Bluetooth calling problem.</figcaption>
+</figure>
+
 <h2>What is broken</h2>
 <p>After installing the December security update <strong>KB5135566</strong>, some devices could still pair and connect to a phone over Bluetooth, but hands free calling did not work. Microsoft describes it as calls failing for apps that use the <strong>Bluetooth Hands Free Profile</strong>, including Microsoft Phone Link. Microsoft is clear that audio devices such as speakers and headphones are not affected.</p>
 <p>So this is not a case of Bluetooth dying completely. The device looks connected and then the call part does not work, which is exactly the kind of thing that generates confusing support tickets.</p>

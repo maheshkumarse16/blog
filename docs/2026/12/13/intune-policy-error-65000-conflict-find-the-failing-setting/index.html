@@ -30,10 +30,15 @@
 </header>
 <div class="layout"><main><article>
 <header class="post-head"><div class="meta"><span class="kind kind-howto">How to</span><time datetime="2026-12-13">13 December 2026</time><a class="tag" href="/topics/intune/">Intune</a><a class="tag" href="/topics/windows-11/">Windows 11</a><a class="tag" href="/topics/entra-id/">Entra ID</a></div><h1>Intune policy stuck on Error 65000 or Conflict? Here is how to find the one setting that is actually failing</h1><p class="dek">Error 65000, Conflict and 0x87D1FDE8 Remediation failed are among the most searched Intune problems. Microsoft calls 65000 a general error, so the real cause is in the device log. How to read the status, use per setting status, find conflicting policies, check the Windows MDM event log, collect diagnostics from the admin center and fix the setting.</p>
-<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-12-13">13 December 2026</time><span>7 min read</span></div>
+<div class="byline"><span>By <strong>Mahesh</strong></span><time datetime="2026-12-13">13 December 2026</time><span>8 min read</span></div>
 </header>
 <div class="prose"><p>You assign a policy, wait, and the report says <strong>Error 65000</strong>. Or it says <strong>Conflict</strong> and does not tell you with what. Or the Windows device shows 0x87D1FDE8 and a short phrase, Remediation failed, which sounds serious and explains nothing.</p>
 <p>These are some of the most searched Intune problems, and for good reason. The status in the admin center tells you that something failed, not what. I went through Microsoft's own documentation on policy status, error codes and diagnostics to put together a process that works every time, from the report down to the one setting that is wrong.</p>
+<figure>
+<img src="/images/2026/12/intune-policy-errors-one-method.svg" alt="Error 65000, Conflict and 0x87D1FDE8 all lead to the same method of finding the failing setting" width="760" height="300">
+<figcaption>Different codes, one method. Find the setting that failed and read the device log.</figcaption>
+</figure>
+
 <h2>What the statuses mean</h2>
 <p>Microsoft defines the profile statuses like this.</p>
 <ul>

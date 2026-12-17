@@ -11,6 +11,11 @@ If you run hotpatch, there is one December update you may have missed because it
 
 I read the Windows message center entry and the release notes for each December hotpatch to pull together what is confirmed. Here it is in plain terms.
 
+<figure>
+<img src="/images/2026/12/hotpatch-december-2026-timeline.svg" alt="Timeline of the four December 2026 Windows 11 hotpatches and what each one does" width="760" height="300">
+<figcaption>The four December hotpatches. KB5144098 is the one that fixes the startup failure.</figcaption>
+</figure>
+
 ## What Microsoft says happened
 
 After installing the December 2026 Windows hotpatch update, a limited number of enterprise devices **failed to start and showed error 0xC0000428**. Microsoft explains that this happens when a device restarts and Windows **cannot verify the signatures of certain hotpatched drivers** that load during startup.

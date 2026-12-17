@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9aa4b6"/></marker></defs>
+  <rect width="760" height="300" fill="#ffffff"/>
+  <text x="32" y="40" font-size="17" font-weight="700" fill="#151b26">Three Intune policy errors, one method</text>
+  <text x="32" y="62" font-size="13" fill="#5a6476">The status says that something failed, not which setting</text>
+  <rect x="30" y="90" width="210" height="80" rx="8" fill="#fbe9e7" stroke="#b3261e"/>
+  <text x="135.0" y="114" font-size="13" font-weight="700" fill="#b3261e" text-anchor="middle">Error 65000</text>
+  <text x="135.0" y="134" font-size="12" fill="#151b26" text-anchor="middle">A general error, not a</text>
+  <text x="135.0" y="150" font-size="12" fill="#151b26" text-anchor="middle">specific cause</text>
+  <rect x="275" y="90" width="210" height="80" rx="8" fill="#fff3e0" stroke="#a35a00"/>
+  <text x="380.0" y="114" font-size="13" font-weight="700" fill="#a35a00" text-anchor="middle">Conflict</text>
+  <text x="380.0" y="134" font-size="12" fill="#151b26" text-anchor="middle">Two sources set the</text>
+  <text x="380.0" y="150" font-size="12" fill="#151b26" text-anchor="middle">same setting differently</text>
+  <rect x="520" y="90" width="210" height="80" rx="8" fill="#fbe9e7" stroke="#b3261e"/>
+  <text x="625.0" y="114" font-size="13" font-weight="700" fill="#b3261e" text-anchor="middle">0x87D1FDE8</text>
+  <text x="625.0" y="134" font-size="12" fill="#151b26" text-anchor="middle">Remediation failed</text>
+  <path d="M135 172 L380 206" stroke="#9aa4b6" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <path d="M380 172 L380 206" stroke="#9aa4b6" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <path d="M625 172 L380 206" stroke="#9aa4b6" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <rect x="205" y="208" width="350" height="70" rx="8" fill="#e3f4ea" stroke="#1d7a4a"/>
+  <text x="380.0" y="232" font-size="13" font-weight="700" fill="#1d7a4a" text-anchor="middle">Find the failing setting, then read the device log</text>
+  <text x="380.0" y="252" font-size="12" fill="#151b26" text-anchor="middle">The real error code is usually there</text>
+</svg>
